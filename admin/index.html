@@ -42,6 +42,9 @@
   .sidebar nav a:hover{background:#ebebeb}
   .sidebar nav a svg{width:18px;height:18px;flex:0 0 18px;color:var(--ink-2)}
   .sidebar .side-note{margin:18px 10px 0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+  .sidebar .side-acct{margin:22px 10px 0;padding-top:16px;border-top:1px solid var(--line-2)}
+  .sidebar .side-acct h3{font-size:13px;font-weight:600;margin:0 0 2px}
+  .sidebar .side-acct label{margin-top:10px}
   .content{flex:1;min-width:0;padding:20px 24px 60px}
   .page-head{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
   .page-head h1{font-size:20px;font-weight:600;margin:0}
@@ -119,6 +122,8 @@
   #login .card{padding:28px}
   #login h2{font-size:18px;margin:0 0 6px}
   #login p{color:var(--ink-2);font-size:13.5px;margin:0 0 6px}
+  .divider{display:flex;align-items:center;gap:12px;margin:22px 0 2px;color:var(--ink-3);font-size:12.5px}
+  .divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -136,6 +141,12 @@
     <label for="email">Email</label>
     <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
     <div class="btn-row"><button class="btn" id="sendLink">Email me a sign-in link</button></div>
+    <div class="divider">or</div>
+    <label for="pwEmail">Email</label>
+    <input id="pwEmail" type="email" placeholder="you@example.com" autocomplete="email">
+    <label for="pwPassword">Password</label>
+    <input id="pwPassword" type="password" placeholder="Password" autocomplete="current-password">
+    <div class="btn-row"><button class="btn ghost" id="pwSignIn">Sign in with password</button></div>
   </div>
 </section>
 
@@ -157,6 +168,14 @@
           View site</a>
       </nav>
       <p class="side-note">Changes save straight to the live site’s database. The public site reads from it and keeps its built-in copy as a fallback.</p>
+      <div class="side-acct">
+        <h3>Account</h3>
+        <label for="newPw">New password</label>
+        <input id="newPw" type="password" autocomplete="new-password">
+        <label for="newPw2">Confirm password</label>
+        <input id="newPw2" type="password" autocomplete="new-password">
+        <div class="btn-row"><button class="btn ghost" id="setPw">Set password</button></div>
+      </div>
     </aside>
 
     <div class="content">
@@ -288,6 +307,21 @@ $("sendLink").onclick = async () => {
   const { error } = await sb.auth.signInWithOtp({ email,
     options:{ emailRedirectTo: window.location.origin + window.location.pathname } });
   msg(error ? error.message : "Check your email for the sign-in link.", !error);
+};
+$("pwSignIn").onclick = async () => {
+  const email = $("pwEmail").value.trim(); if(!email) return msg("Enter your email", false);
+  const password = $("pwPassword").value; if(!password) return msg("Enter your password", false);
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if(error) return msg(error.message, false);
+  init();
+};
+$("setPw").onclick = async () => {
+  const pw = $("newPw").value; if(!pw) return msg("Enter a new password", false);
+  if(pw !== $("newPw2").value) return msg("Passwords don’t match", false);
+  const { error } = await sb.auth.updateUser({ password: pw });
+  if(error) return msg(error.message, false);
+  $("newPw").value = $("newPw2").value = "";
+  msg("Password set. You can now sign in with it anytime.");
 };
 
 async function loadProductions(){
