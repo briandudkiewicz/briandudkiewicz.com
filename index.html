@@ -407,6 +407,9 @@
       .lb-body h3 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 5.5vw, 3.1rem); line-height: 1.02; margin: 0; }
       .lb-body .byline { color: var(--ink-soft); font-family: var(--serif); font-style: italic; font-size: 1.15rem; margin-top: 0.45rem; }
       .lb-body .company { font-size: 1.02rem; font-weight: 600; margin-top: 0.5rem; }
+      .lb-desc { color: var(--ink-soft); font-size: 1rem; line-height: 1.55; margin-top: 0.9rem; max-width: 34rem; }
+      .lb-desc p { margin: 0 0 0.7rem; }
+      .lb-desc p:last-child { margin-bottom: 0; }
       .lb-credits { margin: 1.4rem 0 0; border-top: 1px solid var(--line); }
       .lb-credits div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); font-size: 0.97rem; }
       .lb-credits dt { color: var(--muted); font-size: 0.88rem; padding-top: 0.15rem; }
@@ -811,6 +814,7 @@
           <h3 id="lb-title"></h3>
           <p class="byline" id="lb-byline"></p>
           <p class="company" id="lb-company"></p>
+          <div class="lb-desc" id="lb-desc" hidden></div>
           <button type="button" class="lb-credits-toggle" id="lb-credits-toggle" aria-expanded="false" aria-controls="lb-credits">Credits<span class="lct-caret" aria-hidden="true"></span></button>
           <dl class="lb-credits" id="lb-credits"></dl>
           <div id="lb-quotes-wrap" hidden>
@@ -1808,6 +1812,7 @@
       var lbTitle = document.getElementById("lb-title");
       var lbByline = document.getElementById("lb-byline");
       var lbCompany = document.getElementById("lb-company");
+      var lbDesc = document.getElementById("lb-desc");
       var lbCredits = document.getElementById("lb-credits");
       var lbVideo = document.getElementById("lb-video");
       var lbVideoFrame = document.getElementById("lb-video-frame");
@@ -2013,6 +2018,28 @@
         }
         lbByline.textContent = p.byline;
         lbCompany.textContent = companyWithYear(p);
+        /* The production's description, when it has one: a quiet
+           paragraph under the company line, above the credits. Plain
+           text only — built from text nodes, so nothing in it is ever
+           read as markup — with the author's paragraph breaks kept.
+           No description (every baked-in production, and the whole
+           catalogue today) leaves the block hidden and the page
+           exactly as it was. */
+        lbDesc.innerHTML = "";
+        var descText = (p.description || "").trim();
+        if (descText) {
+          descText.split(/\n\s*\n/).forEach(function (para) {
+            var pel = document.createElement("p");
+            para.split("\n").forEach(function (line, li) {
+              if (li) pel.appendChild(document.createElement("br"));
+              pel.appendChild(document.createTextNode(line.trim()));
+            });
+            lbDesc.appendChild(pel);
+          });
+          lbDesc.hidden = false;
+        } else {
+          lbDesc.hidden = true;
+        }
         lbCredits.innerHTML = "";
         p.credits.forEach(function (c) {
           var div = document.createElement("div");
@@ -2251,7 +2278,12 @@
           });
           dots.forEach(function (d, i) { d.setAttribute("aria-current", i === idx ? "true" : "false"); });
           label.innerHTML = META[idx].label;
-          credit.textContent = META[idx].credit;
+          /* Both hero paths land here — the baked-in META above and the
+             adapter's slides, which carry the admin's homepage_credit —
+             so the credit passes through creditLine: a name entered on
+             its own in the admin gains its "Photography by", and a
+             stored full line prints exactly as it does today. */
+          credit.textContent = creditLine(META[idx].credit);
         }
 
         /* Live-data hook: if the Supabase load at the bottom of this script
@@ -2501,6 +2533,7 @@
               };
               if (r.venue) p.venue = r.venue;
               if (r.city) p.city = r.city;
+              if (r.description && String(r.description).trim()) p.description = String(r.description);
               if (gallery.length > 1) p.gallery = gallery;
               if (extra.honours && extra.honours.length) p.honours = extra.honours;
               if (r.video_url) p.trailer = r.video_url;

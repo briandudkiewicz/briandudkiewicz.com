@@ -336,7 +336,7 @@
           <li><strong>Set password</strong> (sidebar, under Account) sets or changes your own password after a magic-link sign-in.</li>
           <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. The <strong>Index order</strong> field in the Productions index section works the same way within the production’s region — the index lists the newest year first, and the number orders productions inside their year. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo. For a production with a homepage slot, the hero uses the main photo until you pick a different one with a photo’s Homepage button — the chosen one is marked “⌂ Homepage”, and clicking its Homepage button again goes back to the main photo. The homepage slot is set in one place — the <strong>Homepage hero</strong> section of the editor — with the Slot 1–4 / Clear buttons there; they apply right away, no Save needed, and the hero caption fields sit with them. <strong>Prev / Next</strong> buttons at the top of the editor step through the productions in list order, wrapping around at the ends, and ask before switching if you have unsaved changes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
           <li>The <strong>About</strong> card (in the productions list view) edits both the About text and the <strong>Homepage line</strong> — the short line under Brian's name on the homepage, whose first sentence shows in bold. Both are stored in <code>site_content</code>.</li>
-          <li><strong>Stats</strong> (sidebar) shows anonymous page-view stats at a glance — views today, the last 7 and 30 days with trends against the previous periods, a 30-day chart, the top productions, places and sources, and the most recent views. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
+          <li><strong>Stats</strong> (sidebar) shows anonymous page-view stats for a chosen range — 30, 90, 180 or 365 days, picked with the toggle at the top of the view; it opens on the last 90 days and remembers your last choice — with totals and trends against the previous equal period, a chart, the top productions, places and sources, and the most recent views. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
         </ul>
 
         <h3>The seed &amp; the built-in fallback</h3>
@@ -506,6 +506,7 @@
           <div><label for="f_director">Director</label><input id="f_director"></div>
         </div>
         <label for="f_description">Description</label><textarea id="f_description"></textarea>
+        <small>Shown on the production page, under the title and company line, above the credits. Leave it empty and nothing appears.</small>
 
         <h3 class="sect">Selected Works page</h3>
         <p class="hint">Credits, video, photos and press quotes (below) — what appears on this production's own page.</p>
@@ -556,7 +557,8 @@
           </div>
           <div class="row">
             <div><label for="f_homepage_year">Homepage year</label><input id="f_homepage_year"></div>
-            <div><label for="f_homepage_credit">Homepage photography credit</label><input id="f_homepage_credit"></div>
+            <div><label for="f_homepage_credit">Homepage photography credit</label><input id="f_homepage_credit">
+            <small>Just the name — “Photography by” is added automatically on the site.</small></div>
           </div>
         </div>
         <p class="hint" id="homepageNoSlot">Pick a homepage slot above to set this production's hero caption.</p>
@@ -995,7 +997,11 @@ function openProd(id){
   creditFieldDirty = false;
   showView("editor");
   $("editorTitle").textContent = current ? current.title : "New production";
-  FIELDS.forEach(f=> $("f_"+f).value = current?.[f] ?? "");
+  /* The homepage credit field holds the photographer's name only, like
+     the photo credit field: a stored full "Photography by …" line is
+     stripped back to the name on load, and saving stores what's typed —
+     the public site adds the prefix back when it prints the line. */
+  FIELDS.forEach(f=> $("f_"+f).value = f==="homepage_credit" ? stripCreditPrefix(current?.[f] ?? "") : (current?.[f] ?? ""));
   $("f_status").value = current?.status || "draft";
   if(!$("f_category").value) $("f_category").value = "play";
   if(current) setCredits(current.credits || []);
