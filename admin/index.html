@@ -516,6 +516,7 @@
         <h3 class="sect">Photos</h3>
         <p class="hint">The main image is the cover photo — set it with the Main button on any photo. If this production holds a homepage slot, the homepage hero uses the main photo unless you pick a different one with a photo's Homepage button.</p>
         <p class="hint" id="photosHeroHint" style="display:none"></p>
+        <p class="hint">Each photo's caption is its alt text — the words that appear if the photo doesn't load, are read aloud by screen readers, and help search engines understand the photo.</p>
         <div class="imgs" id="images"></div>
         <div class="check"><input type="checkbox" id="f_coming_soon">
           <span>Use the “Photographs coming soon” placeholder image — tick this and Save, and it becomes the main image until real photos replace it.</span></div>
@@ -528,8 +529,10 @@
         <div class="row"><input id="imgUrl" placeholder="https://…">
         <button class="btn ghost" id="addImgUrl" type="button">Add image</button></div>
         <div class="row">
-          <div><label for="imgCaption">Caption for new image</label><input id="imgCaption"></div>
-          <div><label for="imgCredit">Credit for new image</label><input id="imgCredit"></div>
+          <div><label for="imgCaption">Caption / alt text for new image</label><input id="imgCaption">
+            <small>This is the photo's alt text: it appears if the photo doesn't load, it's read aloud by screen readers, and search engines use it to understand the photo. Describe the set or the scene in a few words.</small></div>
+          <div><label for="imgCredit">Photographer for new image</label><input id="imgCredit">
+            <small>Just the name — “Photography by” is added automatically on the site. The field starts with this production's usual photographer; change it only when a photo is by someone else.</small></div>
         </div>
         <h3 class="sect">Homepage hero</h3>
         <p class="hint">The large rotating photos at the top of the homepage. Only productions with a slot appear there.</p>
@@ -986,6 +989,7 @@ async function applyIndexOrder(savedId, wantPos, oldRegion, newRegion){
 function openProd(id){
   current = productions.find(p=>p.id===id) || null;
   currentImages = [];
+  creditFieldDirty = false;
   showView("editor");
   $("editorTitle").textContent = current ? current.title : "New production";
   FIELDS.forEach(f=> $("f_"+f).value = current?.[f] ?? "");
@@ -1103,12 +1107,49 @@ $("deleteProd").onclick = async () => {
   current=null; showView("list");
   msg("Deleted."); loadProductions();
 };
+/* The credit field holds the photographer's name only — the public site
+   adds "Photography by" when it prints the line. Loading an existing
+   credit strips that prefix back off, and a new photo's field starts
+   from the production's prevailing photographer (the name on most of
+   its photos, else the main photo's), so the usual case needs no
+   typing. A stored value that is a whole credit sentence (Streetcar's
+   "Photos by Nanc Price for The Citadel Theatre, …") is not a name and
+   never lands in the field. Once Brian types in the field himself, the
+   default leaves it alone until the next production or save. */
+function stripCreditPrefix(v){
+  return String(v || "").replace(/^\s*photography by\s+/i, "").trim();
+}
+function creditNameOf(v){
+  const s = stripCreditPrefix(v);
+  if(!s || s.length > 60 || /\bby\b/i.test(s)) return "";
+  return s;
+}
+function prevailingPhotographer(images){
+  const counts = new Map();
+  (images || []).forEach(im => {
+    const n = creditNameOf(im.credit);
+    if(n) counts.set(n, (counts.get(n) || 0) + 1);
+  });
+  let best = "", bestN = 0;
+  counts.forEach((n, name) => { if(n > bestN){ best = name; bestN = n; } });
+  if(best) return best;
+  const main = (images || []).find(im => im.is_main);
+  return main ? creditNameOf(main.credit) : "";
+}
+let creditFieldDirty = false;
+$("imgCredit").addEventListener("input", () => { creditFieldDirty = true; });
+function prefillCreditField(){
+  if(creditFieldDirty) return;
+  $("imgCredit").value = prevailingPhotographer(currentImages);
+}
+
 async function loadImages(){
-  if(!current){ $("images").innerHTML="<small>Save the production first, then add images.</small>"; currentImages = []; renderHeroPhoto(); renderPhotosHeroHint(); return; }
+  if(!current){ $("images").innerHTML="<small>Save the production first, then add images.</small>"; currentImages = []; if(!creditFieldDirty) $("imgCredit").value = ""; renderHeroPhoto(); renderPhotosHeroHint(); return; }
   const { data, error } = await sb.from("production_images").select("*")
     .eq("production_id",current.id).order("sort_order");
   if(error) return msg(error.message,false);
   currentImages = data;
+  prefillCreditField();
   const heroId = homepageImageId();
   const slotted = !!current.homepage_slot;
   $("images").innerHTML = data.map(im=>`
@@ -1140,6 +1181,7 @@ async function addImage(url, storagePath){
     homepage_year: $("f_homepage_year").value||null,
     homepage_credit: $("f_homepage_credit").value||null });
   if(error) return msg(error.message,false);
+  creditFieldDirty = false;
   msg("Image added."); loadImages();
 }
 $("addImgUrl").onclick = () => { if(!current) return msg("Save production first",false);

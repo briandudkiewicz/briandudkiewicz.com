@@ -1419,6 +1419,22 @@
          venueAdded reports whether the venue had to be composed in —
          the old one-line format ended those lines with the year, so a
          composed line takes its year back (see companyWithYear). */
+      /* The photo credit line a production page shows. In the admin the
+         credit is entered as the photographer's name only, and the line
+         gains its "Photography by " here. A stored value that is already
+         a complete credit line — the full "Photography by …" form every
+         legacy row carries, or a longer sentence that already opens with
+         a by-phrase ("Photos by Nanc Price for The Citadel Theatre, …") —
+         passes through untouched, so existing pages print exactly what
+         they print today and no line ever gains the prefix twice. */
+      function creditLine(v) {
+        var s = (v == null ? "" : String(v)).trim();
+        if (!s) return "";
+        if (/^photography by\s/i.test(s)) return s;
+        if (/^photos? by\s/i.test(s)) return s;
+        return "Photography by " + s;
+      }
+
       function composeCompany(company, venue, city) {
         var line = company || "";
         var venueAdded = false;
@@ -2435,6 +2451,21 @@
               var gallery = ims.map(function (im) { return { src: relUrl(im.url), alt: im.caption || "" }; });
               var main = null;
               ims.forEach(function (im) { if (im.is_main && !main) main = im; });
+              /* The page's photo credit line comes from the photos' own
+                 credits — the main photo's first, else the first photo
+                 that carries one — normalized by creditLine, so a
+                 name-only credit gains its "Photography by". The
+                 production-level extra.photo_credit stays as the
+                 fallback for productions whose photos carry no credit;
+                 on the seeded catalogue the two agree, so the printed
+                 line is unchanged. */
+              var photoLine = "";
+              var creditSrc = (main && main.credit && String(main.credit).trim()) ? main : null;
+              if (!creditSrc) {
+                ims.forEach(function (im) { if (!creditSrc && im.credit && String(im.credit).trim()) creditSrc = im; });
+              }
+              if (creditSrc) photoLine = creditLine(creditSrc.credit);
+              if (!photoLine) photoLine = creditLine(extra.photo_credit || "");
               var cover = main ? relUrl(main.url)
                 : (r.main_image_url ? relUrl(r.main_image_url) : (gallery.length ? gallery[0].src : null));
               var p = {
@@ -2447,7 +2478,7 @@
                 byline: extra.byline || "",
                 company: r.company || "",
                 credits: parseJson(r.credits, []) || [],
-                photo: extra.photo_credit || "",
+                photo: photoLine,
                 quotes: (quotesBy[String(r.id)] || []).slice().sort(byOrder).map(function (q) {
                   var o = { text: q.quote, cite: q.source };
                   if (q.url) o.url = q.url;
