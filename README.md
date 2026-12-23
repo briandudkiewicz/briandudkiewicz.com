@@ -122,7 +122,9 @@ _Last updated: December 23, 2026._
   - **Set password** (in the sidebar, under Account): after signing in
     by magic link, you can set or change your own password there.
 - **What it edits:** productions, photos, the homepage slots, the
-  About text, and press quotes. Clicking a production opens its own
+  About text, and press quotes. The **homepage line** — the short line
+  under Brian's name on the homepage — is edited in the admin's About
+  card, above the About text, and stored in `site_content` alongside it. Clicking a production opens its own
   editor screen (Back returns to the list). Inside the editor:
   - **Credits are plain fields** — one Role + Name row per credit,
     with add/remove buttons. No JSON to type.

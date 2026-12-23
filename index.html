@@ -1407,16 +1407,46 @@
          in assets/thumbs/; the lightbox main view keeps the full-res file. */
       function thumbFor(src) { return src.replace("assets/", "assets/thumbs/"); }
 
+      /* The company line a production shows — on its grid card, its
+         production page and in the Productions index — is composed from
+         the company, venue and city fields. Rows loaded before the
+         company/venue/city cleanup carry the whole line inside the
+         company string ("The Segal Centre — Sylvan Adams Theatre,
+         Montreal, 2025") with venue and city empty or repeating a
+         fragment of it; cleaned rows carry the parts in their own
+         fields. Compose only the parts the line doesn't already name,
+         and the printed line comes out the same in both states.
+         venueAdded reports whether the venue had to be composed in —
+         the old one-line format ended those lines with the year, so a
+         composed line takes its year back (see companyWithYear). */
+      function composeCompany(company, venue, city) {
+        var line = company || "";
+        var venueAdded = false;
+        if (venue && line.indexOf(venue) === -1) {
+          line = line ? line + " — " + venue : venue;
+          venueAdded = true;
+        }
+        if (city && line.indexOf(city) === -1) {
+          line = line ? line + ", " + city : city;
+        }
+        return { line: line, venueAdded: venueAdded };
+      }
+
       /* Every production after 2019 carries its year wherever its company
          line shows — on its grid card and on its production page. The year
-         comes from the production's own verified year field; if the company
-         line already names it, nothing is added. Productions from 2019 and
-         earlier are left as they are. */
+         comes from the production's own verified year field; if the line
+         already names it, nothing is added. Productions from 2019 and
+         earlier are left as they are — except where the venue had to be
+         composed in above: the old one-line format carried the year at
+         the end of those lines ("… — Ed Mirvish Theatre, Toronto,
+         2019"), so a composed line takes its year back to stay identical. */
       function companyWithYear(p) {
-        if (p.year && p.year > 2019 && p.company.indexOf(String(p.year)) === -1) {
-          return p.company + ", " + p.year;
+        var c = composeCompany(p.company, p.venue, p.city);
+        var line = c.line;
+        if (p.year && line.indexOf(String(p.year)) === -1 && (c.venueAdded || p.year > 2019)) {
+          line += ", " + p.year;
         }
-        return p.company;
+        return line;
       }
 
       function renderGrid() {
@@ -2394,6 +2424,7 @@
                 })
               };
               if (r.venue) p.venue = r.venue;
+              if (r.city) p.city = r.city;
               if (gallery.length > 1) p.gallery = gallery;
               if (extra.honours && extra.honours.length) p.honours = extra.honours;
               if (r.video_url) p.trailer = r.video_url;
@@ -2422,7 +2453,16 @@
               var credits = parseJson(r.credits, []) || [];
               var role = "";
               credits.forEach(function (c) { if (c[1] === "Brian Dudkiewicz") role = c[0]; });
-              var comp = r.company || "";
+              /* The same composition the grid and production pages use, so
+                 the index prints the same line in both data states; a line
+                 whose venue was composed in takes its year back, the rule
+                 companyWithYear applies. (The year also appears in its own
+                 column — that duplication predates the cleanup.) */
+              var cc = composeCompany(r.company, r.venue, r.city);
+              var comp = cc.line;
+              if (cc.venueAdded && r.year && comp.indexOf(String(r.year)) === -1) {
+                comp += ", " + r.year;
+              }
               if (r.director) comp = comp ? comp + " / " + r.director : r.director;
               regions[region].push([extra.index_title || r.title,
                 role ? role + " Designer" : "", comp,
@@ -2462,6 +2502,24 @@
               var els = document.querySelectorAll(".about-copy > p");
               if (paras.length && els.length >= paras.length) {
                 els.forEach(function (el, i) { if (i < paras.length) el.textContent = paras[i]; });
+              }
+            }
+            var heroVal = null;
+            (content || []).forEach(function (c) { if (c.key === "hero_line") heroVal = c.value; });
+            if (heroVal && String(heroVal).trim()) {
+              var lineEl = document.querySelector(".hero-name .line");
+              if (lineEl) {
+                var lineTxt = String(heroVal).trim();
+                var cut = lineTxt.indexOf(". ");
+                lineEl.textContent = "";
+                if (cut > 0) {
+                  var boldPart = document.createElement("strong");
+                  boldPart.textContent = lineTxt.slice(0, cut + 1);
+                  lineEl.appendChild(boldPart);
+                  lineEl.appendChild(document.createTextNode(lineTxt.slice(cut + 1)));
+                } else {
+                  lineEl.textContent = lineTxt;
+                }
               }
             }
           } catch (e) { /* any surprise: the baked-in page stays */ }
