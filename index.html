@@ -429,8 +429,12 @@
         html { scroll-behavior: auto; }
         * { transition: none !important; animation: none !important; }
       }
-          .lb-trailer { margin: 0.45rem 0 0; font-size: 0.95rem; }
-      .lb-trailer a { color: var(--brass); text-underline-offset: 3px; }
+          .lb-video { position: absolute; inset: 0; background: #000; z-index: 3; }
+      .lb-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+      .lb-thumbs button.lb-vthumb img { filter: brightness(0.6); }
+      .lb-vthumb .lb-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 2.2rem; height: 2.2rem; border: 1.5px solid var(--brass); border-radius: 50%; background: rgba(0, 0, 0, 0.35); }
+      .lb-vthumb .lb-play::after { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-style: solid; border-width: 0.42rem 0 0.42rem 0.7rem; border-color: transparent transparent transparent var(--brass); }
+      .lb-vthumb .lb-vtag { position: absolute; left: 0; right: 0; bottom: 0.3rem; text-align: center; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; }
     </style>
   </head>
   <body>
@@ -656,7 +660,7 @@
         <div class="lb-stage" id="lb-stage">
           <img class="lb-img" id="lb-img" alt="Production photograph — set design by Brian Dudkiewicz" />
           <div class="lb-tile" id="lb-tile" hidden><div class="tile-in"><span class="t-k" id="lb-tile-k"></span><span class="t-t" id="lb-tile-t"></span></div></div>
-          <button type="button" class="lb-arrow" id="lb-arrow-prev" aria-label="Previous photo" hidden>
+          <div class="lb-video" id="lb-video" hidden><iframe id="lb-video-frame" title="Production trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div> <button type="button" class="lb-arrow" id="lb-arrow-prev" aria-label="Previous photo" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           </button>
           <button type="button" class="lb-arrow" id="lb-arrow-next" aria-label="Next photo" hidden>
@@ -668,7 +672,7 @@
         <div class="lb-body">
           <h3 id="lb-title"></h3>
           <p class="byline" id="lb-byline"></p>
-          <p class="company" id="lb-company"></p> <p class="lb-trailer" id="lb-trailer" hidden><a id="lb-trailer-a" href="#" target="_blank" rel="noopener">Watch the official trailer</a></p>
+          <p class="company" id="lb-company"></p>
           <dl class="lb-credits" id="lb-credits"></dl>
           <div id="lb-quotes-wrap" hidden>
             <h4 class="lb-quotes-head">On the set</h4>
@@ -1575,6 +1579,10 @@
       var lbByline = document.getElementById("lb-byline");
       var lbCompany = document.getElementById("lb-company");
       var lbCredits = document.getElementById("lb-credits");
+      var lbVideo = document.getElementById("lb-video");
+      var lbVideoFrame = document.getElementById("lb-video-frame");
+      var videoMode = false;
+      var currentVideoBtn = null;
       var lbQuotesWrap = document.getElementById("lb-quotes-wrap");
       var lbQuotes = document.getElementById("lb-quotes");
       var lbPhoto = document.getElementById("lb-photo");
@@ -1600,7 +1608,48 @@
       /* Show one photograph of the current gallery: update the stage and
          the thumb strip's pressed state, then quietly preload the
          neighbours so stepping feels instant. */
+      function trailerEmbed(url) {
+        if (!url) return null;
+        var m = String(url).match(/[?&]v=([\w-]{6,})/) || String(url).match(/youtu\.be\/([\w-]{6,})/);
+        return m ? "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0" : null;
+      }
+      function showVideo() {
+        var p = visible[currentIndex];
+        var src = p && trailerEmbed(p.trailer);
+        if (!src) return;
+        videoMode = true;
+        lbVideoFrame.src = src;
+        lbVideo.hidden = false;
+        lbImg.style.visibility = "hidden";
+        lbArrowPrev.hidden = true; lbArrowNext.hidden = true;
+        currentThumbBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        if (currentVideoBtn) currentVideoBtn.setAttribute("aria-pressed", "true");
+      }
+      function hideVideo() {
+        if (!videoMode && !lbVideoFrame.getAttribute("src")) { lbVideo.hidden = true; return; }
+        videoMode = false;
+        lbVideoFrame.removeAttribute("src");
+        lbVideo.hidden = true;
+        lbImg.style.visibility = "";
+        if (currentVideoBtn) currentVideoBtn.setAttribute("aria-pressed", "false");
+        if (!currentGallery.length) { currentThumbBtns.forEach(function (b) { b.setAttribute("aria-pressed", "true"); }); }
+        setPhotoNav(currentGallery.length > 0);
+      }
+      function makeVideoTile(p) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "lb-vthumb";
+        b.setAttribute("aria-label", "Watch the trailer for " + p.title);
+        b.setAttribute("aria-pressed", "false");
+        var t = document.createElement("img"); t.src = thumbFor(p.img); t.alt = ""; t.loading = "lazy"; t.decoding = "async";
+        var play = document.createElement("span"); play.className = "lb-play"; play.setAttribute("aria-hidden", "true");
+        var tag = document.createElement("span"); tag.className = "lb-vtag"; tag.textContent = "Trailer";
+        b.appendChild(t); b.appendChild(play); b.appendChild(tag);
+        b.addEventListener("click", showVideo);
+        return b;
+      }
       function showPhoto(j) {
+        hideVideo();
         if (!currentGallery.length) return;
         currentPhoto = ((j % currentGallery.length) + currentGallery.length) % currentGallery.length;
         var g = currentGallery[currentPhoto];
@@ -1624,6 +1673,8 @@
 
       function fillLightbox() {
         var p = visible[currentIndex];
+        hideVideo();
+        currentVideoBtn = null;
         lbThumbs.innerHTML = "";
         currentGallery = (p.gallery && p.gallery.length > 1) ? p.gallery : [];
         currentThumbBtns = [];
@@ -1632,6 +1683,7 @@
           lbImg.style.display = ""; lbTile.hidden = true;
           lbThumbs.hidden = false;
           setPhotoNav(true);
+          if (trailerEmbed(p.trailer)) { currentVideoBtn = makeVideoTile(p); lbThumbs.appendChild(currentVideoBtn); }
           currentGallery.forEach(function (g, j) {
             var b = document.createElement("button");
             b.type = "button";
@@ -1648,6 +1700,20 @@
           setPhotoNav(false);
           lbTile.hidden = true; lbImg.style.display = "";
           lbImg.src = p.img; lbImg.alt = p.alt;
+          if (trailerEmbed(p.trailer)) {
+            lbThumbs.hidden = false;
+            currentVideoBtn = makeVideoTile(p);
+            lbThumbs.appendChild(currentVideoBtn);
+            var pb = document.createElement("button");
+            pb.type = "button";
+            pb.setAttribute("aria-label", "Photograph of " + p.title);
+            pb.setAttribute("aria-pressed", "true");
+            var pt = document.createElement("img"); pt.src = thumbFor(p.img); pt.alt = ""; pt.loading = "lazy"; pt.decoding = "async";
+            pb.appendChild(pt);
+            pb.addEventListener("click", function () { hideVideo(); });
+            lbThumbs.appendChild(pb);
+            currentThumbBtns.push(pb);
+          }
         } else {
           lbThumbs.hidden = true;
           setPhotoNav(false);
@@ -1669,8 +1735,6 @@
         }
         lbByline.textContent = p.byline;
         lbCompany.textContent = companyWithYear(p);
-        var lbTrailer = document.getElementById("lb-trailer");
-        if (p.trailer) { document.getElementById("lb-trailer-a").href = p.trailer; lbTrailer.hidden = false; } else { lbTrailer.hidden = true; }
         lbCredits.innerHTML = "";
         p.credits.forEach(function (c) {
           var div = document.createElement("div");
@@ -1756,6 +1820,7 @@
       }
       function hideLightbox(opts) {
         opts = opts || {};
+        hideVideo();
         lb.classList.remove("open");
         lb.hidden = true;
         updateHeadState();
