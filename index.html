@@ -593,23 +593,23 @@
       <!-- ================= HOME: rotating cover photographs ================= -->
       <div class="hero">
         <div class="hero-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Featured productions">
-          <button type="button" class="hero-slide is-active" data-prod="othello" role="group" aria-roledescription="slide" aria-label="1 of 4: Othello at the Stratford Festival — view the production">
-            <img src="assets/img-61740fee5f3fc2a2.jpg" alt="Othello at the Stratford Festival, 2026: the company on the Tom Patterson thrust stage around Brian Dudkiewicz's curved, rust-red set pieces under blue light" fetchpriority="high" />
+          <button type="button" class="hero-slide is-active" data-prod="a-streetcar-named-desire" role="group" aria-roledescription="slide" aria-label="1 of 4: A Streetcar Named Desire at Citadel Theatre &amp; Theatre Calgary — Shoctor Theatre, Edmonton, 2024 · Max Bell Theatre, Calgary, 2025">
+            <img src="assets/img-348013243dadd005.jpg" alt="A Streetcar Named Desire at the Citadel Theatre: the full set — the Kowalski apartment open inside the New Orleans tenement facade, spiral staircase at left, Stella and Blanche at the table; set design by Brian Dudkiewicz; photography by Nanc Price" fetchpriority="high" />
           </button>
-          <button type="button" class="hero-slide" data-prod="strange-loop" role="group" aria-roledescription="slide" aria-label="2 of 4: A Strange Loop in Toronto — view the production" tabindex="-1" aria-hidden="true">
-            <img src="assets/img-c8384a32574f420e.jpg" alt="A Strange Loop in Toronto, 2025: Usher centre stage before Brian Dudkiewicz's sleek black panels edged in neon light, the Thoughts gathered around him" loading="lazy" />
+          <button type="button" class="hero-slide" data-prod="othello" role="group" aria-roledescription="slide" aria-label="2 of 4: Othello at Stratford Festival, Tom Patterson Theatre" tabindex="-1" aria-hidden="true">
+            <img src="assets/img-61740fee5f3fc2a2.jpg" alt="Othello at the Stratford Festival: the company on the Tom Patterson thrust stage around the curved, rust-red set pieces; set design by Brian Dudkiewicz; photography by David Hou" loading="lazy" />
           </button>
-          <button type="button" class="hero-slide" data-prod="into-the-woods" role="group" aria-roledescription="slide" aria-label="3 of 4: Into the Woods at St. Petersburg Opera — view the production" tabindex="-1" aria-hidden="true">
-            <img src="assets/img-287978103dd8267a.jpg" alt="Into the Woods at St. Petersburg Opera: a towering bare tree before a giant open storybook; set design by Brian Dudkiewicz; photography by Jim Swallow" loading="lazy" />
+          <button type="button" class="hero-slide" data-prod="billy-elliot" role="group" aria-roledescription="slide" aria-label="3 of 4: Billy Elliot at Neptune Theatre — Fountain Hall, Halifax, 2023" tabindex="-1" aria-hidden="true">
+            <img src="assets/img-23cb3e39f60fc05a.jpg" alt="Billy Elliot at Neptune Theatre, Halifax — production photograph 2 of 14; set design by Brian Dudkiewicz; photography by Stoo Metz" loading="lazy" />
           </button>
-          <button type="button" class="hero-slide" data-prod="million-dollar-quartet" role="group" aria-roledescription="slide" aria-label="4 of 4: Million Dollar Quartet at the Segal Centre, Montreal — view the production" tabindex="-1" aria-hidden="true">
+          <button type="button" class="hero-slide" data-prod="million-dollar-quartet" role="group" aria-roledescription="slide" aria-label="4 of 4: Million Dollar Quartet at Segal Centre, Montreal" tabindex="-1" aria-hidden="true">
             <img src="assets/img-060544610cf9b608.jpg" alt="Million Dollar Quartet at the Segal Centre: the Sun Records studio session in full swing; set design by Brian Dudkiewicz; photography by Andrée Lanthier and Itai Erdel" loading="lazy" />
           </button>
           <div class="hero-ui">
             <div class="hero-dots" role="group" aria-label="Choose cover photograph">
-              <button type="button" class="hero-dot" data-go="0" aria-current="true" aria-label="Photo 1: Othello"></button>
-              <button type="button" class="hero-dot" data-go="1" aria-current="false" aria-label="Photo 2: A Strange Loop"></button>
-              <button type="button" class="hero-dot" data-go="2" aria-current="false" aria-label="Photo 3: Into the Woods"></button>
+              <button type="button" class="hero-dot" data-go="0" aria-current="true" aria-label="Photo 1: A Streetcar Named Desire"></button>
+              <button type="button" class="hero-dot" data-go="1" aria-current="false" aria-label="Photo 2: Othello"></button>
+              <button type="button" class="hero-dot" data-go="2" aria-current="false" aria-label="Photo 3: Billy Elliot"></button>
               <button type="button" class="hero-dot" data-go="3" aria-current="false" aria-label="Photo 4: Million Dollar Quartet"></button>
             </div>
             <div class="hero-arrows">
@@ -624,9 +624,9 @@
         </div>
         <div class="wrap">
           <div class="hero-cap">
-            <span id="hero-label"><em>Othello</em> — Stratford Festival, Tom Patterson Theatre, 2026</span>
+            <span id="hero-label"><em>A Streetcar Named Desire</em> — Citadel Theatre & Theatre Calgary — Shoctor Theatre, Edmonton, 2024 · Max Bell Theatre, Calgary, 2025, 2024</span>
             <span class="hero-cap-r">
-              <span id="hero-credit">Photography by David Hou</span>
+              <span id="hero-credit"></span>
               <button type="button" id="hero-view">View production</button>
             </span>
           </div>
@@ -833,16 +833,17 @@
       /* ---------- Productions ---------- */
       var PRODUCTIONS = [
         {
-          id: "othello", title: "Othello", cat: "play", year: 2026, place: "Stratford Festival",
+          id: "othello", slug: "othello", title: "Othello", cat: "play", year: 2026, place: "Stratford Festival",
           img: "assets/img-61740fee5f3fc2a2.jpg",
-          alt: "Othello at the Stratford Festival: the company on the Tom Patterson thrust stage around the curved, rust-red set pieces; set design by Brian Dudkiewicz; photography by David Hou",
           gallery: [
             { src: "assets/img-61740fee5f3fc2a2.jpg", alt: "Othello at the Stratford Festival: the company on the Tom Patterson thrust stage around the curved, rust-red set pieces; set design by Brian Dudkiewicz; photography by David Hou" },
             { src: "assets/img-5dd09f7e3dcd3f82.jpg", alt: "Othello standing over a crawling Iago, framed by the set's tall arch; set design by Brian Dudkiewicz; photography by David Hou" },
-            { src: "assets/img-b7404cd6507c4d9e.jpg", alt: "Othello seated on the curved set piece reading, with Desdemona and Emilia standing by; set design by Brian Dudkiewicz; photography by David Hou" }
+            { src: "assets/img-b7404cd6507c4d9e.jpg", alt: "Othello seated on the curved set piece reading, with Desdemona and Emilia standing by; set design by Brian Dudkiewicz; photography by David Hou" },
           ],
+          alt: "Othello at the Stratford Festival: the company on the Tom Patterson thrust stage around the curved, rust-red set pieces; set design by Brian Dudkiewicz; photography by David Hou",
           byline: "By William Shakespeare",
-          company: "Stratford Festival — Tom Patterson Theatre, 2026",
+          company: "Stratford Festival",
+          venue: "Tom Patterson Theatre",
           credits: [["Director", "Haysam Kadri"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Gillian Gallow"], ["Lighting", "Siobhán Sleath"], ["Composer & Sound", "Thomas Ryder Payne"], ["Fight & Intimacy", "Anita Nittoly"]], honours: ["BroadwayWorld Toronto Award nomination — Best Scenic Design"], trailer: "https://www.youtube.com/watch?v=L_CiuIC7D5s",
           photo: "Photography by David Hou",
           quotes: [
@@ -852,77 +853,81 @@
             { text: "That restraint is most effective because the design begins to behave like Iago himself: unobtrusive at first, then increasingly controlling, narrowing the available space until the characters seem to have nowhere left to move.", cite: "When The Lights Come Up — A Considered Opinion" },
             { text: "In Othello, designer Brian Dudkiewicz gives us a series of suspended, broken metal arches, each snapped off-centre.", cite: "Ilana Lucas, Intermission Magazine", url: "https://www.intermissionmagazine.ca/reviews/stratford-tempest-othello/" },
             { text: "Brian Dudkiewicz’s set, with fractured frames suspended above the stage, reinforces the production’s visual emphasis on instability.", cite: "Our Theatre Voice", url: "https://ourtheatrevoice.com/voice-choice-stratfords-othello-offers-a-forceful-account-of-shakespeares-tragedy-anchored-by-disciplined-performances-and-a-sustained-sense-of-foreboding/" },
-            { text: "Director Kadri has given us a handsome Othello, with vaguely abstract sets by Brian Dudkiewicz that evoke ruined Byzantine palaces", cite: "OntarioStage.com", url: "https://ontariostage.com/othello-2026-stratford-festival/" }
+            { text: "Director Kadri has given us a handsome Othello, with vaguely abstract sets by Brian Dudkiewicz that evoke ruined Byzantine palaces", cite: "OntarioStage.com", url: "https://ontariostage.com/othello-2026-stratford-festival/" },
           ]
         },
         {
-          id: "strange-loop", title: "A Strange Loop", cat: "musical", year: 2025, place: "Toronto",
+          id: "a-strange-loop", slug: "a-strange-loop", title: "A Strange Loop", cat: "musical", year: 2025, place: "Toronto",
           img: "assets/img-c8384a32574f420e.jpg",
           alt: "A Strange Loop in Toronto: Usher centre stage before Brian Dudkiewicz's sleek black panels edged in neon light, the Thoughts gathered around him; photography by Dahlia Katz",
           byline: "Book, music & lyrics by Michael R. Jackson",
-          company: "Musical Stage Company · Soulpepper · Crow’s Theatre · TO Live — Young Centre, Toronto, 2025",
-          credits: [["Director", "Ray Hogg"], ["Set & Props", "Brian Dudkiewicz"], ["Sound", "Brian Kenny"]],
-          honours: ["2025 Dora Mavor Moore Awards nominee — Outstanding Achievement in Design, Scenic"], trailer: "https://www.youtube.com/watch?v=qXJNPr8k8As",
+          company: "Musical Stage Company · Soulpepper · Crow’s Theatre · TO Live",
+          venue: "Young Centre", city: "Toronto",
+          credits: [["Director", "Ray Hogg"], ["Set & Props", "Brian Dudkiewicz"], ["Sound", "Brian Kenny"]], honours: ["2025 Dora Mavor Moore Awards nominee — Outstanding Achievement in Design, Scenic"], trailer: "https://www.youtube.com/watch?v=qXJNPr8k8As",
           photo: "Photography by Dahlia Katz",
           quotes: [
             { text: "Brian Dudkiewicz’s masterful set design takes practicality to a whole new level.", cite: "A View from the Box" },
             { text: "There is a strong earthbound bleeding heart to their slap, as the six neatly emerge from the mirrored walls created with strong mindful attention to compartmentalization by scenic designer Brian Dudkiewicz.", cite: "front mezz junkies", url: "https://frontmezzjunkies.com/2025/05/02/a-strange-loop-toronto/" },
-            { text: "Brian Dudkiewicz’s scenic design features some hazy mirrored panels that loom over Usher—always reflecting and refracting.", cite: "Istvan Reviews", url: "https://istvandugalin.com/2025/05/02/a-strange-loop/" }
+            { text: "Brian Dudkiewicz’s scenic design features some hazy mirrored panels that loom over Usher—always reflecting and refracting.", cite: "Istvan Reviews", url: "https://istvandugalin.com/2025/05/02/a-strange-loop/" },
           ]
         },
         {
-          id: "clue", title: "Clue: On Stage", cat: "play", year: 2025, place: "Segal Centre, Montreal", img: "assets/img-a1af66bd570fac1b.jpg", venue: "The Segal Centre",
+          id: "clue-on-stage", slug: "clue-on-stage", title: "Clue: On Stage", cat: "play", year: 2025, place: "Segal Centre, Montreal",
+          img: "assets/img-a1af66bd570fac1b.jpg",
           alt: "Photographs coming soon — Clue: On Stage",
           byline: "By Sandy Rustin · Based on the screenplay by Jonathan Lynn and the Hasbro board game",
-          company: "The Segal Centre — Sylvan Adams Theatre, Montreal, 2025",
-          trailer: "https://www.youtube.com/watch?v=5sZ409GMkVs",
+          company: "The Segal Centre",
+          venue: "Sylvan Adams Theatre", city: "Montreal",
           credits: [["Director", "Lisa Rubin"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"], ["Lighting", "Sonoyo Nishikawa"], ["Sound", "Troy Slocum"], ["Fight Director", "Robert Montcalm"]], honours: ["META (Montreal English Theatre Awards) nomination — Outstanding Set Design"],
           photo: "",
           quotes: [
             { text: "Brian Dudkiewicz’s splendid and creative set design functions and fills the Sylvan Theatre stage.", cite: "Our Theatre Voice" },
             { text: "What worked for me was seeing some of the characters jump from square to square on Dudkiewicz’s stage floor plan.", cite: "Our Theatre Voice" },
-            { text: "The sets are absolutely wonderful. There are six rooms with secret openings and passageways. When the doors open, you can peek and see the furnishings inside before the room is pulled out onto the stage.", cite: "Curtains Up" }
+            { text: "The sets are absolutely wonderful. There are six rooms with secret openings and passageways. When the doors open, you can peek and see the furnishings inside before the room is pulled out onto the stage.", cite: "Curtains Up" },
           ]
         },
         {
-          id: "king-james", title: "King James", cat: "play", year: 2024, place: "Theatre Aquarius, Hamilton", img: "assets/img-a1af66bd570fac1b.jpg", venue: "Theatre Aquarius",
+          id: "king-james", slug: "king-james", title: "King James", cat: "play", year: 2024, place: "Theatre Aquarius, Hamilton",
+          img: "assets/img-a1af66bd570fac1b.jpg",
           alt: "Photographs coming soon — King James",
           byline: "By Rajiv Joseph",
           company: "Theatre Aquarius, Hamilton — in association with Alberta Theatre Projects, 2024",
-          trailer: "https://www.youtube.com/watch?v=b8vf6clyMdo",
-          credits: [["Director", "Haysam Kadri"], ["Set, Props & Costumes", "Brian Dudkiewicz"], ["Lighting", "Louise Guinand"], ["Sound", "Maddie Bautista"]],
+          venue: "Theatre Aquarius", city: "Hamilton",
+          credits: [["Director", "Haysam Kadri"], ["Set, Props & Costumes", "Brian Dudkiewicz"], ["Lighting", "Louise Guinand"], ["Sound", "Maddie Bautista"]], trailer: "https://www.youtube.com/watch?v=b8vf6clyMdo",
           photo: "Photography by Dahlia Katz",
           quotes: [
             { text: "Kadri’s stylish production uses a James-themed proscenium to frame the events of King James, with a fabulous mural by set designer Brian Dudkiewicz.", cite: "Intermission Magazine" },
             { text: "Dudkiewicz’s set evolves from a basement wine bar into a cluttered pawn shop.", cite: "Intermission Magazine" },
             { text: "A gorgeous rotating set design by Brian Dudkiewicz.", cite: "Steel City Reviews" },
-            { text: "Award winning Set & Props Designer Brian Dudkiewicz’s elicited applause as the turntable revolved to reveal a secondary location.", cite: "Caroline Russell-King, Postcard Reviews", url: "https://www.postcardreviews.com/post/king-james" }
+            { text: "Award winning Set & Props Designer Brian Dudkiewicz’s elicited applause as the turntable revolved to reveal a secondary location.", cite: "Caroline Russell-King, Postcard Reviews", url: "https://www.postcardreviews.com/post/king-james" },
           ]
         },
         {
-          id: "a-streetcar-named-desire", title: "A Streetcar Named Desire", cat: "play", year: 2024, place: "Citadel Theatre & Theatre Calgary", img: "assets/img-348013243dadd005.jpg", venue: "Citadel Theatre & Theatre Calgary",
+          id: "a-streetcar-named-desire", slug: "a-streetcar-named-desire", title: "A Streetcar Named Desire", cat: "play", year: 2024, place: "Citadel Theatre & Theatre Calgary",
+          img: "assets/img-348013243dadd005.jpg",
           gallery: [
             { src: "assets/img-348013243dadd005.jpg", alt: "A Streetcar Named Desire at the Citadel Theatre: the full set — the Kowalski apartment open inside the New Orleans tenement facade, spiral staircase at left, Stella and Blanche at the table; set design by Brian Dudkiewicz; photography by Nanc Price" },
             { src: "assets/img-bc15acc8e9cc694a.jpg", alt: "A Streetcar Named Desire at the Citadel Theatre: Blanche on the upper balcony above the spiral staircase, Stanley below with arms outstretched; set design by Brian Dudkiewicz; photography by Nanc Price" },
             { src: "assets/img-e95227f4a78c97de.jpg", alt: "A Streetcar Named Desire at the Citadel Theatre: the tenement facade at night, Jameela McNeil singing on the upper balcony and Eric Wigston on double bass in a pool of light below; set design by Brian Dudkiewicz; photography by Nanc Price" },
             { src: "assets/img-b5af77639a6ee1b7.jpg", alt: "A Streetcar Named Desire at the Citadel Theatre: the full width of the apartment under its ceiling fan, Stanley at left, Stella and Blanche embracing at right; set design by Brian Dudkiewicz; photography by Nanc Price" },
             { src: "assets/img-aea022cea6630667.jpg", alt: "A Streetcar Named Desire at the Citadel Theatre: the apartment in blue night light, Mitch and Blanche embracing at centre; set design by Brian Dudkiewicz; photography by Nanc Price" },
-            { src: "assets/img-9d8c60e4b1d2850a.jpg", alt: "A Streetcar Named Desire at the Citadel Theatre: Stanley perched on the kitchen table facing Blanche; set design by Brian Dudkiewicz; photography by Nanc Price" }
+            { src: "assets/img-9d8c60e4b1d2850a.jpg", alt: "A Streetcar Named Desire at the Citadel Theatre: Stanley perched on the kitchen table facing Blanche; set design by Brian Dudkiewicz; photography by Nanc Price" },
           ],
           alt: "A Streetcar Named Desire at the Citadel Theatre: the full set — the Kowalski apartment open inside the New Orleans tenement facade, spiral staircase at left, Stella and Blanche at the table; set design by Brian Dudkiewicz; photography by Nanc Price",
           byline: "By Tennessee Williams",
           company: "Citadel Theatre & Theatre Calgary — Shoctor Theatre, Edmonton, 2024 · Max Bell Theatre, Calgary, 2025",
-          trailer: "https://www.facebook.com/theatrecalgary/videos/1243981893353566/",
-          credits: [["Director", "Daryl Cloran"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Jessica Oostergo"], ["Lighting", "Bonnie Beecher"], ["Sound & Composition", "Joelysa Pankanea"], ["Fight & Intimacy", "Morgan Yamada"]],
+          venue: "Citadel Theatre & Theatre Calgary",
+          credits: [["Director", "Daryl Cloran"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Jessica Oostergo"], ["Lighting", "Bonnie Beecher"], ["Sound & Composition", "Joelysa Pankanea"], ["Fight & Intimacy", "Morgan Yamada"]], trailer: "https://www.facebook.com/theatrecalgary/videos/1243981893353566/",
           photo: "Photos by Nanc Price for The Citadel Theatre, featuring the cast of A Streetcar Named Desire (2024). Produced in association with Theatre Calgary.",
           quotes: [
             { text: "In an effort to enhance its visual dynamism, the production boasts lovely set design choices by Brian Dudkiewicz. The stifling, period-accurate apartment, while static, is never stale and creates a perfect battlefield for Stanley and Blanche’s rivalry.", cite: "Eve Beauchamp, Intermission Magazine", url: "https://www.intermissionmagazine.ca/reviews/streetcar-theatre-calgar/" },
             { text: "What stuck out to me the most is the backdrop: what at first looks like a painted New Orleans cityscape flat is later revealed to be a sky-high scrim, giving way to neon signs, a stage for flashbacks, and an elevated live band that charges the space with ghostly ethereality.", cite: "Eve Beauchamp, Intermission Magazine", url: "https://www.intermissionmagazine.ca/reviews/streetcar-theatre-calgar/" },
-            { text: "Brian Dudkiewicz’s set design allows for the musicians to be seen in transition between scenes. His set design of the small apartment on the Max Bell stage, while also being able to see the street outside, allows the audience to see all the actions of the characters.", cite: "Jenna Shummoogum", url: "https://jennashummoogum.com/a-streetcar-named-desire-is-a-depressing-but-stunning-production/" }
+            { text: "Brian Dudkiewicz’s set design allows for the musicians to be seen in transition between scenes. His set design of the small apartment on the Max Bell stage, while also being able to see the street outside, allows the audience to see all the actions of the characters.", cite: "Jenna Shummoogum", url: "https://jennashummoogum.com/a-streetcar-named-desire-is-a-depressing-but-stunning-production/" },
           ]
         },
         {
-          id: "into-the-woods", title: "Into the Woods", cat: "musical", year: 2017, place: "St. Petersburg Opera", img: "assets/img-287978103dd8267a.jpg",
+          id: "into-the-woods", slug: "into-the-woods", title: "Into the Woods", cat: "musical", year: 2017, place: "St. Petersburg Opera",
+          img: "assets/img-287978103dd8267a.jpg",
           gallery: [
             { src: "assets/img-287978103dd8267a.jpg", alt: "Into the Woods at St. Petersburg Opera: a towering bare tree before a giant open storybook; set design by Brian Dudkiewicz; photography by Jim Swallow" },
             { src: "assets/img-f08a0c62672461fa.jpg", alt: "Into the Woods at St. Petersburg Opera — production photograph 2 of 18; set design by Brian Dudkiewicz; photography by Jim Swallow" },
@@ -941,7 +946,7 @@
             { src: "assets/img-6bdd08dc0f5e6b4b.jpg", alt: "Into the Woods at St. Petersburg Opera — production photograph 15 of 18; set design by Brian Dudkiewicz; photography by Jim Swallow" },
             { src: "assets/img-e1f120b941b6a389.jpg", alt: "Into the Woods at St. Petersburg Opera — production photograph 16 of 18; set design by Brian Dudkiewicz; photography by Jim Swallow" },
             { src: "assets/img-de1801239b793231.jpg", alt: "Into the Woods at St. Petersburg Opera — production photograph 17 of 18; set design by Brian Dudkiewicz; photography by Jim Swallow" },
-            { src: "assets/img-da84b9fae6b7a1a9.jpg", alt: "Into the Woods at St. Petersburg Opera — production photograph 18 of 18; set design by Brian Dudkiewicz; photography by Jim Swallow" }
+            { src: "assets/img-da84b9fae6b7a1a9.jpg", alt: "Into the Woods at St. Petersburg Opera — production photograph 18 of 18; set design by Brian Dudkiewicz; photography by Jim Swallow" },
           ],
           alt: "Into the Woods at St. Petersburg Opera: a towering bare tree before a giant open storybook; set design by Brian Dudkiewicz; photography by Jim Swallow",
           byline: "Music & lyrics by Stephen Sondheim · Book by James Lapine",
@@ -951,11 +956,12 @@
           quotes: [
             { text: "Brian Dudkiewicz’s stage design is deceptively simple and simply effective: the rear wall is a gigantic storybook, opened to its full width. The centerpiece is an enormous, barren tree, around which the characters frolic and plot.", cite: "Bill DeYoung, Creative Loafing Tampa Bay" },
             { text: "Brian Dudkiewicz’s set is splendid in a minimalistic way. And the bare tree that was plopped in the center of it all was quite grandiose, towering, taking up most of the stage.", cite: "Peter Nason, BroadwayWorld" },
-            { text: "Brian Dudkiewicz’s scenic design, beautifully rendered, is very effective: an open book, discolored with age, and a prominent tree in front of that.", cite: "William S. Oser, Talkin’ Broadway" }
+            { text: "Brian Dudkiewicz’s scenic design, beautifully rendered, is very effective: an open book, discolored with age, and a prominent tree in front of that.", cite: "William S. Oser, Talkin’ Broadway" },
           ]
         },
         {
-          id: "indecent", title: "Indecent", cat: "play", year: 2019, place: "Segal Centre, Montreal", img: "assets/img-8892c1197aab136f.jpg",
+          id: "indecent", slug: "indecent", title: "Indecent", cat: "play", year: 2019, place: "Segal Centre, Montreal",
+          img: "assets/img-8892c1197aab136f.jpg",
           gallery: [
             { src: "assets/img-8892c1197aab136f.jpg", alt: "The Indecent set at the Segal Centre: a weathered wooden stage under the projected words 1906 Warsaw; set design by Brian Dudkiewicz; photography by Andrée Lanthier" },
             { src: "assets/img-5a61d69bc7334423.jpg", alt: "Brigitte Dajczer in Indecent at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Andrée Lanthier" },
@@ -965,21 +971,22 @@
             { src: "assets/img-541cd6a26261cc82.jpg", alt: "The company of Indecent at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Andrée Lanthier" },
             { src: "assets/img-30cfd5d3c6e09557.jpg", alt: "The company of Indecent at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Andrée Lanthier" },
             { src: "assets/img-8753d75164cb8d0b.jpg", alt: "The company of Indecent at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Andrée Lanthier" },
-            { src: "assets/img-6316ef4d8d3c6b9b.jpg", alt: "Julia Juhas and Cara Krisman in Indecent at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Andrée Lanthier" }
+            { src: "assets/img-6316ef4d8d3c6b9b.jpg", alt: "Julia Juhas and Cara Krisman in Indecent at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Andrée Lanthier" },
           ],
           alt: "The Indecent set at the Segal Centre: a weathered wooden stage under the projected words 1906 Warsaw; set design by Brian Dudkiewicz; photography by Andrée Lanthier",
           byline: "By Paula Vogel",
-          company: "The Segal Centre, Montreal",
-          credits: [["Director", "Lisa Rubin"], ["Choreographer", "Ray Hogg"], ["Music Director", "Nick Burgess"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"], ["Lighting", "Claude Accolas"]],
-          honours: ["META (Montreal English Theatre Awards) nomination", "BroadwayWorld Montreal Award nomination — Best Original Set Design (2019)"],
+          company: "The Segal Centre",
+          city: "Montreal",
+          credits: [["Director", "Lisa Rubin"], ["Choreographer", "Ray Hogg"], ["Music Director", "Nick Burgess"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"], ["Lighting", "Claude Accolas"]], honours: ["META (Montreal English Theatre Awards) nomination", "BroadwayWorld Montreal Award nomination — Best Original Set Design (2019)"],
           photo: "Photography by Andrée Lanthier",
           quotes: [
             { text: "The jaw-dropping production talents (especially in light of what’s involved) of set designer Brian Dudkiewicz, costume designer Louise Bourret, lighting designer Claude Accolas, the rhythmic paradise of the visual and auditory created by musical director Nick Burgess and choreographer Ray Hogg help immeasurably in rounding out this simply unforgettable theatrical experience.", cite: "OrcaSound", url: "https://www.orcasound.com/2019/05/06/deconstructing-definitions-of-decency-in-wild-whirlwind-as-rubin-brings-vogels-vision-to-the-segal/" },
-            { text: "Set Design of the Decade — Brian Dudkiewicz, Indecent, Segal Center for Performing Arts.", cite: "BroadwayWorld Montreal Awards, 2020 winners", url: "https://www.broadwayworld.com/montreal/article/Winners-Announced-For-The-2020-BroadwayWorld-Montreal-Awards-Segal-Center-Montreal-Theatre-Hub-More-Take-Home-Wins-20210112" }
+            { text: "Set Design of the Decade — Brian Dudkiewicz, Indecent, Segal Center for Performing Arts.", cite: "BroadwayWorld Montreal Awards, 2020 winners", url: "https://www.broadwayworld.com/montreal/article/Winners-Announced-For-The-2020-BroadwayWorld-Montreal-Awards-Segal-Center-Montreal-Theatre-Hub-More-Take-Home-Wins-20210112" },
           ]
         },
         {
-          id: "kinky-boots", title: "Kinky Boots", cat: "musical", year: 2023, place: "Drayton Entertainment", img: "assets/img-e61bd46588a4fe78.jpg",
+          id: "kinky-boots", slug: "kinky-boots", title: "Kinky Boots", cat: "musical", year: 2023, place: "Drayton Entertainment",
+          img: "assets/img-e61bd46588a4fe78.jpg",
           gallery: [
             { src: "assets/img-e61bd46588a4fe78.jpg", alt: "Kinky Boots at Drayton Entertainment: the shoe factory floor in full production-number colour; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
             { src: "assets/img-8801d0ca89dcb5e3.jpg", alt: "Kinky Boots at Drayton Entertainment — production photograph 2 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
@@ -995,20 +1002,20 @@
             { src: "assets/img-19a5ff4cf83e8dcb.jpg", alt: "Kinky Boots at Drayton Entertainment — production photograph 12 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
             { src: "assets/img-74886fe1ffef7360.jpg", alt: "Kinky Boots at Drayton Entertainment — production photograph 13 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
             { src: "assets/img-7d2b97165e34a93c.jpg", alt: "Kinky Boots at Drayton Entertainment — production photograph 14 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
-            { src: "assets/img-fd91e5e8f0d56b7c.jpg", alt: "Kinky Boots at Drayton Entertainment — production photograph 15 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" }
+            { src: "assets/img-fd91e5e8f0d56b7c.jpg", alt: "Kinky Boots at Drayton Entertainment — production photograph 15 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
           ],
           alt: "Kinky Boots at Drayton Entertainment: the shoe factory floor in full production-number colour; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri",
           byline: "By Cyndi Lauper & Harvey Fierstein",
           company: "Drayton Entertainment",
-          trailer: "https://www.youtube.com/watch?v=UbdozEv62qw",
-          credits: [["Director & Choreographer", "David Connolly"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Ivan Brozic"], ["Lighting", "Kaileigh Krysztofiak"]],
+          credits: [["Director & Choreographer", "David Connolly"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Ivan Brozic"], ["Lighting", "Kaileigh Krysztofiak"]], trailer: "https://www.youtube.com/watch?v=UbdozEv62qw",
           photo: "Photography by Hilary Gauld Camilleri",
           quotes: [
-            { text: "You will also see a top-notch set, from the outside of the old factory to the interior with a series of conveyor belts and racks of boxed shoes. The factory is converted to other locations as needed. For example, a boxing ring is swiftly created by the actors before your eyes.", cite: "Vicki Stokes, Entertain This Thought", url: "https://www.entertainthisthought.com/kinky-boot-2023/" }
+            { text: "You will also see a top-notch set, from the outside of the old factory to the interior with a series of conveyor belts and racks of boxed shoes. The factory is converted to other locations as needed. For example, a boxing ring is swiftly created by the actors before your eyes.", cite: "Vicki Stokes, Entertain This Thought", url: "https://www.entertainthisthought.com/kinky-boot-2023/" },
           ]
         },
         {
-          id: "billy-elliot", title: "Billy Elliot", cat: "musical", year: 2023, place: "Neptune Theatre, Halifax", img: "assets/img-87a613ab65abf2d1.jpg",
+          id: "billy-elliot", slug: "billy-elliot", title: "Billy Elliot", cat: "musical", year: 2023, place: "Neptune Theatre, Halifax",
+          img: "assets/img-87a613ab65abf2d1.jpg",
           gallery: [
             { src: "assets/img-87a613ab65abf2d1.jpg", alt: "Billy Elliot at Neptune Theatre, Halifax: the company in the miners’ hall on Brian Dudkiewicz’s two-level set; photography by Stoo Metz" },
             { src: "assets/img-23cb3e39f60fc05a.jpg", alt: "Billy Elliot at Neptune Theatre, Halifax — production photograph 2 of 14; set design by Brian Dudkiewicz; photography by Stoo Metz" },
@@ -1023,20 +1030,21 @@
             { src: "assets/img-45093551b07f8007.jpg", alt: "Billy Elliot at Neptune Theatre, Halifax — production photograph 11 of 14; set design by Brian Dudkiewicz; photography by Stoo Metz" },
             { src: "assets/img-1ead33548d6d0a0c.jpg", alt: "Billy Elliot at Neptune Theatre, Halifax — production photograph 12 of 14; set design by Brian Dudkiewicz; photography by Stoo Metz" },
             { src: "assets/img-74d76470b3db4bfd.jpg", alt: "Billy Elliot at Neptune Theatre, Halifax — production photograph 13 of 14; set design by Brian Dudkiewicz; photography by Stoo Metz" },
-            { src: "assets/img-ad5f7fcf8264c3e3.jpg", alt: "Billy Elliot at Neptune Theatre, Halifax — production photograph 14 of 14; set design by Brian Dudkiewicz; photography by Stoo Metz" }
+            { src: "assets/img-ad5f7fcf8264c3e3.jpg", alt: "Billy Elliot at Neptune Theatre, Halifax — production photograph 14 of 14; set design by Brian Dudkiewicz; photography by Stoo Metz" },
           ],
           alt: "Billy Elliot at Neptune Theatre, Halifax: the company in the miners’ hall on Brian Dudkiewicz’s two-level set; photography by Stoo Metz",
           byline: "Music by Elton John · Book & lyrics by Lee Hall",
-          company: "Neptune Theatre — Fountain Hall, Halifax, 2023",
-          trailer: "https://www.youtube.com/watch?v=CbLmOmEYgko",
-          credits: [["Director", "Jeremy Webb"], ["Choreographer", "Ray Hogg"], ["Music Director", "Paul De Gurse"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Lara De Bruijn"], ["Lighting", "Jess Lewis"], ["Projection", "Matt Downey"], ["Sound", "Jordan Palmer"]],
+          company: "Neptune Theatre",
+          venue: "Fountain Hall", city: "Halifax",
+          credits: [["Director", "Jeremy Webb"], ["Choreographer", "Ray Hogg"], ["Music Director", "Paul De Gurse"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Lara De Bruijn"], ["Lighting", "Jess Lewis"], ["Projection", "Matt Downey"], ["Sound", "Jordan Palmer"]], trailer: "https://www.youtube.com/watch?v=CbLmOmEYgko",
           photo: "Photography by Stoo Metz",
           quotes: [
-            { text: "Brian Dudkiwicz [sic]’s set creates the world of a tenement street, an apartment and a mineshaft elevator.", cite: "Elissa Barnard, NS Reviews", url: "https://nsreviews.blog/2023/05/04/billy-elliot-more-than-worth-the-wait-tickets-still-available/comment-page-1/" }
+            { text: "Brian Dudkiwicz [sic]’s set creates the world of a tenement street, an apartment and a mineshaft elevator.", cite: "Elissa Barnard, NS Reviews", url: "https://nsreviews.blog/2023/05/04/billy-elliot-more-than-worth-the-wait-tickets-still-available/comment-page-1/" },
           ]
         },
         {
-          id: "titanic", title: "Titanic", cat: "musical", year: 2019, place: "Grand Theatre, London", img: "assets/img-a42a74fb439efaa2.jpg",
+          id: "titanic", slug: "titanic", title: "Titanic", cat: "musical", year: 2019, place: "Grand Theatre, London",
+          img: "assets/img-a42a74fb439efaa2.jpg",
           gallery: [
             { src: "assets/img-a42a74fb439efaa2.jpg", alt: "Titanic at The Grand Theatre: passengers gathered on the great ship’s deck; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
             { src: "assets/img-365a07186dfd0b49.jpg", alt: "Titanic at The Grand Theatre, London — production photograph 2 of 10; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
@@ -1047,20 +1055,22 @@
             { src: "assets/img-5bb5219c919a48cf.jpg", alt: "Titanic at The Grand Theatre, London — production photograph 7 of 10; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
             { src: "assets/img-00683ae7a507cc30.jpg", alt: "Titanic at The Grand Theatre, London — production photograph 8 of 10; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
             { src: "assets/img-5393709cfd543d5f.jpg", alt: "Titanic at The Grand Theatre, London — production photograph 9 of 10; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
-            { src: "assets/img-3e8dc15655236882.jpg", alt: "Titanic at The Grand Theatre, London — production photograph 10 of 10; set design by Brian Dudkiewicz; photography by Dahlia Katz" }
+            { src: "assets/img-3e8dc15655236882.jpg", alt: "Titanic at The Grand Theatre, London — production photograph 10 of 10; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
           ],
           alt: "Titanic at The Grand Theatre: passengers gathered on the great ship’s deck; set design by Brian Dudkiewicz; photography by Dahlia Katz",
           byline: "By Maury Yeston & Peter Stone",
-          company: "The Grand Theatre, London",
+          company: "The Grand Theatre",
+          city: "London",
           credits: [["Director", "Andrew Tribe"], ["Choreographer", "Julie Tomaino"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Lisa Wright"], ["Lighting", "Michelle Ramsay"]],
           photo: "Photography by Dahlia Katz",
           quotes: [
             { text: "In the Grand’s production, Andrew Tribe wanted to capture the diversity and the coming together of people from all different backgrounds. This was shown in the set, designed by Brian Dudkiewicz using a two-level set, constructed to appear as though it was mounted on suitcases and parcels that would have been on the ship.", cite: "Violet-Rose Goens — production props notes, on the set’s design", url: "https://www.violetgoens.com/titanic-the-musical-props" },
-            { text: "The set centers around the luggage, which was carried onto the ship by the passengers during the embarkation scene, make up the background of the at-sea scenes and float during the sinking of the Titanic scenes.", cite: "Violet-Rose Goens — production props notes, on the set’s design", url: "https://www.violetgoens.com/titanic-the-musical-props" }
+            { text: "The set centers around the luggage, which was carried onto the ship by the passengers during the embarkation scene, make up the background of the at-sea scenes and float during the sinking of the Titanic scenes.", cite: "Violet-Rose Goens — production props notes, on the set’s design", url: "https://www.violetgoens.com/titanic-the-musical-props" },
           ]
         },
         {
-          id: "jukebox-hero", title: "Jukebox Hero", cat: "musical", year: 2019, place: "Ed Mirvish Theatre, Toronto", img: "assets/img-c5d3449c8d1b2f7e.jpg",
+          id: "jukebox-hero", slug: "jukebox-hero", title: "Jukebox Hero", cat: "musical", year: 2019, place: "Ed Mirvish Theatre, Toronto",
+          img: "assets/img-c5d3449c8d1b2f7e.jpg",
           gallery: [
             { src: "assets/img-c5d3449c8d1b2f7e.jpg", alt: "Jukebox Hero at the Ed Mirvish Theatre, Toronto: the band on the brick-and-steel set beneath the red-lit gantry; set design by Brian Dudkiewicz; photography by Don Molyneaux" },
             { src: "assets/img-e1743ebe8dcc3450.jpg", alt: "Jukebox Hero at the Ed Mirvish Theatre, Toronto — production photograph 2 of 13; set design by Brian Dudkiewicz; photography by Don Molyneaux" },
@@ -1074,19 +1084,21 @@
             { src: "assets/img-0e43425df1c35e70.jpg", alt: "Jukebox Hero at the Ed Mirvish Theatre, Toronto — production photograph 10 of 13; set design by Brian Dudkiewicz; photography by Don Molyneaux" },
             { src: "assets/img-afaa572ebada2291.jpg", alt: "Jukebox Hero at the Ed Mirvish Theatre, Toronto — production photograph 11 of 13; set design by Brian Dudkiewicz; photography by Don Molyneaux" },
             { src: "assets/img-d6c9f4edd9132cf2.jpg", alt: "Jukebox Hero at the Ed Mirvish Theatre, Toronto — production photograph 12 of 13; set design by Brian Dudkiewicz; photography by Don Molyneaux" },
-            { src: "assets/img-0fddb786674e21f0.jpg", alt: "Jukebox Hero at the Ed Mirvish Theatre, Toronto — production photograph 13 of 13; set design by Brian Dudkiewicz; photography by Don Molyneaux" }
+            { src: "assets/img-0fddb786674e21f0.jpg", alt: "Jukebox Hero at the Ed Mirvish Theatre, Toronto — production photograph 13 of 13; set design by Brian Dudkiewicz; photography by Don Molyneaux" },
           ],
           alt: "Jukebox Hero at the Ed Mirvish Theatre, Toronto: the band on the brick-and-steel set beneath the red-lit gantry; set design by Brian Dudkiewicz; photography by Don Molyneaux",
           byline: "Featuring the music of Foreigner · Book by Dick Clement & Ian La Frenais",
-          company: "Annerin Productions — Ed Mirvish Theatre, Toronto, 2019",
+          company: "Annerin Productions",
+          venue: "Ed Mirvish Theatre", city: "Toronto",
           credits: [["Director", "Randy Johnson"], ["Choreographer", "Tracey Flye"], ["Musical Director", "Mark Camilleri"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Michelle Bohn"], ["Lighting", "Ryan O’Gara"], ["Sound", "Ben Selke"]],
           photo: "Photography by Don Molyneaux",
           quotes: [
-            { text: "The Calgary Herald reported that the response was “electric” from a “near-capacity crowd” with critics lauding its “eye-popping set.”", cite: "Calgary Herald — on the Calgary workshop production, 2018 (as reported in Annerin Productions’ release)", url: "https://bravewords.com/news/foreigner-s-jukebox-hero-musical-to-make-world-premiere-in-toronto-preview-video/" }
+            { text: "The Calgary Herald reported that the response was “electric” from a “near-capacity crowd” with critics lauding its “eye-popping set.”", cite: "Calgary Herald — on the Calgary workshop production, 2018 (as reported in Annerin Productions’ release)", url: "https://bravewords.com/news/foreigner-s-jukebox-hero-musical-to-make-world-premiere-in-toronto-preview-video/" },
           ]
         },
         {
-          id: "million-dollar-quartet", title: "Million Dollar Quartet", cat: "musical", year: 2017, place: "Segal Centre, Montreal", img: "assets/img-060544610cf9b608.jpg",
+          id: "million-dollar-quartet", slug: "million-dollar-quartet", title: "Million Dollar Quartet", cat: "musical", year: 2017, place: "Segal Centre, Montreal",
+          img: "assets/img-060544610cf9b608.jpg",
           gallery: [
             { src: "assets/img-060544610cf9b608.jpg", alt: "Million Dollar Quartet at the Segal Centre: the Sun Records studio session in full swing; set design by Brian Dudkiewicz; photography by Andrée Lanthier and Itai Erdel" },
             { src: "assets/img-ffc024a2c8b5ad37.jpg", alt: "The company of Million Dollar Quartet at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Andrée Lanthier and Itai Erdel" },
@@ -1096,11 +1108,12 @@
             { src: "assets/img-8816f491fa14376d.jpg", alt: "Graham, Murphy, Krissa, Seals, Loye in Million Dollar Quartet at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Andrée Lanthier and Itai Erdel" },
             { src: "assets/img-2e3d3e90f059991b.jpg", alt: "The company of Million Dollar Quartet at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Andrée Lanthier and Itai Erdel" },
             { src: "assets/img-cef595ac7b88a221.jpg", alt: "Million Dollar Quartet at the Segal Centre, Montreal — production photograph 8 of 9; set design by Brian Dudkiewicz; photography by Andrée Lanthier and Itai Erdel" },
-            { src: "assets/img-f2d56eebf74b29e6.jpg", alt: "Million Dollar Quartet at the Segal Centre, Montreal — production photograph 9 of 9; set design by Brian Dudkiewicz; photography by Andrée Lanthier and Itai Erdel" }
+            { src: "assets/img-f2d56eebf74b29e6.jpg", alt: "Million Dollar Quartet at the Segal Centre, Montreal — production photograph 9 of 9; set design by Brian Dudkiewicz; photography by Andrée Lanthier and Itai Erdel" },
           ],
           alt: "Million Dollar Quartet at the Segal Centre: the Sun Records studio session in full swing; set design by Brian Dudkiewicz; photography by Andrée Lanthier and Itai Erdel",
           byline: "The music of Elvis Presley, Johnny Cash, Carl Perkins & Jerry Lee Lewis",
-          company: "Segal Centre for Performing Arts / Place des Arts, Montreal",
+          company: "Segal Centre for Performing Arts / Place des Arts",
+          city: "Montreal",
           credits: [["Director", "Lisa Rubin"], ["Musical Director", "David Terriault"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"], ["Lighting", "Itai Erdel"]],
           photo: "Photography by Andrée Lanthier and Itai Erdel",
           quotes: [
@@ -1108,11 +1121,12 @@
             { text: "The stunningly intricate set design is by Brian Dudkiewicz.", cite: "Camila Fitzgibbon, Montreal Theatre Hub" },
             { text: "Having been to Sun Studio in Memphis I can confirm that set designer Brian Dudkiewicz hit it bang on.", cite: "Sandra Philips, Smart Montreal" },
             { text: "The set is minimal but full of beautiful period details. It is an easy set that allows free movement keeping the action in context.", cite: "Yolande Ramsay, CurtainsUp" },
-            { text: "Décors brillants et intelligents de Brian Dudkiewicz qui se marient admirablement bien aux costumes de Louise Bourret et aux éclairages d’Itai Erdal.", cite: "Élie Castiel, Séquences — “brilliant and intelligent sets”" }
+            { text: "Décors brillants et intelligents de Brian Dudkiewicz qui se marient admirablement bien aux costumes de Louise Bourret et aux éclairages d’Itai Erdal.", cite: "Élie Castiel, Séquences — “brilliant and intelligent sets”" },
           ]
         },
         {
-          id: "newsies", title: "Newsies", cat: "musical", year: 2017, place: "Orlando Repertory Theatre", img: "assets/img-4af175448e3e1ba2.jpg",
+          id: "newsies", slug: "newsies", title: "Newsies", cat: "musical", year: 2017, place: "Orlando Repertory Theatre",
+          img: "assets/img-4af175448e3e1ba2.jpg",
           gallery: [
             { src: "assets/img-4af175448e3e1ba2.jpg", alt: "Newsies at Orlando Repertory Theatre: newsboys mid-leap on a New York rooftop set; set design by Brian Dudkiewicz; photography by Michael Cairns & George Jackson" },
             { src: "assets/img-3cfdd2baef6e7281.jpg", alt: "Newsies at Orlando Repertory Theatre — production photograph 2 of 17; set design by Brian Dudkiewicz; photography by Michael Cairns & George Jackson" },
@@ -1130,16 +1144,18 @@
             { src: "assets/img-a13fc279dc2f88f4.jpg", alt: "Newsies at Orlando Repertory Theatre — production photograph 14 of 17; set design by Brian Dudkiewicz; photography by Michael Cairns & George Jackson" },
             { src: "assets/img-a5f2f23000574cbf.jpg", alt: "Newsies at Orlando Repertory Theatre — production photograph 15 of 17; set design by Brian Dudkiewicz; photography by Michael Cairns & George Jackson" },
             { src: "assets/img-db5549fdebedbfa6.jpg", alt: "Newsies at Orlando Repertory Theatre — production photograph 16 of 17; set design by Brian Dudkiewicz; photography by Michael Cairns & George Jackson" },
-            { src: "assets/img-1e0f63c54bace889.jpg", alt: "Newsies at Orlando Repertory Theatre — production photograph 17 of 17; set design by Brian Dudkiewicz; photography by Michael Cairns & George Jackson" }
+            { src: "assets/img-1e0f63c54bace889.jpg", alt: "Newsies at Orlando Repertory Theatre — production photograph 17 of 17; set design by Brian Dudkiewicz; photography by Michael Cairns & George Jackson" },
           ],
           alt: "Newsies at Orlando Repertory Theatre: newsboys mid-leap on a New York rooftop set; set design by Brian Dudkiewicz; photography by Michael Cairns & George Jackson",
           byline: "Music by Alan Menken · Lyrics by Jack Feldman · Book by Harvey Fierstein",
           company: "Orlando Repertory Theatre",
           credits: [["Director", "Steve MacKinnon"], ["Choreography", "Spencer Morrow"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Wes Jenkins"], ["Lighting", "George Jackson"]],
-          photo: "Photography by Michael Cairns & George Jackson"
+          photo: "Photography by Michael Cairns & George Jackson",
+          quotes: []
         },
         {
-          id: "newsies-drayton", slug: "newsies-drayton", title: "Newsies", cat: "musical", year: 2019, place: "Drayton Entertainment", img: "assets/img-30cbc4ea2a60bfe5.jpg",
+          id: "newsies-drayton", slug: "newsies-drayton", title: "Newsies", cat: "musical", year: 2019, place: "Drayton Entertainment",
+          img: "assets/img-30cbc4ea2a60bfe5.jpg",
           gallery: [
             { src: "assets/img-30cbc4ea2a60bfe5.jpg", alt: "The company in Newsies at Drayton Entertainment; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri and Darlene O’Rourke" },
             { src: "assets/img-da9e7ee358d075d7.jpg", alt: "The company of Newsies at Drayton Entertainment; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri and Darlene O’Rourke" },
@@ -1152,21 +1168,21 @@
             { src: "assets/img-f34cbd4627096104.jpg", alt: "Newsies at Drayton Entertainment — production photograph 9 of 12; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri and Darlene O’Rourke" },
             { src: "assets/img-c8c74183ede524af.jpg", alt: "Newsies at Drayton Entertainment — production photograph 10 of 12; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri and Darlene O’Rourke" },
             { src: "assets/img-5f736feed5f0a8af.jpg", alt: "Newsies at Drayton Entertainment — production photograph 11 of 12; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri and Darlene O’Rourke" },
-            { src: "assets/img-5fee70182ba1ce25.jpg", alt: "Newsies at Drayton Entertainment — production photograph 12 of 12; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri and Darlene O’Rourke" }
+            { src: "assets/img-5fee70182ba1ce25.jpg", alt: "Newsies at Drayton Entertainment — production photograph 12 of 12; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri and Darlene O’Rourke" },
           ],
           alt: "The company in Newsies at Drayton Entertainment; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri and Darlene O’Rourke",
           byline: "Music by Alan Menken · Lyrics by Jack Feldman · Book by Harvey Fierstein",
           company: "Drayton Entertainment — Huron Country Playhouse, Grand Bend · St. Jacobs Country Playhouse, 2019",
-          credits: [["Director", "David Connolly"], ["Choreographer", "Marc Kimelman"], ["Music Director", "Mark Camilleri"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Rachel Berchtold & Adrienne Pink"], ["Lighting", "Kaileigh Krysztofiak"], ["Assistant Choreographer", "Josh Assor"], ["Fight Director", "Joe Bostick"]],
-          honours: ["BroadwayWorld nomination — Set Design of the Decade"],
+          credits: [["Director", "David Connolly"], ["Choreographer", "Marc Kimelman"], ["Music Director", "Mark Camilleri"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Rachel Berchtold & Adrienne Pink"], ["Lighting", "Kaileigh Krysztofiak"], ["Assistant Choreographer", "Josh Assor"], ["Fight Director", "Joe Bostick"]], honours: ["BroadwayWorld nomination — Set Design of the Decade"],
           photo: "Photography by Hilary Gauld Camilleri and Darlene O’Rourke",
           quotes: [
             { text: "“Newsies” set designer Brian Dudkiewicz has done an exceptional job recreating a New York City tenement where some of the newsies live, often sleeping rough on the metal platforms. Dudkiewicz’s set has all the starkness of poverty, where the poor lived in grubby apartments, windows covered in ragged paper. This is a place where people lived in quiet desperation.", cite: "Valarie Hill, The Record" },
-            { text: "I loved the set design by Brian Dudkiewicz which consisted mainly of movable sets of metal stairs against the backdrop of a brick wall. The design, both functional and attractive, evokes the architecture of late 19th century Manhattan tenements and demonstrates that a great set designer can do a lot even in a relatively small theatre.", cite: "Gone With The Family", url: "https://www.gonewiththefamily.com/2019/07/drayton-entertainment-review-of-disneys-newsies.html" }
+            { text: "I loved the set design by Brian Dudkiewicz which consisted mainly of movable sets of metal stairs against the backdrop of a brick wall. The design, both functional and attractive, evokes the architecture of late 19th century Manhattan tenements and demonstrates that a great set designer can do a lot even in a relatively small theatre.", cite: "Gone With The Family", url: "https://www.gonewiththefamily.com/2019/07/drayton-entertainment-review-of-disneys-newsies.html" },
           ]
         },
         {
-          id: "bad-jews", title: "Bad Jews", cat: "play", year: 2016, place: "Segal Centre, Montreal", img: "assets/img-3334a6baa8608bc0.jpg",
+          id: "bad-jews", slug: "bad-jews", title: "Bad Jews", cat: "play", year: 2016, place: "Segal Centre, Montreal",
+          img: "assets/img-3334a6baa8608bc0.jpg",
           gallery: [
             { src: "assets/img-3334a6baa8608bc0.jpg", alt: "Bad Jews at the Segal Centre: two cousins face off in a Manhattan studio apartment; set design by Brian Dudkiewicz; photography by Antoine Saito" },
             { src: "assets/img-90a01aea739cc376.jpg", alt: "Jake Goldsbie, Sarah Segal Lazar in Bad Jews at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Antoine Saito" },
@@ -1179,73 +1195,77 @@
             { src: "assets/img-2ed5af8e2d5da98c.jpg", alt: "Bad Jews at the Segal Centre, Montreal — production photograph 9 of 12; set design by Brian Dudkiewicz; photography by Antoine Saito" },
             { src: "assets/img-c2eec54abc5e7051.jpg", alt: "Bad Jews at the Segal Centre, Montreal — production photograph 10 of 12; set design by Brian Dudkiewicz; photography by Antoine Saito" },
             { src: "assets/img-6b5f13d8a3244c69.jpg", alt: "Bad Jews at the Segal Centre, Montreal — production photograph 11 of 12; set design by Brian Dudkiewicz; photography by Antoine Saito" },
-            { src: "assets/img-4bf6f981e282348c.jpg", alt: "Bad Jews at the Segal Centre, Montreal — production photograph 12 of 12; set design by Brian Dudkiewicz; photography by Antoine Saito" }
+            { src: "assets/img-4bf6f981e282348c.jpg", alt: "Bad Jews at the Segal Centre, Montreal — production photograph 12 of 12; set design by Brian Dudkiewicz; photography by Antoine Saito" },
           ],
           alt: "Bad Jews at the Segal Centre: two cousins face off in a Manhattan studio apartment; set design by Brian Dudkiewicz; photography by Antoine Saito",
           byline: "By Joshua Harmon",
-          company: "The Segal Centre for Performing Arts, Montreal",
-          credits: [["Director", "Lisa Rubin"], ["Set, Props & Costumes", "Brian Dudkiewicz"], ["Lighting", "Itai Erdal"], ["Sound", "Dmitri Marine"]],
-          trailer: "https://www.youtube.com/watch?v=7Ky43Y4eY2E",
+          company: "The Segal Centre for Performing Arts",
+          city: "Montreal",
+          credits: [["Director", "Lisa Rubin"], ["Set, Props & Costumes", "Brian Dudkiewicz"], ["Lighting", "Itai Erdal"], ["Sound", "Dmitri Marine"]], trailer: "https://www.youtube.com/watch?v=7Ky43Y4eY2E",
           photo: "Photography by Antoine Saito",
           quotes: [
             { text: "Brian Dudkiewicz has designed a well appointed Manhattan studio apartment for Jonah — bathroom up stage, next to a small kitchen and counter with two high chairs, then the door of the apartment at the end. While it’s fine for one person, the studio looks cramped with Jonah in his underwear on his double-sized pull-out bed, next to which is Daphna’s blow-up mattress on the floor.", cite: "Lynn Slotkin, The Slotkin Letter", url: "https://slotkinletter.com/2018/11/review-bad-jews" },
             { text: "The expertly crafted set design and fantastic costuming contrast creations of Brian Dudkiewicz create just the right setting for the pending big boom when the mega-merry-go-round of psychic pain and inner exploration comes to a sudden, screeching halt.", cite: "OrcaSound", url: "https://www.orcasound.com/2017/11/13/the-good-the-bad-and-the-uncomfortably-ugly-fiery-family-drama-ablaze-in-bad-jews-segal-return/" },
-            { text: "Bad Jews, with its inventive set by Brian Dudkiewicz, continues at the Segal Centre.", cite: "Westmount Magazine", url: "https://www.westmountmag.ca/bad-jews-2/" }
+            { text: "Bad Jews, with its inventive set by Brian Dudkiewicz, continues at the Segal Centre.", cite: "Westmount Magazine", url: "https://www.westmountmag.ca/bad-jews-2/" },
           ]
         },
         {
-          id: "prayer", title: "Prayer for the French Republic", cat: "play", year: 2023, place: "Segal Centre, Montreal", img: "assets/img-a1af66bd570fac1b.jpg", venue: "The Segal Centre",
+          id: "prayer-for-the-french-republic", slug: "prayer-for-the-french-republic", title: "Prayer for the French Republic", cat: "play", year: 2023, place: "Segal Centre, Montreal",
+          img: "assets/img-a1af66bd570fac1b.jpg",
           alt: "Photographs coming soon — Prayer for the French Republic",
           byline: "By Joshua Harmon · Canadian Premiere",
-          company: "The Segal Centre — Sylvan Adams Theatre, Montreal, 2023",
-          trailer: "https://www.youtube.com/watch?v=NJgweiOOByI",
-          credits: [["Director", "Lisa Rubin"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"]],
-          honours: ["META (Montreal English Theatre Awards) nomination — Outstanding Set Design", "META (Montreal English Theatre Awards) nomination — Outstanding PACT Production"],
+          company: "The Segal Centre",
+          venue: "Sylvan Adams Theatre", city: "Montreal",
+          credits: [["Director", "Lisa Rubin"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"]], honours: ["META (Montreal English Theatre Awards) nomination — Outstanding Set Design", "META (Montreal English Theatre Awards) nomination — Outstanding PACT Production"], trailer: "https://www.youtube.com/watch?v=NJgweiOOByI",
           photo: "",
           quotes: [
-            { text: "Outstanding Set Design nominee — Brian Dudkiewicz, Prayer for the French Republic.", cite: "METAs (Montreal English Theatre Awards), 2022–23 nominees", url: "https://metas.ca/news/22-23-nominees" }
+            { text: "Outstanding Set Design nominee — Brian Dudkiewicz, Prayer for the French Republic.", cite: "METAs (Montreal English Theatre Awards), 2022–23 nominees", url: "https://metas.ca/news/22-23-nominees" },
           ]
         },
         {
-          id: "controlled-damage", title: "Controlled Damage", cat: "play", year: 2023, place: "Grand Theatre, London", img: "assets/img-c2aa74ef7dc596d0.jpg",
+          id: "controlled-damage", slug: "controlled-damage", title: "Controlled Damage", cat: "play", year: 2023, place: "Grand Theatre, London",
+          img: "assets/img-c2aa74ef7dc596d0.jpg",
           gallery: [
             { src: "assets/img-c2aa74ef7dc596d0.jpg", alt: "Controlled Damage at The Grand Theatre, London: the ensemble inside the neon-rod cube; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
             { src: "assets/img-786421c18c06f10a.jpg", alt: "Controlled Damage at The Grand Theatre, London — production photograph 2 of 6; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
             { src: "assets/img-e92607570e5ee88b.jpg", alt: "Controlled Damage at The Grand Theatre, London — production photograph 3 of 6; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
             { src: "assets/img-7571a509f7a0ffee.jpg", alt: "Controlled Damage at The Grand Theatre, London — production photograph 4 of 6; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
             { src: "assets/img-037173e9a0d8fbb5.jpg", alt: "Controlled Damage at The Grand Theatre, London — production photograph 5 of 6; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
-            { src: "assets/img-d401689623dac2fe.jpg", alt: "Viola Desmond in Controlled Damage at The Grand Theatre, London; set design by Brian Dudkiewicz; photography by Dahlia Katz" }
+            { src: "assets/img-d401689623dac2fe.jpg", alt: "Viola Desmond in Controlled Damage at The Grand Theatre, London; set design by Brian Dudkiewicz; photography by Dahlia Katz" },
           ],
           alt: "Controlled Damage at The Grand Theatre, London: the ensemble inside the neon-rod cube; set design by Brian Dudkiewicz; photography by Dahlia Katz",
           byline: "By Andrea Scott · Ontario Premiere",
-          company: "The Grand Theatre — Spriet Stage, London, 2023",
-          trailer: "https://www.youtube.com/watch?v=wpNTLlihCm4",
-          credits: [["Director", "Ray Hogg"], ["Assistant Directors", "Kaylee Harwood & Lennette Randall"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Ming Wong"], ["Lighting", "Jareth Li"], ["Projection", "VideoCompany"], ["Sound", "Richard Feren"]],
+          company: "The Grand Theatre",
+          venue: "Spriet Stage", city: "London",
+          credits: [["Director", "Ray Hogg"], ["Assistant Directors", "Kaylee Harwood & Lennette Randall"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Ming Wong"], ["Lighting", "Jareth Li"], ["Projection", "VideoCompany"], ["Sound", "Richard Feren"]], trailer: "https://www.youtube.com/watch?v=wpNTLlihCm4",
           photo: "Photography by Dahlia Katz",
           quotes: [
             { text: "Here, the combined efforts of director Ray Hogg, set designer Brian Dudkiewicz, lighting designer Jareth Li, and VideoCompany’s projection design play with the idea of spectatorship, positioning both audience and ensemble members as witnesses to Viola’s story.", cite: "Charlotte Lilley, Intermission Magazine", url: "https://www.intermissionmagazine.ca/reviews/review-controlled-damage-at-the-grand-theatre/" },
-            { text: "Throughout the play, Viola remains inside the smaller of the two nested boxes which make up the play’s minimalistic set, while ensemble members not currently performing in a given scene line the box’s periphery as a sort of ancillary audience.", cite: "Charlotte Lilley, Intermission Magazine", url: "https://www.intermissionmagazine.ca/reviews/review-controlled-damage-at-the-grand-theatre/" }
+            { text: "Throughout the play, Viola remains inside the smaller of the two nested boxes which make up the play’s minimalistic set, while ensemble members not currently performing in a given scene line the box’s periphery as a sort of ancillary audience.", cite: "Charlotte Lilley, Intermission Magazine", url: "https://www.intermissionmagazine.ca/reviews/review-controlled-damage-at-the-grand-theatre/" },
           ]
         },
         {
-          id: "april-fools", title: "April Fools", cat: "musical", year: 2022, place: "Segal Centre, Montreal", img: "assets/img-60e2ede8a70071a9.jpg", venue: "The Segal Centre",
-          alt: "Eva Foote and Company in April Fools at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Leslie Schachter",
+          id: "april-fools", slug: "april-fools", title: "April Fools", cat: "musical", year: 2022, place: "Segal Centre, Montreal",
+          img: "assets/img-60e2ede8a70071a9.jpg",
           gallery: [
             { src: "assets/img-60e2ede8a70071a9.jpg", alt: "Eva Foote and Company in April Fools at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Leslie Schachter" },
             { src: "assets/img-ef808cc4d7006de1.jpg", alt: "April Fools at the Segal Centre, Montreal — production photograph 2 of 6; set design by Brian Dudkiewicz; photography by Leslie Schachter" },
             { src: "assets/img-6b911374b521ef4d.jpg", alt: "Eva Foote Daniel Murphy and Company in April Fools at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Leslie Schachter" },
             { src: "assets/img-45cdaf5d7e6cd61a.jpg", alt: "April Fools at the Segal Centre, Montreal — production photograph 4 of 6; set design by Brian Dudkiewicz; photography by Leslie Schachter" },
             { src: "assets/img-f9a6aa8c29da3c5a.jpg", alt: "April Fools at the Segal Centre, Montreal — production photograph 5 of 6; set design by Brian Dudkiewicz; photography by Leslie Schachter" },
-            { src: "assets/img-d174055ad9bbabae.jpg", alt: "April Fools at the Segal Centre, Montreal — production photograph 6 of 6; set design by Brian Dudkiewicz; photography by Leslie Schachter" }
+            { src: "assets/img-d174055ad9bbabae.jpg", alt: "April Fools at the Segal Centre, Montreal — production photograph 6 of 6; set design by Brian Dudkiewicz; photography by Leslie Schachter" },
           ],
+          alt: "Eva Foote and Company in April Fools at the Segal Centre, Montreal; set design by Brian Dudkiewicz; photography by Leslie Schachter",
           byline: "Created by Keren Peles · Adapted by Akiva Romer-Segal · North American Premiere",
-          company: "The Segal Centre — Sylvan Adams Theatre, Montreal, 2022",
-          trailer: "https://www.youtube.com/watch?v=S77531jnj3w",
-          credits: [["Director", "Moshe Kepten"], ["Choreographer", "Sean Cheesman"], ["Musical Director", "Nick Burgess"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"], ["Lighting", "Martin Sirois"], ["Sound", "Sylvin Sévigny"], ["Video", "VideoCompany"]],
-          photo: "Photography by Leslie Schachter"
+          company: "The Segal Centre",
+          venue: "Sylvan Adams Theatre", city: "Montreal",
+          credits: [["Director", "Moshe Kepten"], ["Choreographer", "Sean Cheesman"], ["Musical Director", "Nick Burgess"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"], ["Lighting", "Martin Sirois"], ["Sound", "Sylvin Sévigny"], ["Video", "VideoCompany"]], trailer: "https://www.youtube.com/watch?v=S77531jnj3w",
+          photo: "Photography by Leslie Schachter",
+          quotes: []
         },
         {
-          id: "lady-day", title: "Lady Day at Emerson’s Bar and Grill", cat: "play", year: 2022, place: "Theatre Calgary", img: "assets/img-41c5d15392ff3c25.jpg",
+          id: "lady-day-at-emersons-bar-and-grill", slug: "lady-day-at-emersons-bar-and-grill", title: "Lady Day at Emerson’s Bar and Grill", cat: "play", year: 2022, place: "Theatre Calgary",
+          img: "assets/img-41c5d15392ff3c25.jpg",
           gallery: [
             { src: "assets/img-41c5d15392ff3c25.jpg", alt: "Lady Day at Theatre Calgary: Billie Holiday’s late-night bar set, intimate and smoky; set design by Brian Dudkiewicz; photography by Trudie Lee" },
             { src: "assets/img-c78ba90adbe97aa6.jpg", alt: "Lady Day at Emerson's Bar and Grill at Theatre Calgary — production photograph 2 of 7; set design by Brian Dudkiewicz; photography by Trudie Lee" },
@@ -1253,16 +1273,18 @@
             { src: "assets/img-1afb5a273d92b20a.jpg", alt: "Lady Day at Emerson's Bar and Grill at Theatre Calgary — production photograph 4 of 7; set design by Brian Dudkiewicz; photography by Trudie Lee" },
             { src: "assets/img-40cdaff96dbce244.jpg", alt: "Lady Day at Emerson's Bar and Grill at Theatre Calgary — production photograph 5 of 7; set design by Brian Dudkiewicz; photography by Trudie Lee" },
             { src: "assets/img-7d8c3f057abed868.jpg", alt: "Lady Day at Emerson's Bar and Grill at Theatre Calgary — production photograph 6 of 7; set design by Brian Dudkiewicz; photography by Trudie Lee" },
-            { src: "assets/img-0a78274ca1e23fe5.jpg", alt: "Lady Day at Emerson's Bar and Grill at Theatre Calgary — production photograph 7 of 7; set design by Brian Dudkiewicz; photography by Trudie Lee" }
+            { src: "assets/img-0a78274ca1e23fe5.jpg", alt: "Lady Day at Emerson's Bar and Grill at Theatre Calgary — production photograph 7 of 7; set design by Brian Dudkiewicz; photography by Trudie Lee" },
           ],
           alt: "Lady Day at Theatre Calgary: Billie Holiday’s late-night bar set, intimate and smoky; set design by Brian Dudkiewicz; photography by Trudie Lee",
           byline: "By Lanie Robertson",
           company: "Theatre Calgary",
           credits: [["Director", "Ray Hogg"], ["Musical Director", "Jonathan Corkal-Astorga"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Adejoke Taiwo"], ["Lighting", "Logan Raju Cracknell"], ["Sound", "Wade Staples"]],
-          photo: "Photography by Trudie Lee"
+          photo: "Photography by Trudie Lee",
+          quotes: []
         },
         {
-          id: "last-five-years", title: "The Last Five Years", cat: "musical", year: 2020, place: "Neptune Theatre, Halifax", img: "assets/img-854571ba235af199.jpg",
+          id: "the-last-five-years", slug: "the-last-five-years", title: "The Last Five Years", cat: "musical", year: 2020, place: "Neptune Theatre, Halifax",
+          img: "assets/img-854571ba235af199.jpg",
           gallery: [
             { src: "assets/img-854571ba235af199.jpg", alt: "The Last Five Years at Neptune Theatre: two lives crossing on a spare, glowing stage; set design by Brian Dudkiewicz; photography by Stoo Metz" },
             { src: "assets/img-d98d0fc9052111b7.jpg", alt: "The Last Five Years at Neptune Theatre, Halifax — production photograph 2 of 9; set design by Brian Dudkiewicz; photography by Stoo Metz" },
@@ -1272,20 +1294,22 @@
             { src: "assets/img-48df636720d8ded3.jpg", alt: "The Last Five Years at Neptune Theatre, Halifax — production photograph 6 of 9; set design by Brian Dudkiewicz; photography by Stoo Metz" },
             { src: "assets/img-22d89a1314727d77.jpg", alt: "The Last Five Years at Neptune Theatre, Halifax — production photograph 7 of 9; set design by Brian Dudkiewicz; photography by Stoo Metz" },
             { src: "assets/img-dd738e9037eb74ef.jpg", alt: "The Last Five Years at Neptune Theatre, Halifax — production photograph 8 of 9; set design by Brian Dudkiewicz; photography by Stoo Metz" },
-            { src: "assets/img-3f4f0cdc62492070.jpg", alt: "The Last Five Years at Neptune Theatre, Halifax — production photograph 9 of 9; set design by Brian Dudkiewicz; photography by Stoo Metz" }
+            { src: "assets/img-3f4f0cdc62492070.jpg", alt: "The Last Five Years at Neptune Theatre, Halifax — production photograph 9 of 9; set design by Brian Dudkiewicz; photography by Stoo Metz" },
           ],
           alt: "The Last Five Years at Neptune Theatre: two lives crossing on a spare, glowing stage; set design by Brian Dudkiewicz; photography by Stoo Metz",
           byline: "By Jason Robert Brown",
-          company: "Neptune Theatre, Halifax",
+          company: "Neptune Theatre",
+          city: "Halifax",
           credits: [["Director", "Marcia Kash"], ["Music Director", "Lisa St. Clair"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Helena Marriott"], ["Lighting", "Jessica Lewis"], ["Sound", "Joe Micallef"]],
           photo: "Photography by Stoo Metz",
           quotes: [
             { text: "Brian Dudkiewicz’s set is large and fills the space, helping to create a closer playing area for the two actors. The set is very inventive, conjuring the sense of an apartment, an apartment building, and the facades of New York City buildings, while also being able to fade into the background when not immediately needed.", cite: "Amanda Campbell, The Way I See It Theatre & Music Blog", url: "https://www.twisitheatreblog.com/?p=3449&utm_source=rss&utm_medium=rss&utm_campaign=on-the-surprising-size-of-the-last-five-years" },
-            { text: "The actors perform within set designer Brian Dudkiewicz’s towering, revolving structure with shelves that act as references to an apartment. The revolve is a good metaphor for spinning backwards and forwards of time.", cite: "NS Reviews", url: "https://nsreviews.blog/2020/01/30/decoupling-in-song-a-rich-musical-journey/" }
+            { text: "The actors perform within set designer Brian Dudkiewicz’s towering, revolving structure with shelves that act as references to an apartment. The revolve is a good metaphor for spinning backwards and forwards of time.", cite: "NS Reviews", url: "https://nsreviews.blog/2020/01/30/decoupling-in-song-a-rich-musical-journey/" },
           ]
         },
         {
-          id: "rocky", title: "Rocky the Musical", cat: "musical", year: 2019, place: "Drayton Entertainment", img: "assets/img-fac88351e8f74923.jpg",
+          id: "rocky-the-musical", slug: "rocky-the-musical", title: "Rocky the Musical", cat: "musical", year: 2019, place: "Drayton Entertainment",
+          img: "assets/img-fac88351e8f74923.jpg",
           gallery: [
             { src: "assets/img-fac88351e8f74923.jpg", alt: "Rocky the Musical at Drayton Entertainment: South Philadelphia brick, gym, and boxing ring; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
             { src: "assets/img-0d066885ec343983.jpg", alt: "Rocky the Musical at Drayton Entertainment — production photograph 2 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
@@ -1301,7 +1325,7 @@
             { src: "assets/img-418302132e63121d.jpg", alt: "Rocky the Musical at Drayton Entertainment — production photograph 12 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
             { src: "assets/img-66464dc18d67d1c3.jpg", alt: "Rocky the Musical at Drayton Entertainment — production photograph 13 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
             { src: "assets/img-55019f3abb36e98d.jpg", alt: "Rocky the Musical at Drayton Entertainment — production photograph 14 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
-            { src: "assets/img-476c6abfa262d305.jpg", alt: "Rocky the Musical at Drayton Entertainment — production photograph 15 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" }
+            { src: "assets/img-476c6abfa262d305.jpg", alt: "Rocky the Musical at Drayton Entertainment — production photograph 15 of 15; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri" },
           ],
           alt: "Rocky the Musical at Drayton Entertainment: South Philadelphia brick, gym, and boxing ring; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri",
           byline: "Music by Stephen Flaherty · Lyrics by Lynn Ahrens · Book by Thomas Meehan & Sylvester Stallone",
@@ -1310,11 +1334,12 @@
           photo: "Photography by Hilary Gauld Camilleri",
           quotes: [
             { text: "Set designer Brian Dudkiewicz created Rocky’s life in southern Philadelphia so realistically the audience sometimes forgot the boxing ring wasn’t real, or that the brick wall wasn’t really the side of a building.", cite: "Jaime Myslik, The Wellington Advertiser" },
-            { text: "The grittiness of the story is also portrayed through the excellent set designs by Brian Dudkiewicz: Rocky’s grubby apartment and equally grubby training gym.", cite: "Valerie Hill, The Record" }
+            { text: "The grittiness of the story is also portrayed through the excellent set designs by Brian Dudkiewicz: Rocky’s grubby apartment and equally grubby training gym.", cite: "Valerie Hill, The Record" },
           ]
         },
         {
-          id: "lesmis", title: "Les Misérables", cat: "musical", year: 2014, place: "Just Off Broadway", img: "assets/img-81c53062e5af12b0.jpg",
+          id: "les-miserables", slug: "les-miserables", title: "Les Misérables", cat: "musical", year: 2014, place: "Just Off Broadway",
+          img: "assets/img-81c53062e5af12b0.jpg",
           gallery: [
             { src: "assets/img-81c53062e5af12b0.jpg", alt: "Les Misérables: the barricade and the streets of Paris under theatrical haze; set design by Brian Dudkiewicz; photography by Matt Costa" },
             { src: "assets/img-4168c9993006d44e.jpg", alt: "Les Misérables at Just Off Broadway — production photograph 2 of 16; set design by Brian Dudkiewicz; photography by Matt Costa" },
@@ -1331,16 +1356,18 @@
             { src: "assets/img-9a77374da2a6ab29.jpg", alt: "Les Misérables at Just Off Broadway — production photograph 13 of 16; set design by Brian Dudkiewicz; photography by Matt Costa" },
             { src: "assets/img-e3e5937ceb8a4ca2.jpg", alt: "Les Misérables at Just Off Broadway — production photograph 14 of 16; set design by Brian Dudkiewicz; photography by Matt Costa" },
             { src: "assets/img-eb225a65074f00e1.jpg", alt: "Les Misérables at Just Off Broadway — production photograph 15 of 16; set design by Brian Dudkiewicz; photography by Matt Costa" },
-            { src: "assets/img-29294e6b024558fa.jpg", alt: "Les Misérables at Just Off Broadway — production photograph 16 of 16; set design by Brian Dudkiewicz; photography by Matt Costa" }
+            { src: "assets/img-29294e6b024558fa.jpg", alt: "Les Misérables at Just Off Broadway — production photograph 16 of 16; set design by Brian Dudkiewicz; photography by Matt Costa" },
           ],
           alt: "Les Misérables: the barricade and the streets of Paris under theatrical haze; set design by Brian Dudkiewicz; photography by Matt Costa",
           byline: "By Claude-Michel Schönberg & Alain Boublil",
           company: "Just Off Broadway, Inc.",
           credits: [["Director", "Joyce A. Presutti"], ["Set & Props", "Brian Dudkiewicz"], ["Lighting", "Emily Costa"]],
-          photo: "Photography by Matt Costa"
+          photo: "Photography by Matt Costa",
+          quotes: []
         },
         {
-          id: "room-of-my-own", title: "A Room of My Own", cat: "play", year: 2016, place: "Abingdon Theatre, New York", img: "assets/img-ffb2a2832b102c3d.jpg",
+          id: "a-room-of-my-own", slug: "a-room-of-my-own", title: "A Room of My Own", cat: "play", year: 2016, place: "Abingdon Theatre, New York",
+          img: "assets/img-ffb2a2832b102c3d.jpg",
           gallery: [
             { src: "assets/img-ffb2a2832b102c3d.jpg", alt: "A Room of My Own at the Abingdon Theatre: a warm, crowded Italian-American family apartment; set design by Brian Dudkiewicz; photography by Ben Strothmann" },
             { src: "assets/img-55027e9dc829fed3.jpg", alt: "A Room of My Own at the Abingdon Theatre, New York — production photograph 2 of 10; set design by Brian Dudkiewicz; photography by Ben Strothmann" },
@@ -1351,11 +1378,12 @@
             { src: "assets/img-09a8e910ea982d10.jpg", alt: "A Room of My Own at the Abingdon Theatre, New York — production photograph 7 of 10; set design by Brian Dudkiewicz; photography by Ben Strothmann" },
             { src: "assets/img-03dc197405aaf558.jpg", alt: "A Room of My Own at the Abingdon Theatre, New York — production photograph 8 of 10; set design by Brian Dudkiewicz; photography by Ben Strothmann" },
             { src: "assets/img-167578db44fc8f6a.jpg", alt: "A Room of My Own at the Abingdon Theatre, New York — production photograph 9 of 10; set design by Brian Dudkiewicz; photography by Ben Strothmann" },
-            { src: "assets/img-4c2333a1ec19e605.jpg", alt: "A Room of My Own at the Abingdon Theatre, New York — production photograph 10 of 10; set design by Brian Dudkiewicz; photography by Ben Strothmann" }
+            { src: "assets/img-4c2333a1ec19e605.jpg", alt: "A Room of My Own at the Abingdon Theatre, New York — production photograph 10 of 10; set design by Brian Dudkiewicz; photography by Ben Strothmann" },
           ],
           alt: "A Room of My Own at the Abingdon Theatre: a warm, crowded Italian-American family apartment; set design by Brian Dudkiewicz; photography by Ben Strothmann",
           byline: "By Charles Messina",
-          company: "Abingdon Theatre Company, New York",
+          company: "Abingdon Theatre Company",
+          city: "New York",
           credits: [["Director", "Charles Messina"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Catherine Siracusa"], ["Lighting", "Michael Megliola"], ["Sound", "Ian Wehrle"]],
           photo: "Photography by Ben Strothmann",
           quotes: [
@@ -1363,11 +1391,12 @@
             { text: "In addition to Dudkiewicz’s beautifully observed set, Catherine Siracusa’s costumes are both accurate to the period and amusingly right for the characters.", cite: "David Barbour, Lighting & Sound America", url: "http://www.lightingandsoundamerica.com/news/story.asp?ID=-2MV2ED" },
             { text: "Among the show’s pluses is Brian Dudkiewicz scenic design. His detailed depiction of the Morellis’ cramped apartment (or, to get technical, Adult Carl’s memory of it) is first-rate.", cite: "StageBuddy", url: "https://stagebuddy.com/theater/theater-review/review-room" },
             { text: "Another memorable element in the play is the realistic setting by Brian Dudkiewicz. Cluttered, shabby, in need of painting, the Morelli apartment is so detailed that one could move into it – at one’s peril.", cite: "Victor Gluck, TheaterScene.net", url: "https://www.theaterscene.net/plays/a-room-of-my-own/victor-gluck/" },
-            { text: "Messina’s production (he also directs) is exquisitely detailed. Scenic designer Brian Dudkiewicz replicates a tenement circa 1979: bursting at the seams with clothes and cookware, sparsely decorated with Christmas garland and pictures of Jesus. A large sofa bed takes center stage, sporting a print that could have only been inspired by a pool of vomit on Mulberry Street during the San Gennaro Festival.", cite: "Zachary Stewart, TheaterMania", url: "https://www.talenthouse.ca/brian-dudkiewicz" }
+            { text: "Messina’s production (he also directs) is exquisitely detailed. Scenic designer Brian Dudkiewicz replicates a tenement circa 1979: bursting at the seams with clothes and cookware, sparsely decorated with Christmas garland and pictures of Jesus. A large sofa bed takes center stage, sporting a print that could have only been inspired by a pool of vomit on Mulberry Street during the San Gennaro Festival.", cite: "Zachary Stewart, TheaterMania", url: "https://www.talenthouse.ca/brian-dudkiewicz" },
           ]
         },
         {
-          id: "rent", title: "Rent", cat: "musical", year: 2014, place: "Post Theatre Company", img: "assets/img-1bdf7baf2ed9a4ad.jpg",
+          id: "rent", slug: "rent", title: "Rent", cat: "musical", year: 2014, place: "Post Theatre Company",
+          img: "assets/img-1bdf7baf2ed9a4ad.jpg",
           gallery: [
             { src: "assets/img-1bdf7baf2ed9a4ad.jpg", alt: "Rent at Post Theatre Company: a raw East Village loft of scaffolding and Christmas lights; set design by Brian Dudkiewicz; photography by Mia Isabella Aguirre" },
             { src: "assets/img-7e09e191aff6ad39.jpg", alt: "Rent at Post Theatre Company — production photograph 2 of 15; set design by Brian Dudkiewicz; photography by Mia Isabella Aguirre" },
@@ -1383,16 +1412,18 @@
             { src: "assets/img-a2fdfa0d4851fe04.jpg", alt: "Rent at Post Theatre Company — production photograph 12 of 15; set design by Brian Dudkiewicz; photography by Mia Isabella Aguirre" },
             { src: "assets/img-90131c5fadfced08.jpg", alt: "Rent at Post Theatre Company — production photograph 13 of 15; set design by Brian Dudkiewicz; photography by Mia Isabella Aguirre" },
             { src: "assets/img-619c754c88fcba05.jpg", alt: "Rent at Post Theatre Company — production photograph 14 of 15; set design by Brian Dudkiewicz; photography by Mia Isabella Aguirre" },
-            { src: "assets/img-5f327ff35037bc51.jpg", alt: "Rent at Post Theatre Company — production photograph 15 of 15; set design by Brian Dudkiewicz; photography by Mia Isabella Aguirre" }
+            { src: "assets/img-5f327ff35037bc51.jpg", alt: "Rent at Post Theatre Company — production photograph 15 of 15; set design by Brian Dudkiewicz; photography by Mia Isabella Aguirre" },
           ],
           alt: "Rent at Post Theatre Company: a raw East Village loft of scaffolding and Christmas lights; set design by Brian Dudkiewicz; photography by Mia Isabella Aguirre",
           byline: "By Jonathan Larson",
           company: "Post Theatre Company",
           credits: [["Director", "Raymond Zilberberg"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Jen Rice"], ["Lighting", "Christina Watanabe"]],
-          photo: "Photography by Mia Isabella Aguirre"
+          photo: "Photography by Mia Isabella Aguirre",
+          quotes: []
         },
         {
-          id: "sound-of-music", title: "The Sound of Music", cat: "musical", year: 2022, place: "Drayton Entertainment", img: "assets/img-93e45ad15103e1e5.jpg",
+          id: "the-sound-of-music", slug: "the-sound-of-music", title: "The Sound of Music", cat: "musical", year: 2022, place: "Drayton Entertainment",
+          img: "assets/img-93e45ad15103e1e5.jpg",
           gallery: [
             { src: "assets/img-93e45ad15103e1e5.jpg", alt: "The Sound of Music at Drayton Entertainment: the von Trapp family against the Austrian hills; set design by Brian Dudkiewicz; photography by Darlene O’Rourke" },
             { src: "assets/img-7e1110d9cf3a777f.jpg", alt: "The Sound of Music at Drayton Entertainment — production photograph 2 of 12; set design by Brian Dudkiewicz; photography by Darlene O’Rourke" },
@@ -1405,13 +1436,24 @@
             { src: "assets/img-b8a5fcac5b563dd2.jpg", alt: "The Sound of Music at Drayton Entertainment — production photograph 9 of 12; set design by Brian Dudkiewicz; photography by Darlene O’Rourke" },
             { src: "assets/img-25a69b8938205f8f.jpg", alt: "The Sound of Music at Drayton Entertainment — production photograph 10 of 12; set design by Brian Dudkiewicz; photography by Darlene O’Rourke" },
             { src: "assets/img-688ee02d96bae0e9.jpg", alt: "The Sound of Music at Drayton Entertainment — production photograph 11 of 12; set design by Brian Dudkiewicz; photography by Darlene O’Rourke" },
-            { src: "assets/img-8574abc25a6dad31.jpg", alt: "The Sound of Music at Drayton Entertainment — production photograph 12 of 12; set design by Brian Dudkiewicz; photography by Darlene O’Rourke" }
+            { src: "assets/img-8574abc25a6dad31.jpg", alt: "The Sound of Music at Drayton Entertainment — production photograph 12 of 12; set design by Brian Dudkiewicz; photography by Darlene O’Rourke" },
           ],
           alt: "The Sound of Music at Drayton Entertainment: the von Trapp family against the Austrian hills; set design by Brian Dudkiewicz; photography by Darlene O’Rourke",
           byline: "Music by Richard Rodgers · Lyrics by Oscar Hammerstein II",
           company: "Drayton Entertainment",
           credits: [["Director & Choreographer", "Tim French"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Rachel Berchtold"], ["Lighting", "Kevin Fraser"]],
-          photo: "Photography by Darlene O’Rourke"
+          photo: "Photography by Darlene O’Rourke",
+          quotes: []
+        },
+        {
+          id: "disneys-frozen-the-broadway-musical", slug: "disneys-frozen-the-broadway-musical", title: "Disney’s Frozen: The Broadway Musical", cat: "musical", year: 2025, place: "",
+          img: "assets/img-a1af66bd570fac1b.jpg",
+          alt: "Photographs coming soon — Disney’s Frozen: The Broadway Musical",
+          byline: "",
+          company: "Theatre Aquarius",
+          credits: [["Director", "Jeremy Webb"], ["Set & Props", "Brian Dudkiewicz"]],
+          photo: "",
+          quotes: []
         }
       ];
 
@@ -1541,56 +1583,55 @@
       var INDEX = {
         canada: [
           ["Annie", "Set & Props Designer", "Citadel Theatre / Julie Tomaino", null, null, 2027],
-          ["Othello", "Set & Props Designer", "Stratford Festival / Haysam Kadri", "othello", "BroadwayWorld Toronto Award nomination — Best Scenic Design"],
+          ["Othello", "Set & Props Designer", "Stratford Festival — Tom Patterson Theatre, 2026 / Haysam Kadri", "othello", "BroadwayWorld Toronto Award nomination — Best Scenic Design", 2026],
           ["The History of the Jewish People…in 54 Minutes!", "Set, Props & Costume Designer", "Winnipeg Jewish Theatre / Steven Schipper", null, null, 2026],
           ["Fiddler on the Roof", "Set & Props Designer", "Winnipeg Jewish Theatre / Rainbow Stage / Dan Petrenko", null, null, 2026],
-          ["Disney’s Frozen: The Broadway Musical", "Set & Props Designer", "Theatre Aquarius / Jeremy Webb", null, "BroadwayWorld Toronto Award nomination — Best Scenic Design", 2025],
+          ["Disney’s Frozen: The Broadway Musical", "Set & Props Designer", "Theatre Aquarius / Jeremy Webb", "disneys-frozen-the-broadway-musical", "BroadwayWorld Toronto Award nomination — Best Scenic Design", 2025],
           ["Casey and Diana", "Set, Props & Costume Designer", "YES Theatre / Robert McQueen", null, null, 2025],
-          ["Clue: On Stage", "Set & Props Designer", "Segal Centre / Lisa Rubin", "clue", "META nomination — Outstanding Set Design"],
-          ["A Strange Loop (Canadian Premiere)", "Set & Props Designer", "Soulpepper Theatre Company / Ray Hogg", "strange-loop", null],
+          ["Clue: On Stage", "Set & Props Designer", "The Segal Centre — Sylvan Adams Theatre, Montreal, 2025 / Lisa Rubin", "clue-on-stage", "META nomination — Outstanding Set Design", 2025],
+          ["A Strange Loop", "Set & Props Designer", "Musical Stage Company · Soulpepper · Crow’s Theatre · TO Live — Young Centre, Toronto, 2025 / Ray Hogg", "a-strange-loop", null, 2025],
           ["Disney’s Frozen: The Broadway Musical (Canadian Premiere)", "Set & Props Designer", "Neptune Theatre / Jeremy Webb", null, null, 2024],
           ["Dear Jack, Dear Louise", "Set & Props Designer", "Drayton Entertainment / David Eisner", null, null, 2024],
-          ["King James (Canadian Premiere)", "Set, Props & Costume Designer", "Theatre Aquarius / Alberta Theatre Projects / Haysam Kadri", "king-james", null],
-          ["A Streetcar Named Desire", "Set & Props Designer", "Citadel Theatre & Theatre Calgary / Daryl Cloran", "a-streetcar-named-desire", null],
+          ["King James", "Set, Props & Costumes Designer", "Theatre Aquarius, Hamilton — in association with Alberta Theatre Projects, 2024 / Haysam Kadri", "king-james", null, 2024],
+          ["A Streetcar Named Desire", "Set & Props Designer", "Citadel Theatre & Theatre Calgary — Shoctor Theatre, Edmonton, 2024 · Max Bell Theatre, Calgary, 2025 / Daryl Cloran", "a-streetcar-named-desire", null, 2024],
           ["Priscilla Queen of the Desert", "Set & Props Designer", "Drayton Entertainment / David Connolly", null, null, 2024],
           ["The Marvellous Wonderettes", "Set & Props Designer", "Drayton Entertainment / Jordan Laffrenier", null, null, 2024],
           ["A Year with Frog and Toad", "Set & Props Designer", "Port Hope Capitol Theatre / Fiona Sauder", null, null, 2024],
           ["An American Hymnal (World Premiere)", "Set & Props Designer", "Terra Bruce Productions Inc. / Courtney Brown", null, null, 2024],
           ["Angels in America", "Set & Props Designer", "That Theatre Company / Craig Pike", null, null, 2023],
-          ["Kinky Boots (2 Seasons)", "Set & Props Designer", "Drayton Entertainment / David Connolly", "kinky-boots", null],
-          ["Billy Elliot", "Set & Props Designer", "Neptune Theatre / Jeremy Webb", "billy-elliot", null],
+          ["Kinky Boots", "Set & Props Designer", "Drayton Entertainment", "kinky-boots", null, 2023],
+          ["Billy Elliot", "Set & Props Designer", "Neptune Theatre — Fountain Hall, Halifax, 2023 / Jeremy Webb", "billy-elliot", null, 2023],
           ["Dear Jack, Dear Louise", "Set & Props Designer", "Harold Green Jewish Theatre / David Eisner", null, null, 2023],
           ["Danny and Delilah", "Set & Props Designer", "The Foster Festival / Marcia Kash", null, null, 2023],
-          ["Prayer for the French Republic (Canadian Premiere)", "Set & Props Designer", "Segal Centre / Lisa Rubin", "prayer", "META nominations — Outstanding Set Design & Outstanding PACT Production"],
-          ["Controlled Damage", "Set & Props Designer", "The Grand Theatre / Ray Hogg", "controlled-damage", null],
+          ["Prayer for the French Republic", "Set & Props Designer", "The Segal Centre — Sylvan Adams Theatre, Montreal, 2023 / Lisa Rubin", "prayer-for-the-french-republic", "META nominations — Outstanding Set Design & Outstanding PACT Production", 2023],
+          ["Controlled Damage", "Set & Props Designer", "The Grand Theatre — Spriet Stage, London, 2023 / Ray Hogg", "controlled-damage", null, 2023],
           ["The Jungle Book (World Premiere)", "Set & Props Designer", "Alberta Theatre Projects / Rohit Chokhani", null, null, 2022],
           ["Turn the Page — Kevin Wong Triple Bill", "Set & Props Designer", "Theatre Sheridan / Julie Tomaino", null, null, 2022],
           ["Jersey Boys", "Set & Props Designer", "Thousand Islands Playhouse / Julie Tomaino", null, null, 2022],
-          ["The Sound of Music", "Set & Props Designer", "Drayton Entertainment / Tim French", "sound-of-music", null],
-          ["Lady Day at Emerson’s Bar and Grill", "Set & Props Designer", "Theatre Calgary / Ray Hogg", "lady-day", null],
+          ["The Sound of Music", "Set & Props Designer", "Drayton Entertainment", "the-sound-of-music", null, 2022],
+          ["Lady Day at Emerson’s Bar and Grill", "Set & Props Designer", "Theatre Calgary / Ray Hogg", "lady-day-at-emersons-bar-and-grill", null, 2022],
           ["Dixon Road (World Premiere)", "Set & Props Designer", "The Musical Stage Company / Ray Hogg", null, null, 2022],
           ["The Great Divide", "Set & Props Designer", "Harold Green Jewish Theatre / Avery Saltzman", null, null, 2022],
-          ["April Fools (Canadian Premiere)", "Set & Props Designer", "Segal Centre / Moshe Kepten", "april-fools", null],
-          ["Virginia Wolf (World Premiere)", "Set & Props Designer", "Geordie Theatre / Jessica Carmichael", null, null, 2021],
+          ["April Fools", "Set & Props Designer", "The Segal Centre — Sylvan Adams Theatre, Montreal, 2022 / Moshe Kepten", "april-fools", null, 2022],
           ["Billy Bishop Goes to War", "Set & Props Designer", "Drayton Entertainment / Max Reimer", null, null, 2022],
-          ["The Last Five Years", "Set & Props Designer", "Neptune Theatre / Marcia Kash", "last-five-years", null],
+          ["Virginia Wolf (World Premiere)", "Set & Props Designer", "Geordie Theatre / Jessica Carmichael", null, null, 2021],
+          ["The Last Five Years", "Set & Props Designer", "Neptune Theatre, Halifax / Marcia Kash", "the-last-five-years", null, 2020],
           ["Never Not Once (Canadian Premiere)", "Set, Props & Costume Designer", "Theatre Aquarius / Ron Ulrich", null, null, 2019],
-          ["Titanic", "Set & Props Designer", "The Grand Theatre / Andrew Tribe", "titanic", null],
-          ["Indecent", "Set & Props Designer", "Segal Centre / Lisa Rubin", "indecent", "BroadwayWorld Award WIN — Set Design of the Decade · META nomination · BroadwayWorld Montreal Award nomination — Best Original Set Design (2019)"],
-          ["Jukebox Hero", "Set & Props Designer", "Ed Mirvish Theatre / Randy Johnson", "jukebox-hero", null],
-          ["Newsies", "Set & Props Designer", "Drayton Entertainment / David Connolly", "newsies-drayton", "BroadwayWorld nomination — Set Design of the Decade"],
-          ["Rocky the Musical", "Set & Props Designer", "Drayton Entertainment / Alex Mustakas", "rocky", null],
+          ["Titanic", "Set & Props Designer", "The Grand Theatre, London / Andrew Tribe", "titanic", null, 2019],
+          ["Indecent", "Set & Props Designer", "The Segal Centre, Montreal / Lisa Rubin", "indecent", "BroadwayWorld Award WIN — Set Design of the Decade · META nomination · BroadwayWorld Montreal Award nomination — Best Original Set Design (2019)", 2019],
+          ["Jukebox Hero", "Set & Props Designer", "Annerin Productions — Ed Mirvish Theatre, Toronto, 2019 / Randy Johnson", "jukebox-hero", null, 2019],
+          ["Newsies", "Set & Props Designer", "Drayton Entertainment — Huron Country Playhouse, Grand Bend · St. Jacobs Country Playhouse, 2019 / David Connolly", "newsies-drayton", "BroadwayWorld nomination — Set Design of the Decade", 2019],
+          ["Rocky the Musical", "Set & Props Designer", "Drayton Entertainment / Alex Mustakas", "rocky-the-musical", null, 2019],
           ["Bad Jews", "Set, Props & Costume Designer", "Harold Green Jewish Theatre / Lisa Rubin", null, null, 2018],
           ["Jukebox Hero (North American Premiere)", "Set & Props Designer", "Annerin Productions / Randy Johnson", null, null, 2018],
           ["The Last Party", "Set & Props Designer", "Toronto Fringe / Tarragon Theatre / Tracey Flye", null, null, 2018],
-          ["Bad Jews (2 Seasons)", "Set, Props & Costume Designer", "Segal Centre / Lisa Rubin", "bad-jews", null],
-          ["Million Dollar Quartet", "Set & Props Designer", "Segal Centre / Lisa Rubin", "million-dollar-quartet", null],
+          ["Million Dollar Quartet", "Set & Props Designer", "Segal Centre for Performing Arts / Place des Arts, Montreal / Lisa Rubin", "million-dollar-quartet", null, 2017],
           ["Orphans", "Set, Props & Costume Designer", "Coal Mine Theatre / Leora Morris", null, null, 2017],
-          ["Boys, Girls, & Other Mythological Creatures", "Set, Props & Costume Designer", "Carousel Players / Jessica Carmichael", null, null, 2017]
+          ["Boys, Girls, & Other Mythological Creatures", "Set, Props & Costume Designer", "Carousel Players / Jessica Carmichael", null, null, 2017],
+          ["Bad Jews", "Set, Props & Costumes Designer", "The Segal Centre for Performing Arts, Montreal / Lisa Rubin", "bad-jews", null, 2016]
         ],
         us: [
           ["Rounding Third", "Set & Props Designer", "Florida Studio Theatre / Jason Cannon", null, null, 2021],
-          ["Meet the Voyageurs: A Live Virtual Musical", "Set & Props Designer", "Ewalt Creative / Kyle Ewalt", null, null],
           ["Imagining Madoff", "Set & Props Designer", "Theatre Row, NYC / Jerry Heymann", null, null, 2019],
           ["Madagascar", "Set & Props Designer", "Ogunquit Playhouse / Julianna Babb", null, null, 2019],
           ["Cabaret", "Set & Props Designer", "Resident Theatre, PA / K. McLaughlin Mitchell", null, null, 2019],
@@ -1599,21 +1640,22 @@
           ["Lifex3", "Set & Props Designer", "Urban Stages / Jerry Heymann", null, null, 2018],
           ["The Revolutionists", "Set & Props Designer", "Theatre Horizon / KC MacMillan", null, "BroadwayWorld Award nomination", 2018],
           ["Hal & Bee", "Set & Props Designer", "59E59 / Sarah Norris", null, null, 2018],
-          ["Newsies", "Set & Props Designer", "Orlando Repertory Theatre / Steven MacKinnon", "newsies", "BroadwayWorld Award WIN"],
+          ["Newsies", "Set & Props Designer", "Orlando Repertory Theatre / Steve MacKinnon", "newsies", "BroadwayWorld Award WIN", 2017],
           ["Buyer & Cellar", "Set & Props Designer", "Weston Playhouse, Vermont / Steve Stettler", null, null, 2017],
-          ["Into the Woods", "Set & Props Designer", "St. Petersburg Opera Company / R. Zilberberg", "into-the-woods", null],
+          ["Into the Woods", "Set & Props Designer", "St. Petersburg Opera Company / Raymond Zilberberg", "into-the-woods", null, 2017],
           ["Dragons Love Tacos", "Set & Props Designer", "Theatreworks USA / Marcus Stevens", null, null, 2017],
           ["Little Shop of Horrors", "Set & Props Designer", "Playhouse On Park, Connecticut / Susan Heafner", null, null, 2016],
           ["Murder for Two", "Set & Props Designer", "Weston Playhouse, Vermont / Steve Stettler", null, null, 2016],
           ["Fully Committed", "Set & Props Designer", "Theatre Horizon, Pennsylvania / KC MacMillan", null, null, 2016],
-          ["A Room of My Own", "Set & Props Designer", "Abingdon Theatre Co / 7 Angels Theatre / C. Messina", "room-of-my-own", null],
+          ["A Room of My Own", "Set & Props Designer", "Abingdon Theatre Company, New York / Charles Messina", "a-room-of-my-own", null, 2016],
           ["Thrill Me", "Set & Props Designer", "Luna Stage, New Jersey / Cheryl Katz", null, "BroadwayWorld Award nomination", 2015],
           ["In the Blood", "Set & Props Designer", "Theatre Horizon, Pennsylvania / Pirronne Yousefzadeh", null, "Barrymore Award nomination", 2015],
-          ["Things I Left on Long Island", "Set & Props Designer", "Sgouros Theatre / Noah Himmelstein", null, null, 2014]
+          ["Things I Left on Long Island", "Set & Props Designer", "Sgouros Theatre / Noah Himmelstein", null, null, 2014],
+          ["Meet the Voyageurs: A Live Virtual Musical", "Set & Props Designer", "Ewalt Creative / Kyle Ewalt"]
         ],
         film: [
-          ["Muckland (Feature Film)", "Set & Props Designer", "Matthew George / Charlie Polinger", null, null, 2015],
           ["Nuptials (Feature Film)", "Set & Props Designer", "Para-Sight Pictures / Sean Braune", null, "Best World Feature WIN — Austin Revolution Film Festival, 2022", 2018],
+          ["Muckland (Feature Film)", "Set & Props Designer", "Matthew George / Charlie Polinger", null, null, 2015],
           ["Lovit (Music Video)", "Set & Props Designer", "Republic Records / Universal Music / Marian Hill", null, null, 2013]
         ]
       };
@@ -2258,9 +2300,9 @@
         var label = document.getElementById("hero-label");
         var credit = document.getElementById("hero-credit");
         var META = [
+          { label: "<em>A Streetcar Named Desire</em> — Citadel Theatre & Theatre Calgary — Shoctor Theatre, Edmonton, 2024 · Max Bell Theatre, Calgary, 2025, 2024", credit: "" },
           { label: "<em>Othello</em> — Stratford Festival, Tom Patterson Theatre, 2026", credit: "Photography by David Hou" },
-          { label: "<em>A Strange Loop</em> — Young Centre, Toronto, 2025", credit: "Photography by Dahlia Katz" },
-          { label: "<em>Into the Woods</em> — St. Petersburg Opera", credit: "Photography by Jim Swallow" },
+          { label: "<em>Billy Elliot</em> — Neptune Theatre — Fountain Hall, Halifax, 2023, 2023", credit: "" },
           { label: "<em>Million Dollar Quartet</em> — Segal Centre, Montreal", credit: "Photography by Andrée Lanthier and Itai Erdel" }
         ];
         var idx = 0;
