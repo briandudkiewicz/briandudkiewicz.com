@@ -2515,10 +2515,26 @@
             if (heroRows.length === 4 && window.__heroSetSlides) {
               var items = heroRows.map(function (r) {
                 var p = prodById[r.slug];
+                /* A slotted production can designate which of its photos
+                   the hero uses (extra.homepage_image_id, set in the
+                   admin's Photos area). When it's set and that image
+                   still exists, it wins; otherwise the main image, as
+                   before. The baked-in slides never see this key. */
+                var hx = parseJson(r.extra, {}) || {};
+                var heroImg = null, heroAlt = "";
+                if (hx.homepage_image_id) {
+                  var hims = imgsBy[String(r.id)] || [];
+                  for (var hi = 0; hi < hims.length; hi++) {
+                    if (String(hims[hi].id) === String(hx.homepage_image_id)) {
+                      heroImg = relUrl(hims[hi].url); heroAlt = hims[hi].caption || "";
+                      break;
+                    }
+                  }
+                }
                 return {
                   prod: r.slug,
-                  img: p && p.img ? p.img : relUrl(r.main_image_url),
-                  alt: p ? p.alt : "",
+                  img: heroImg || (p && p.img ? p.img : relUrl(r.main_image_url)),
+                  alt: heroImg ? heroAlt : (p ? p.alt : ""),
                   show: r.homepage_show || r.title,
                   aria: (r.homepage_show || r.title) + (r.homepage_theatre ? " at " + r.homepage_theatre : ""),
                   label: "<em>" + (r.homepage_show || r.title) + "</em> — " + (r.homepage_theatre || "") +

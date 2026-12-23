@@ -112,7 +112,12 @@
   .img img{width:100%;height:96px;object-fit:cover;display:block;background:#ebebeb}
   .img .cap{padding:8px;font-size:12.5px;color:var(--ink-2)}
   .img .cap .main-flag{color:#0b513e;font-weight:600}
+  .img .cap .hero-flag{color:#0b5394;font-weight:600}
   .img .cap button{margin:6px 4px 0 0}
+  /* Homepage hero photo preview (Homepage hero section) */
+  .hero-now{display:flex;gap:10px;align-items:center;margin-top:10px}
+  .hero-now img{width:84px;height:56px;object-fit:cover;border-radius:6px;background:#ebebeb;flex:0 0 auto}
+  .hero-now small{color:var(--ink-2)}
   /* Quotes */
   .quote-item{border-top:1px solid var(--line-2);padding:10px 0;font-size:14px}
   .quote-item:first-of-type{border-top:0}
@@ -326,7 +331,7 @@
         <ul>
           <li>Address: https://briandudkiewicz.com/admin/ — sign in by magic link or email + password; only the two emails above work. Supabase's email sending is rate-limited, so use the password sign-in if links stop arriving.</li>
           <li><strong>Set password</strong> (sidebar, under Account) sets or changes your own password after a magic-link sign-in.</li>
-          <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. The <strong>Index order</strong> field in the Productions index section works the same way within the production’s region — the index lists the newest year first, and the number orders productions inside their year. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo. The homepage slot is set in one place — the <strong>Homepage hero</strong> section of the editor — with the Slot 1–4 / Clear buttons there; they apply right away, no Save needed, and the hero caption fields sit with them. <strong>Prev / Next</strong> buttons at the top of the editor step through the productions in list order, wrapping around at the ends, and ask before switching if you have unsaved changes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
+          <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. The <strong>Index order</strong> field in the Productions index section works the same way within the production’s region — the index lists the newest year first, and the number orders productions inside their year. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo. For a production with a homepage slot, the hero uses the main photo until you pick a different one with a photo’s Homepage button — the chosen one is marked “⌂ Homepage”, and clicking its Homepage button again goes back to the main photo. The homepage slot is set in one place — the <strong>Homepage hero</strong> section of the editor — with the Slot 1–4 / Clear buttons there; they apply right away, no Save needed, and the hero caption fields sit with them. <strong>Prev / Next</strong> buttons at the top of the editor step through the productions in list order, wrapping around at the ends, and ask before switching if you have unsaved changes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
           <li>The <strong>About</strong> card (in the productions list view) edits both the About text and the <strong>Homepage line</strong> — the short line under Brian's name on the homepage, whose first sentence shows in bold. Both are stored in <code>site_content</code>.</li>
           <li><strong>Stats</strong> (sidebar) shows anonymous page-view stats at a glance — views today, the last 7 and 30 days with trends against the previous periods, a 30-day chart, the top productions, places and sources, and the most recent views. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
         </ul>
@@ -509,7 +514,8 @@
         <span id="videoState"></span>
 
         <h3 class="sect">Photos</h3>
-        <p class="hint">The main image is the cover photo — it's also the one the homepage hero uses. Set it with the Main button on any photo.</p>
+        <p class="hint">The main image is the cover photo — set it with the Main button on any photo. If this production holds a homepage slot, the homepage hero uses the main photo unless you pick a different one with a photo's Homepage button.</p>
+        <p class="hint" id="photosHeroHint" style="display:none"></p>
         <div class="imgs" id="images"></div>
         <div class="check"><input type="checkbox" id="f_coming_soon">
           <span>Use the “Photographs coming soon” placeholder image — tick this and Save, and it becomes the main image until real photos replace it.</span></div>
@@ -536,6 +542,7 @@
           <button class="mini" type="button" onclick="assignSlot(null)">Clear</button>
         </div>
         <small>Assigns this production to a homepage slot right away — no need to Save first — and bumps out whoever held the slot.</small>
+        <div id="heroPhotoNow"></div>
         <div id="homepageFields">
           <div class="row">
             <div><label for="f_homepage_show">Homepage show</label><input id="f_homepage_show"></div>
@@ -551,6 +558,9 @@
         <h3 class="sect">Productions index</h3>
         <p class="hint">The index is the site's full list of productions, grouped by country. This only affects that listing — the production's own page uses the Basics above.</p>
         <label for="f_country">Country</label><input id="f_country" placeholder="Canada">
+        <label for="f_index_order">Index order</label><input id="f_index_order" type="number" min="1">
+        <p class="hint">This production’s position within its region of the index (Canada / U.S. / Film &amp; Television). The index lists the newest year first; this number orders productions within their year and can pull one up. Saving inserts it at this position and pushes the rest down — the region is always renumbered 1, 2, 3… with no gaps.</p>
+        <p class="hint" id="indexOrderNote" style="display:none">Index ordering switches on once index-order.sql has been run in Supabase. Until then this field isn’t stored anywhere, and the index sorts by year, then title.</p>
 
         <div class="btn-row">
           <button class="btn" id="saveProd">Save production</button>
@@ -582,6 +592,15 @@ const SUPABASE_ANON_KEY = "sb_publishable_1C--Gz-DHd5d98fVtYy5Tg_jckkZ257";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
 let productions = [], current = null;
+let currentImages = [];   // images of the production open in the editor
+/* True once the productions table actually carries index_order (i.e.
+   index-order.sql has been run). Until then the Index order field is
+   shown with its explanatory note and saving never touches the column. */
+let indexOrderAvailable = false;
+/* Set the first time an index_order write actually fails: a failed write
+   is stronger evidence than a successful read, so a later reload must
+   not quietly switch the feature back on. */
+let indexOrderBroken = false;
 
 function msg(text, ok=true){ const m=$("msg"); m.textContent=text; m.className=ok?"ok":"err"; m.style.display="block";
   setTimeout(()=>m.style.display="none", 5000); }
@@ -648,6 +667,7 @@ async function loadProductions(){
   const { data, error } = await sb.from("productions").select("*")
     .order("in_selected_works",{ascending:false}).order("selected_order").order("year",{ascending:false});
   if(error) return msg(error.message,false);
+  indexOrderAvailable = !indexOrderBroken && !!(data && data.length && "index_order" in data[0]);
   productions = data; renderList();
 }
 function visibleList(){
@@ -712,6 +732,7 @@ function syncHomepageFields(){
   $("homepageFields").style.display = has ? "block" : "none";
   $("homepageNoSlot").style.display = has ? "none" : "block";
   renderEdBadges();
+  renderHeroPhoto();
 }
 function updateVideoState(){
   $("videoState").innerHTML = $("f_video_url").value.trim()
@@ -776,9 +797,63 @@ window.assignSlot = async n => {
   productions.forEach(x=>{ if(x.homepage_slot===n && x.id!==current.id) x.homepage_slot=null; });
   current.homepage_slot = n;
   const p = productions.find(x=>x.id===current.id); if(p) p.homepage_slot = n;
-  syncHomepageFields(); renderSlotControl(); loadProductions();
+  syncHomepageFields(); renderSlotControl(); loadImages(); loadProductions();
   msg(n ? "Homepage slot "+n+" assigned." : "Removed from the homepage.");
 };
+
+/* Homepage hero photo: a slotted production's hero uses its main image
+   unless another photo is designated. The designation is the image's id,
+   stored in the production's extra jsonb as homepage_image_id — merged
+   into the existing extra on write so its other keys (region, place,
+   honours…) survive. Like the Main button, it applies immediately. */
+function extraOf(p){
+  if(!p) return {};
+  let ex = p.extra;
+  if(typeof ex === "string"){ try { ex = JSON.parse(ex); } catch(e){ ex = {}; } }
+  return (ex && typeof ex === "object" && !Array.isArray(ex)) ? ex : {};
+}
+function homepageImageId(){
+  const v = extraOf(current).homepage_image_id;
+  return v ? String(v) : null;
+}
+window.setHomepage = async (id) => {
+  if(!current) return;
+  const ex = { ...extraOf(current) };
+  if(ex.homepage_image_id && String(ex.homepage_image_id) === String(id)) delete ex.homepage_image_id;
+  else ex.homepage_image_id = id;
+  const { error } = await sb.from("productions").update({ extra: ex }).eq("id", current.id);
+  if(error) return msg(error.message, false);
+  current.extra = ex;
+  const p = productions.find(x=>x.id===current.id); if(p) p.extra = ex;
+  msg(ex.homepage_image_id ? "Homepage photo set." : "Homepage photo cleared — the hero will use the main photo.");
+  loadImages();
+};
+function renderHeroPhoto(){
+  const el = $("heroPhotoNow");
+  if(!el) return;
+  if(!current || !current.homepage_slot){ el.innerHTML = ""; return; }
+  const heroId = homepageImageId();
+  const des = heroId ? currentImages.find(im=>String(im.id)===heroId) : null;
+  const main = currentImages.find(im=>im.is_main) || currentImages[0];
+  const shown = des || main;
+  if(!shown){ el.innerHTML = `<p class="hint">No photos yet — add one above and it becomes the hero photo.</p>`; return; }
+  const label = des ? "Homepage photo" : "Using the main photo";
+  const stale = heroId && !des ? " — the photo you picked is no longer there, so the main photo is used" : "";
+  const cap = [shown.caption, shown.credit].filter(Boolean).join(" — ");
+  el.innerHTML = `<div class="hero-now"><img src="${shown.url}" alt="">
+    <div><strong>${label}</strong>${stale}${cap?`<br><small>${cap}</small>`:""}</div></div>`;
+}
+function renderPhotosHeroHint(){
+  const el = $("photosHeroHint");
+  if(!el) return;
+  if(current && !current.homepage_slot){
+    el.textContent = "This production isn't on the homepage. Once it has a homepage slot (Homepage hero section below), each photo gets a Homepage button to choose which one the hero shows.";
+    el.style.display = "block";
+  } else {
+    el.textContent = "";
+    el.style.display = "none";
+  }
+}
 
 /* Keep productions.main_image_url in step with the chosen main image, so
    the database stays consistent for the public site's fallback order. */
@@ -841,8 +916,76 @@ async function applySelectedOrder(savedId, wantIn, wantPos){
   }
 }
 
+/* Productions index order: the same insert behaviour as Selected Works,
+   but scoped to the production's region — the region the public site's
+   adapter derives (an explicit extra.region wins, then country, then
+   the film category). Saving at position N inserts the production there
+   and the region is rewritten 1..n. The renumber set is every production
+   in the region, whatever its status: the public index only ever
+   compares published rows against each other, so archiving keeps a
+   production's number (and un-archiving restores its place) without
+   disturbing the published order. Moving to another region closes the
+   gap left behind; leaving the index altogether clears the number. */
+function regionOf(p){
+  let extra = p?.extra;
+  if(typeof extra === "string"){ try { extra = JSON.parse(extra); } catch(e){ extra = null; } }
+  extra = extra || {};
+  return extra.region ||
+    (p?.country === "Canada" ? "canada" :
+     (p?.country === "United States" ? "us" :
+      (p?.category === "film" ? "film" : null)));
+}
+function regionList(region, excludeId){
+  return productions
+    .filter(p => p.id !== excludeId && regionOf(p) === region)
+    .sort((a,b) => ((a.index_order ?? 9999) - (b.index_order ?? 9999)) ||
+                   String(a.title).localeCompare(String(b.title)));
+}
+async function renumberIndexRegion(region, list){
+  for(let i=0;i<list.length;i++){
+    const p = list[i];
+    if(p.index_order !== i+1){
+      const { error } = await sb.from("productions").update(
+        { index_order: i+1 }).eq("id", p.id);
+      if(error){
+        /* The column isn't there after all — switch the feature off and
+           say so, rather than failing the save that carried us here. */
+        if(String(error.message || "").includes("index_order")){
+          indexOrderBroken = true;
+          indexOrderAvailable = false;
+          $("indexOrderNote").style.display = "block";
+        }
+        return;
+      }
+      p.index_order = i+1;
+    }
+  }
+}
+async function applyIndexOrder(savedId, wantPos, oldRegion, newRegion){
+  if(oldRegion && oldRegion !== newRegion){
+    await renumberIndexRegion(oldRegion, regionList(oldRegion, savedId));
+    if(!indexOrderAvailable) return;
+    if(!newRegion){
+      const me = productions.find(p=>p.id===savedId);
+      if(me && me.index_order !== null && me.index_order !== undefined){
+        await sb.from("productions").update({ index_order: null }).eq("id", savedId);
+        me.index_order = null;
+      }
+    }
+  }
+  if(newRegion){
+    const others = regionList(newRegion, savedId);
+    const me = productions.find(p=>p.id===savedId) || { id: savedId };
+    let pos = wantPos ? parseInt(wantPos) : others.length + 1;
+    pos = Math.max(1, Math.min(pos, others.length + 1));
+    const list = [...others.slice(0, pos-1), me, ...others.slice(pos-1)];
+    await renumberIndexRegion(newRegion, list);
+  }
+}
+
 function openProd(id){
   current = productions.find(p=>p.id===id) || null;
+  currentImages = [];
   showView("editor");
   $("editorTitle").textContent = current ? current.title : "New production";
   FIELDS.forEach(f=> $("f_"+f).value = current?.[f] ?? "");
@@ -851,6 +994,8 @@ function openProd(id){
   if(current) setCredits(current.credits || []);
   else setCredits(STANDARD_CREDITS.map(pair => [...pair]));
   $("f_in_selected_works").checked = !!current?.in_selected_works;
+  $("f_index_order").value = current?.index_order ?? "";
+  $("indexOrderNote").style.display = indexOrderAvailable ? "none" : "block";
   $("f_coming_soon").checked = false;
   slugAuto = !current;
   setSlugLocked(true);
@@ -880,7 +1025,7 @@ let formSnapshot = "";
 let navPrevId = null, navNextId = null;
 function snapshotForm(){
   const parts = FIELDS.map(f => $("f_"+f).value);
-  parts.push($("f_in_selected_works").checked ? "1" : "0",
+  parts.push($("f_in_selected_works").checked ? "1" : "0", $("f_index_order").value,
     JSON.stringify(readCredits()));
   return parts.join("\u0001");
 }
@@ -909,6 +1054,7 @@ $("prevProd").onclick = () => gotoProd(navPrevId);
 $("nextProd").onclick = () => gotoProd(navNextId);
 
 $("saveProd").onclick = async () => {
+  const oldRegion = current ? regionOf(current) : null;
   const row = {};
   FIELDS.forEach(f=>{ const v=$("f_"+f).value.trim(); row[f]= v===""?null:v; });
   row.title = $("f_title").value.trim();
@@ -931,6 +1077,15 @@ $("saveProd").onclick = async () => {
   if(li>=0) productions[li] = { ...productions[li], ...res.data };
   else productions.push({ ...res.data });
   await applySelectedOrder(current.id, row.in_selected_works, row.selected_order);
+  /* Index order is deliberately NOT part of the row above: before
+     index-order.sql runs the column doesn't exist and naming it would
+     fail the whole save. It is applied separately, and only when the
+     loaded data shows the column is really there. */
+  if(indexOrderAvailable){
+    await applyIndexOrder(current.id,
+      $("f_index_order").value ? parseInt($("f_index_order").value) : null,
+      oldRegion, regionOf(productions.find(p=>p.id===current.id) || current));
+  }
   current = productions.find(p=>p.id===current.id) || current;
   await syncMainImage();
   if($("f_coming_soon").checked) await ensureComingSoon();
@@ -938,22 +1093,33 @@ $("saveProd").onclick = async () => {
 };
 $("deleteProd").onclick = async () => {
   if(!current || !confirm("Delete "+current.title+"?")) return;
-  const { error } = await sb.from("productions").delete().eq("id",current.id);
+  const delId = current.id, delRegion = regionOf(current);
+  const { error } = await sb.from("productions").delete().eq("id",delId);
   if(error) return msg(error.message,false);
+  productions = productions.filter(p=>p.id!==delId);
+  /* Close the gap the deleted production leaves in its region's order. */
+  if(indexOrderAvailable && delRegion)
+    await renumberIndexRegion(delRegion, regionList(delRegion, delId));
   current=null; showView("list");
   msg("Deleted."); loadProductions();
 };
 async function loadImages(){
-  if(!current){ $("images").innerHTML="<small>Save the production first, then add images.</small>"; return; }
+  if(!current){ $("images").innerHTML="<small>Save the production first, then add images.</small>"; currentImages = []; renderHeroPhoto(); renderPhotosHeroHint(); return; }
   const { data, error } = await sb.from("production_images").select("*")
     .eq("production_id",current.id).order("sort_order");
   if(error) return msg(error.message,false);
+  currentImages = data;
+  const heroId = homepageImageId();
+  const slotted = !!current.homepage_slot;
   $("images").innerHTML = data.map(im=>`
     <div class="img"><img src="${im.url}" alt="">
-    <div class="cap">${im.is_main?'<span class="main-flag">★ Main</span><br>':""}${im.caption||""}<br><small>${im.credit||""}</small><br>
+    <div class="cap">${im.is_main?'<span class="main-flag">★ Main</span><br>':""}${slotted && heroId && String(im.id)===heroId?'<span class="hero-flag">⌂ Homepage</span><br>':""}${im.caption||""}<br><small>${im.credit||""}</small><br>
     <button class="mini" onclick="setMain('${im.id}','${im.url}')">Main</button>
+    ${slotted?`<button class="mini" onclick="setHomepage('${im.id}')">Homepage</button>`:""}
     <button class="mini" onclick="delImg('${im.id}')">Delete</button></div></div>`).join("")
     || "<small>No images yet.</small>";
+  renderHeroPhoto();
+  renderPhotosHeroHint();
 }
 window.setMain = async (id,url) => {
   await setMainRow(id);
