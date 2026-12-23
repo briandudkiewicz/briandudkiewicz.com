@@ -124,6 +124,22 @@
   #login p{color:var(--ink-2);font-size:13.5px;margin:0 0 6px}
   .divider{display:flex;align-items:center;gap:12px;margin:22px 0 2px;color:var(--ink-3);font-size:12.5px}
   .divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+  /* Status / guide / archive */
+  .warn{background:#fdeae6;border:1px solid #f3a08e;border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+  .warn strong{color:#7a1c05}
+  .guide p{margin:8px 0}
+  .guide ul,.guide ol{margin:8px 0 8px 18px;padding:0}
+  .guide li{margin:4px 0}
+  .guide code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f0f0f1;
+    border-radius:4px;padding:1px 5px;font-size:12.5px}
+  .status-table{width:100%;border-collapse:collapse}
+  .status-table td{padding:8px 6px;border-top:1px solid var(--line-2);vertical-align:top}
+  .status-table tr:first-child td{border-top:0}
+  .status-table td:first-child{font-weight:600;width:170px}
+  .arch-row{display:flex;gap:10px;align-items:center;padding:7px 8px;border-top:1px solid var(--line-2)}
+  .arch-row:first-of-type{border-top:0}
+  .arch-row .nm{flex:1;min-width:0}
+  .arch-row .ct{color:var(--ink-2);font-size:12.5px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -163,6 +179,15 @@
         <a href="#quotes-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>
           Press quotes</a>
+        <a href="#status-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
+          Status</a>
+        <a href="#guide-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
+          Site guide</a>
+        <a href="#archive-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>
+          Archive</a>
         <a href="/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M20 4L11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
           View site</a>
@@ -277,6 +302,166 @@
         <div class="row"><div><label for="qSource">Source</label><input id="qSource"></div>
         <div><label for="qUrl">Link</label><input id="qUrl"></div></div>
         <div class="btn-row"><button class="btn" id="addQuote">Add quote</button></div>
+      </div>
+
+      <div class="card" id="status-card">
+        <h2>Status</h2>
+        <p class="sub">The facts that keep this site alive — checked December 23, 2026.</p>
+        <table class="status-table">
+          <tr><td>Domain</td><td>briandudkiewicz.com — registered at <strong>Squarespace</strong>, auto-renews, current term expires <strong>January 7, 2027</strong>. DNS lives at Squarespace too (GitHub Pages A records + www CNAME + Zoho email records).</td></tr>
+          <tr><td>Squarespace plan</td><td>Professional Plan renews <strong>August 14, 2027</strong>. Plan: transfer the domain to <strong>Porkbun</strong> (~US$11.81/yr) in <strong>June 2027</strong>, then cancel Squarespace. Reminder set for June 1, 2027. <strong>Do not cancel Squarespace before the transfer completes.</strong></td></tr>
+          <tr><td>Hosting</td><td>GitHub Pages — repo <code>briandudkiewicz/briandudkiewicz.com</code> (public). Publishing = pushing to <code>main</code>; the site redeploys in about a minute. Mirror: briandudkiewicz.github.io/briandudkiewicz.com</td></tr>
+          <tr><td>HTTPS</td><td>Certificate still provisioning when last checked (Dec 23, 2026) — the site serves over HTTP for now. Once GitHub finishes, enable <strong>Enforce HTTPS</strong> in the repo under Settings → Pages.</td></tr>
+          <tr><td>Database</td><td>Supabase, <strong>Free plan</strong>, Canada Central (project ref <code>frhrguxrhbbeqiikmvha</code>). A keep-alive ping every 3 days stops the free project pausing. If it pauses, the public site is unaffected — restore it from the Supabase dashboard.</td></tr>
+          <tr><td>Database seed</td><td><strong>Not yet run</strong> (checked Dec 23, 2026) — the database is still empty, so the public site is running on its built-in copy, exactly as designed. To load the database, run <code>seed.sql</code> once in the Supabase SQL Editor.</td></tr>
+          <tr><td>Old-site archive</td><td><code>squarespace-archive.zip</code> (~417 MB) — master copy in <strong>Brian's Google Drive</strong> (exact folder link to be added once confirmed); second copy in Andrew's project folder. Inventory in the Archive section below.</td></tr>
+        </table>
+      </div>
+
+      <div class="card guide" id="guide-card">
+        <h2>Site guide — how this site works</h2>
+        <p class="sub">The same guide lives in the repo as README.md. Written to be followed without any assistant.</p>
+
+        <div class="warn"><strong>⚠️ The CNAME file — read this first.</strong>
+        The repo root must always contain a file named <code>CNAME</code> whose entire content is exactly <code>briandudkiewicz.com</code>. GitHub Pages uses it to attach the custom domain. <strong>If CNAME is deleted, the custom domain breaks and the site 404s</strong> (the github.io mirror keeps working). This happened once, on Dec 22, 2026, when a publishing tool rebuilt the repo without it. Any tool that rewrites the repo's files must include CNAME (and the admin folder). If the domain ever stops working, check this file first.</div>
+
+        <h3>The short version</h3>
+        <p>The public website is a static site hosted free on <strong>GitHub Pages</strong>. This admin saves changes to a <strong>Supabase</strong> database, and the public site reads from Supabase when it can. If Supabase is ever down, paused, or deleted, <strong>the public site keeps working</strong> from a complete copy of the catalogue built into the site files. The domain is registered at Squarespace for now, moving to Porkbun in June 2027.</p>
+
+        <h3>GitHub — the website files</h3>
+        <ul>
+          <li>Repo: <code>briandudkiewicz/briandudkiewicz.com</code> (public), owned by Brian's GitHub account (<code>briandudkiewicz</code>). Andrew (<code>acmyers-cloud</code>) is a collaborator with push access.</li>
+          <li>Publishing = pushing to the <code>main</code> branch. GitHub Pages redeploys automatically in about a minute. No build server, no separate publish step.</li>
+          <li>The site answers at https://briandudkiewicz.com and at the mirror https://briandudkiewicz.github.io/briandudkiewicz.com/</li>
+          <li>Repo root: <code>index.html</code> (the whole public site), <code>assets/</code> (photos + <code>assets/thumbs/</code>), <code>admin/</code> (this admin), <code>README.md</code> (the guide), <code>CNAME</code> (see the warning above).</li>
+        </ul>
+
+        <h3>Domain &amp; DNS</h3>
+        <ul>
+          <li>Registrar: Squarespace — auto-renews; current term expires <strong>January 7, 2027</strong>. Squarespace Professional Plan renews <strong>August 14, 2027</strong>.</li>
+          <li>DNS at Squarespace: four A records on the apex with GitHub Pages' addresses (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153); a <code>www</code> CNAME to <code>briandudkiewicz.github.io</code>; and <strong>Zoho MX records for email, which must be preserved</strong> in any DNS change.</li>
+          <li>HTTPS: GitHub issues the certificate automatically. Once it shows as provisioned in repo Settings → Pages, tick <strong>Enforce HTTPS</strong>.</li>
+          <li><strong>June 2027:</strong> transfer the domain to Porkbun (~US$11.81/yr), then cancel the Squarespace plan before its August renewal. Do not cancel Squarespace before the transfer completes — the DNS lives there until the domain moves.</li>
+        </ul>
+
+        <h3>Supabase — the database</h3>
+        <ul>
+          <li>Project <code>briandudkiewicz.com</code>, ref <code>frhrguxrhbbeqiikmvha</code>, Canada Central, Free plan, under Brian's Supabase organization (Brian signs in with GitHub).</li>
+          <li>Tables: <code>productions</code>, <code>production_images</code>, <code>press_quotes</code>, <code>site_content</code>. Storage bucket: <code>production-images</code> (photos uploaded here).</li>
+          <li>Only <strong>brian.dudkiewicz@gmail.com</strong> and <strong>acmyers@gmail.com</strong> can write (row-level security). The public reads published rows with the publishable key printed in the site files — it is designed to be public and cannot write.</li>
+          <li>Free projects pause after about a week idle, so the project is pinged every 3 days. If it pauses anyway: the public site is unaffected — sign in at supabase.com, open the project, click Restore.</li>
+        </ul>
+
+        <h3>This admin</h3>
+        <ul>
+          <li>Address: https://briandudkiewicz.com/admin/ — sign in by magic link or email + password; only the two emails above work. Supabase's email sending is rate-limited, so use the password sign-in if links stop arriving.</li>
+          <li><strong>Set password</strong> (sidebar, under Account) sets or changes your own password after a magic-link sign-in.</li>
+          <li>It edits productions, photos, the four homepage slots (choosing a slot bumps out the previous holder), the About text, and press quotes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
+        </ul>
+
+        <h3>The seed &amp; the built-in fallback</h3>
+        <ul>
+          <li><code>seed.sql</code> (kept with the site files) is a full snapshot of the catalogue as database commands. Run it <strong>once</strong> in the Supabase dashboard (SQL Editor → paste → Run) to load the database. Until then the database is empty and the site uses its built-in copy.</li>
+          <li>On every visit the public site asks Supabase first; on any failure it silently uses the built-in copy. A broken backend never breaks the site.</li>
+          <li>Re-running the seed resets the database to the snapshot — edits made in the admin since would be overwritten. Treat it as a reset, not an update.</li>
+        </ul>
+
+        <h3>Editing, step by step</h3>
+        <ol>
+          <li>Sign in at https://briandudkiewicz.com/admin/</li>
+          <li>Make changes — they save to the database as you go. There is no publish button.</li>
+          <li>The public site picks changes up on the next page load.</li>
+          <li>Exception: the built-in fallback copy only changes when the site files are edited and pushed to GitHub.</li>
+        </ol>
+
+        <h3>Where credentials live</h3>
+        <p>Pointers only — no passwords are written here, and none should ever be added. GitHub: Brian's account (Andrew has push access). Supabase: Brian's account, signed in via GitHub. Domain &amp; DNS: Brian's Squarespace account (Porkbun after June 2027). Andrew's admin password is in Andrew's own password vault (Secure Vault entry for briandudkiewicz.com/admin).</p>
+
+        <h3>Recovery</h3>
+        <p><strong>Lost admin access:</strong></p>
+        <ol>
+          <li>Sign in to the Supabase dashboard with Brian's account.</li>
+          <li>Open the project → Authentication → Users.</li>
+          <li>Send a password reset, or delete and re-create the user (tick “auto confirm”). The email must be one of the two allowed addresses or the database will still refuse writes.</li>
+          <li>Or sign in to the admin by magic link and use Set password in the sidebar.</li>
+        </ol>
+        <p><strong>The site is down — check in this order:</strong></p>
+        <ol>
+          <li>Is <code>CNAME</code> in the repo root, contents exactly <code>briandudkiewicz.com</code>?</li>
+          <li>Repo → Settings → Pages: custom domain still set? Latest deploy succeeding?</li>
+          <li>DNS at Squarespace: the four A records, the www CNAME, and the Zoho MX records still there?</li>
+          <li>Supabase paused? Almost certainly not the cause — the site serves from its built-in copy without it. If the site is down, it's GitHub or DNS.</li>
+        </ol>
+
+        <h3>The old Squarespace site archive</h3>
+        <p>The complete old site was captured before the move: 62 pages, 558 unique photos, 869 files, ~417 MB, in <code>squarespace-archive.zip</code>. <strong>Master copy: Brian's Google Drive — Squarespace archive</strong> (exact folder link to be added once confirmed); a second copy sits in Andrew's Muse project folder (<code>brian-website/archive/</code>). It is a safety copy only — nothing from it is published without approval. One gap: it was captured from the public site, so photos uploaded to Squarespace but never placed on a page are not in it — another reason not to cancel Squarespace until the domain transfer is done. The full inventory is in the Archive section below.</p>
+      </div>
+
+      <div class="card" id="archive-card">
+        <h2>Archive — the old Squarespace site</h2>
+        <p class="sub">Every page captured in squarespace-archive.zip (62 pages, 869 files, 558 unique photos). “On the site” means that show is on the new website now (a Selected Works page or the Productions index); “Archive only” means it exists solely in the backup. Photo counts are per-page references, so photos shared between pages are counted more than once. The archive itself never changes — this list is baked in.</p>
+        <div class="arch-row"><span class="nm"><strong>A Room of My Own</strong></span><span class="ct">10 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>April Fools</strong></span><span class="ct">6 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Bad Jews</strong></span><span class="ct">12 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Fully Committed</strong><br><small>In the Productions index</small></span><span class="ct">8 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>In the Blood</strong><br><small>In the Productions index</small></span><span class="ct">12 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Indecent</strong></span><span class="ct">9 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Into the Woods</strong></span><span class="ct">18 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Kinky Boots</strong></span><span class="ct">15 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Lady Day at Emerson&#x27;s Bar and Grill</strong></span><span class="ct">7 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Les Misérables</strong></span><span class="ct">16 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Lovit</strong><br><small>In the Productions index (Film &amp; TV)</small></span><span class="ct">7 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Million Dollar Quartet</strong><br><small>The Segal Centre production — the one on the site</small></span><span class="ct">9 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Newsies</strong><br><small>The Orlando Repertory production — the one on the site</small></span><span class="ct">18 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Newsies (Drayton)</strong></span><span class="ct">12 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Rent</strong></span><span class="ct">15 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Rocky the Musical</strong></span><span class="ct">15 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>The Last Five Years</strong></span><span class="ct">9 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>The Revolutionists</strong><br><small>In the Productions index</small></span><span class="ct">14 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>The Sound of Music</strong></span><span class="ct">12 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>Titanic</strong></span><span class="ct">10 photos</span><span class="badge pub">On the site</span></div>
+        <div class="arch-row"><span class="nm"><strong>A New Brain</strong></span><span class="ct">12 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>About page (old site)</strong></span><span class="ct">0 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Abyss</strong></span><span class="ct">12 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Big Love</strong></span><span class="ct">17 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Black Nativity</strong></span><span class="ct">5 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Bridge</strong></span><span class="ct">13 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Chicago</strong></span><span class="ct">21 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Contact page (old site)</strong></span><span class="ct">8 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Cover page</strong></span><span class="ct">2 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Curious George</strong></span><span class="ct">9 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Cut Throat</strong></span><span class="ct">11 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Dark of the Moon</strong></span><span class="ct">9 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Flashback</strong></span><span class="ct">6 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Homepage (old site)</strong><br><small>Old homepage slideshow</small></span><span class="ct">5 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Independents</strong></span><span class="ct">4 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>La Bohème</strong></span><span class="ct">3 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>La Bohème (second page)</strong></span><span class="ct">7 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>La Cage aux Folles</strong></span><span class="ct">20 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Le Problème</strong></span><span class="ct">6 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Machinal</strong></span><span class="ct">12 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Metamorphoses</strong></span><span class="ct">9 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Million Dollar Quartet (Sierra Rep)</strong><br><small>A different mounting from the one on the site</small></span><span class="ct">7 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Million Dollar Quartet (Sierra Rep, second page)</strong><br><small>A different mounting from the one on the site</small></span><span class="ct">13 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Musicals index page (old site)</strong></span><span class="ct">0 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>No One Loves Us Here</strong></span><span class="ct">10 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Platonov</strong></span><span class="ct">18 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Portfolio index page</strong></span><span class="ct">0 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Portfolio page (landscapes)</strong><br><small>Fine-art landscape photos from the old site template — not Brian&#x27;s set work</small></span><span class="ct">16 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Portfolio — collected gallery (old site)</strong><br><small>One big collected gallery spanning many shows; the same photos also appear on the individual show pages</small></span><span class="ct">320 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Rock the Presidents</strong></span><span class="ct">6 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Rocky the Musical (duplicate page 2)</strong><br><small>Duplicate of the Rocky page above</small></span><span class="ct">14 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Rocky the Musical (duplicate page)</strong><br><small>Duplicate of the Rocky page above</small></span><span class="ct">6 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Résumé page (old site)</strong></span><span class="ct">0 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Sagittarius Ponderosa</strong></span><span class="ct">14 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Strange Country</strong></span><span class="ct">8 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Test video page</strong></span><span class="ct">0 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>The Chairs</strong></span><span class="ct">7 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Titus</strong></span><span class="ct">4 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Tristan und Isolde</strong></span><span class="ct">3 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Two Gentlemen of Verona</strong></span><span class="ct">8 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Unseamly</strong></span><span class="ct">8 photos</span><span class="badge arch">Archive only</span></div>
+        <div class="arch-row"><span class="nm"><strong>Yale Cabaret</strong></span><span class="ct">29 photos</span><span class="badge arch">Archive only</span></div>
       </div>
     </div>
   </div>
