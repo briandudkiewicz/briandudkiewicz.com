@@ -140,8 +140,13 @@ _Last updated: December 23, 2026._
     Draft, grey Archived), and productions in Selected Works carry an
     **"On the site"** marker, so it's obvious what the public can see.
   - The main image is chosen with the **Main** button on a photo —
-    there is no image-URL field to fill in. A **homepage slot** can
-    also be assigned right from the Photos area.
+    there is no image-URL field to fill in. The **homepage slot** is
+    set in one place: the **Homepage hero** section of the editor,
+    where the Slot 1–4 / Clear buttons apply right away (no Save
+    needed) and the hero caption fields sit alongside them.
+  - **Prev / Next** buttons at the top of the editor step through
+    the productions in the list's current order, wrapping around at
+    the ends; if you have unsaved changes, they ask before switching.
   - A new production can start with the **"Photographs coming soon"
     placeholder** image, so it never sits empty before photos arrive.
   - Adding a **video URL** switches that production's page to the

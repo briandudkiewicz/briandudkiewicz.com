@@ -144,6 +144,8 @@
   .badge.site{background:#e1ecf7;color:#0b5394}
   .editor-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
   .editor-top .spacer{flex:1}
+  #prodNav{gap:8px}
+  #prodNav .btn{max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sect{font-size:15px;font-weight:600;margin:26px 0 2px;padding-top:20px;
     border-top:1px solid var(--line-2)}
   .hint{color:var(--ink-2);font-size:12.5px;margin:2px 0 6px}
@@ -297,7 +299,7 @@
         <ul>
           <li>Address: https://briandudkiewicz.com/admin/ — sign in by magic link or email + password; only the two emails above work. Supabase's email sending is rate-limited, so use the password sign-in if links stop arriving.</li>
           <li><strong>Set password</strong> (sidebar, under Account) sets or changes your own password after a magic-link sign-in.</li>
-          <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo; a homepage slot can also be assigned from the Photos area. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
+          <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo. The homepage slot is set in one place — the <strong>Homepage hero</strong> section of the editor — with the Slot 1–4 / Clear buttons there; they apply right away, no Save needed, and the hero caption fields sit with them. <strong>Prev / Next</strong> buttons at the top of the editor step through the productions in list order, wrapping around at the ends, and ask before switching if you have unsaved changes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
           <li><strong>Stats</strong> (sidebar) shows the last 30 days of anonymous page views — by day, top productions, country and city. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
         </ul>
 
@@ -418,6 +420,10 @@
       <div class="card" id="editorCard">
         <div class="editor-top">
           <button class="btn ghost" id="backToList" type="button">← All productions</button>
+          <span id="prodNav" style="display:none">
+            <button class="btn ghost" id="prevProd" type="button"></button>
+            <button class="btn ghost" id="nextProd" type="button"></button>
+          </span>
           <div class="spacer"></div>
           <span id="edBadges"></span>
         </div>
@@ -487,7 +493,8 @@
           <div><label for="imgCaption">Caption for new image</label><input id="imgCaption"></div>
           <div><label for="imgCredit">Credit for new image</label><input id="imgCredit"></div>
         </div>
-        <label>Homepage hero slot</label>
+        <h3 class="sect">Homepage hero</h3>
+        <p class="hint">The large rotating photos at the top of the homepage. Only productions with a slot appear there.</p>
         <div id="slotNow"><small></small></div>
         <div class="slot-btns">
           <button class="mini" type="button" onclick="assignSlot(1)">Slot 1</button>
@@ -497,15 +504,6 @@
           <button class="mini" type="button" onclick="assignSlot(null)">Clear</button>
         </div>
         <small>Assigns this production to a homepage slot right away — no need to Save first — and bumps out whoever held the slot.</small>
-
-        <h3 class="sect">Homepage hero</h3>
-        <p class="hint">The large rotating photos at the top of the homepage. Only productions with a slot appear there.</p>
-        <label for="f_homepage_slot">Homepage slot</label>
-        <select id="f_homepage_slot">
-          <option value="">Not on homepage</option><option value="1">1</option>
-          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
-        </select>
-        <small>Choosing a slot here applies when you Save, and bumps out whoever held it.</small>
         <div id="homepageFields">
           <div class="row">
             <div><label for="f_homepage_show">Homepage show</label><input id="f_homepage_show"></div>
@@ -623,9 +621,12 @@ async function loadProductions(){
   if(error) return msg(error.message,false);
   productions = data; renderList();
 }
-function renderList(){
+function visibleList(){
   const q = $("filter").value.toLowerCase();
-  $("list").innerHTML = productions.filter(p=>p.title.toLowerCase().includes(q)).map(p=>`
+  return productions.filter(p=>p.title.toLowerCase().includes(q));
+}
+function renderList(){
+  $("list").innerHTML = visibleList().map(p=>`
     <div class="prod" onclick="openProd('${p.id}')">
     ${p.main_image_url?`<img class="thumb" src="${p.main_image_url}" alt="">`:`<span class="thumb-none"></span>`}
     <span class="meta"><strong>${p.title}</strong>
@@ -643,6 +644,12 @@ const FIELDS = ["title","slug","status","company","venue","city","country","year
   "description","video_url","selected_order",
   "homepage_show","homepage_theatre","homepage_year","homepage_credit"];
 const COMING_SOON_URL = "https://briandudkiewicz.com/assets/img-a1af66bd570fac1b.jpg";
+/* A new production starts with these credit rows pre-filled — the five
+   standard roles, worded exactly as the existing catalogue words them,
+   names empty and ready to fill. Existing productions always load their
+   saved credits untouched; this list appears only on the create flow. */
+const STANDARD_CREDITS = [["Director",""],["Set & Props",""],["Costumes",""],
+  ["Sound",""],["Lighting",""]];
 let slugAuto = false;   // true while a new production's slug is still just its title, restated
 
 /* Views: the productions list (with About / Status / Guide / Archive), the
@@ -667,12 +674,12 @@ function renderEdBadges(){
   const cls = st==="published" ? "pub" : st==="draft" ? "draft" : "arch";
   let h = `<span class="badge ${cls}">${st}</span>`;
   if($("f_in_selected_works").checked) h += ` <span class="badge site">On the site</span>`;
-  const slot = $("f_homepage_slot").value;
+  const slot = current?.homepage_slot;
   if(slot) h += ` <span class="badge">Home ${slot}</span>`;
   $("edBadges").innerHTML = h;
 }
 function syncHomepageFields(){
-  const has = !!$("f_homepage_slot").value;
+  const has = !!(current && current.homepage_slot);
   $("homepageFields").style.display = has ? "block" : "none";
   $("homepageNoSlot").style.display = has ? "none" : "block";
   renderEdBadges();
@@ -723,10 +730,10 @@ $("f_title").addEventListener("input", () => {
 $("f_video_url").addEventListener("input", updateVideoState);
 $("f_status").addEventListener("change", renderEdBadges);
 $("f_in_selected_works").addEventListener("change", renderEdBadges);
-$("f_homepage_slot").addEventListener("change", syncHomepageFields);
 
-/* Homepage slot control in the Photos area: applies immediately via the
-   same RPC the Save path uses. */
+/* Homepage slot control — the one in the Homepage hero section. It is the
+   single writer of homepage_slot: applies immediately via the
+   assign_homepage_slot RPC; the production Save path never sends one. */
 function renderSlotControl(){
   const el = $("slotNow");
   if(!current){ el.innerHTML = "<small>Save the production first, then assign a homepage slot.</small>"; return; }
@@ -740,7 +747,6 @@ window.assignSlot = async n => {
   productions.forEach(x=>{ if(x.homepage_slot===n && x.id!==current.id) x.homepage_slot=null; });
   current.homepage_slot = n;
   const p = productions.find(x=>x.id===current.id); if(p) p.homepage_slot = n;
-  $("f_homepage_slot").value = n ?? "";
   syncHomepageFields(); renderSlotControl(); loadProductions();
   msg(n ? "Homepage slot "+n+" assigned." : "Removed from the homepage.");
 };
@@ -813,9 +819,9 @@ function openProd(id){
   FIELDS.forEach(f=> $("f_"+f).value = current?.[f] ?? "");
   $("f_status").value = current?.status || "draft";
   if(!$("f_category").value) $("f_category").value = "play";
-  setCredits(current?.credits || []);
+  if(current) setCredits(current.credits || []);
+  else setCredits(STANDARD_CREDITS.map(pair => [...pair]));
   $("f_in_selected_works").checked = !!current?.in_selected_works;
-  $("f_homepage_slot").value = current?.homepage_slot ?? "";
   $("f_coming_soon").checked = false;
   slugAuto = !current;
   setSlugLocked(true);
@@ -828,10 +834,50 @@ function openProd(id){
   syncHomepageFields();
   updateVideoState();
   renderSlotControl();
+  formSnapshot = snapshotForm();
+  renderProdNav();
   loadImages();
   loadQuotes();
 }
 window.openProd = openProd;
+
+/* Fast production-to-production navigation in the editor header: Prev /
+   Next follow the list view's current display order (any active filter
+   included) and wrap around at both ends. Switching with unsaved form
+   edits asks first, so nothing is lost silently. (Photos, quotes and
+   homepage-slot changes apply immediately, so they never count as
+   unsaved.) */
+let formSnapshot = "";
+let navPrevId = null, navNextId = null;
+function snapshotForm(){
+  const parts = FIELDS.map(f => $("f_"+f).value);
+  parts.push($("f_in_selected_works").checked ? "1" : "0",
+    JSON.stringify(readCredits()));
+  return parts.join("\u0001");
+}
+function editorDirty(){ return snapshotForm() !== formSnapshot; }
+function renderProdNav(){
+  const nav = $("prodNav");
+  const list = visibleList();
+  const i = current ? list.findIndex(p=>p.id===current.id) : -1;
+  if(!current || list.length < 2 || i < 0){
+    nav.style.display = "none"; navPrevId = navNextId = null; return;
+  }
+  const prev = list[(i - 1 + list.length) % list.length];
+  const next = list[(i + 1) % list.length];
+  navPrevId = prev.id; navNextId = next.id;
+  $("prevProd").textContent = "← Prev: " + prev.title;
+  $("nextProd").textContent = "Next: " + next.title + " →";
+  nav.style.display = "inline-flex";
+}
+function gotoProd(id){
+  if(!id) return;
+  if(editorDirty() &&
+     !confirm("You have unsaved changes — switch production and lose them?")) return;
+  openProd(id);
+}
+$("prevProd").onclick = () => gotoProd(navPrevId);
+$("nextProd").onclick = () => gotoProd(navNextId);
 
 $("saveProd").onclick = async () => {
   const row = {};
@@ -844,17 +890,14 @@ $("saveProd").onclick = async () => {
   row.selected_order = row.selected_order ? parseInt(row.selected_order) : null;
   row.in_selected_works = $("f_in_selected_works").checked;
   row.credits = readCredits();
-  const slot = $("f_homepage_slot").value ? parseInt($("f_homepage_slot").value) : null;
+  /* homepage_slot is deliberately NOT written here — the Homepage hero
+     slot buttons own it, via the assign_homepage_slot RPC. */
 
   let res = current
     ? await sb.from("productions").update(row).eq("id",current.id).select().single()
     : await sb.from("productions").insert(row).select().single();
   if(res.error) return msg(res.error.message,false);
   current = res.data;
-  const rpc = await sb.rpc("assign_homepage_slot",
-    { p_production_id: current.id, p_slot: slot });
-  if(rpc.error) return msg(rpc.error.message,false);
-  current.homepage_slot = slot;
   const li = productions.findIndex(p=>p.id===current.id);
   if(li>=0) productions[li] = { ...productions[li], ...res.data };
   else productions.push({ ...res.data });
