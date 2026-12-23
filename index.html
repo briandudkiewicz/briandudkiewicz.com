@@ -1977,6 +1977,60 @@
           credit.textContent = META[idx].credit;
         }
 
+        /* Live-data hook: if the Supabase load at the bottom of this script
+           returns the four homepage slots, it rebuilds the slides and dots
+           in place and restarts the carousel on the first slide. Until then
+           — and whenever the database is unreachable — the baked-in slides
+           above simply stay. */
+        window.__heroSetSlides = function (items) {
+          if (!items || items.length !== slides.length) return false;
+          var newSlides = items.map(function (it, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "hero-slide" + (i === 0 ? " is-active" : "");
+            b.setAttribute("data-prod", it.prod);
+            b.setAttribute("role", "group");
+            b.setAttribute("aria-roledescription", "slide");
+            b.setAttribute("aria-label", (i + 1) + " of " + items.length + ": " + it.aria);
+            if (i !== 0) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
+            var im = document.createElement("img");
+            im.src = it.img; im.alt = it.alt;
+            if (i === 0) im.setAttribute("fetchpriority", "high"); else im.loading = "lazy";
+            b.appendChild(im);
+            b.addEventListener("click", function () {
+              if (suppressClick) return;
+              openProduction(b.getAttribute("data-prod"), b);
+            });
+            return b;
+          });
+          var dotsWrap = carousel.querySelector(".hero-dots");
+          var newDots = items.map(function (it, i) {
+            var d = document.createElement("button");
+            d.type = "button";
+            d.className = "hero-dot";
+            d.setAttribute("data-go", String(i));
+            d.setAttribute("aria-current", i === 0 ? "true" : "false");
+            d.setAttribute("aria-label", "Photo " + (i + 1) + ": " + it.show);
+            d.addEventListener("click", function () { goTo(parseInt(d.getAttribute("data-go"), 10)); });
+            return d;
+          });
+          slides.forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
+          dots.forEach(function (d) { if (d.parentNode) d.parentNode.removeChild(d); });
+          var ui = carousel.querySelector(".hero-ui");
+          newSlides.forEach(function (s) { carousel.insertBefore(s, ui); });
+          newDots.forEach(function (d) { dotsWrap.appendChild(d); });
+          slides = newSlides;
+          dots = newDots;
+          META = items.map(function (it) { return { label: it.label, credit: it.credit }; });
+          idx = 0;
+          goTo(0);
+          slides.forEach(function (s) {
+            var im = s.querySelector("img");
+            if (im && im.getAttribute("src")) { var pre = new Image(); pre.src = im.getAttribute("src"); }
+          });
+          return true;
+        };
+
         slides.forEach(function (s) {
           s.addEventListener("click", function () {
             if (suppressClick) return;
@@ -2061,6 +2115,166 @@
         openedFromInitialHash = !!prodBySlug[window.location.hash.replace(/^#/, "")];
         routeFromHash();
       }
+
+      /* ---------- Live data: Supabase, with the baked-in site as fallback ----------
+         The page above is complete on its own. This loader asks the database
+         for the published productions, images, quotes and About text; if it
+         answers with a sane set, the grid, index, hero and About re-render
+         from it. Any failure — offline, timeout, empty or malformed data —
+         leaves the baked-in page exactly as it was. */
+      (function loadFromSupabase() {
+        var SB_URL = "https://frhrguxrhbbeqiikmvha.supabase.co";
+        var SB_KEY = "sb_publishable_1C--Gz-DHd5d98fVtYy5Tg_jckkZ257";
+        if (!window.fetch) return;
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 2500);
+        function get(path) {
+          return fetch(SB_URL + "/rest/v1/" + path, {
+            headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
+            signal: ctrl ? ctrl.signal : undefined
+          }).then(function (r) {
+            if (!r.ok) throw new Error("supabase " + r.status);
+            return r.json();
+          });
+        }
+        Promise.all([
+          get("productions?status=eq.published&select=*"),
+          get("production_images?select=*&order=sort_order.asc"),
+          get("press_quotes?published=eq.true&select=*&order=sort_order.asc"),
+          get("site_content?select=*")
+        ]).then(function (res) {
+          clearTimeout(timer);
+          applySupabase(res[0], res[1], res[2], res[3]);
+        }).catch(function () { clearTimeout(timer); });
+
+        function relUrl(u) {
+          if (!u) return u;
+          return String(u)
+            .replace("https://briandudkiewicz.com/", "")
+            .replace("https://briandudkiewicz.github.io/briandudkiewicz.com/", "");
+        }
+        function parseJson(v, dflt) {
+          if (v == null) return dflt;
+          if (typeof v === "string") { try { return JSON.parse(v); } catch (e) { return dflt; } }
+          return v;
+        }
+        function byOrder(a, b) { return (a.sort_order || 0) - (b.sort_order || 0); }
+
+        function applySupabase(prods, images, quotes, content) {
+          try {
+            if (!Array.isArray(prods) || prods.length < 25) return;
+            var lbEl = document.getElementById("lightbox");
+            if (lbEl && lbEl.classList.contains("open")) return;
+            var byId = {};
+            prods.forEach(function (r) { byId[String(r.id)] = r; });
+            var imgsBy = {}, quotesBy = {};
+            (images || []).forEach(function (im) {
+              var k = String(im.production_id);
+              if (byId[k]) (imgsBy[k] = imgsBy[k] || []).push(im);
+            });
+            (quotes || []).forEach(function (q) {
+              var k = String(q.production_id);
+              if (byId[k]) (quotesBy[k] = quotesBy[k] || []).push(q);
+            });
+            function adapt(r) {
+              var extra = parseJson(r.extra, {}) || {};
+              var ims = (imgsBy[String(r.id)] || []).slice().sort(byOrder);
+              var gallery = ims.map(function (im) { return { src: relUrl(im.url), alt: im.caption || "" }; });
+              var main = null;
+              ims.forEach(function (im) { if (im.is_main && !main) main = im; });
+              var cover = main ? relUrl(main.url)
+                : (r.main_image_url ? relUrl(r.main_image_url) : (gallery.length ? gallery[0].src : null));
+              var p = {
+                id: r.slug, slug: r.slug, title: r.title,
+                cat: r.category || "play",
+                year: r.year || null,
+                place: extra.place || r.city || "",
+                img: cover,
+                alt: (main && main.caption) || (gallery.length ? gallery[0].alt : ""),
+                byline: extra.byline || "",
+                company: r.company || "",
+                credits: parseJson(r.credits, []) || [],
+                photo: extra.photo_credit || "",
+                quotes: (quotesBy[String(r.id)] || []).slice().sort(byOrder).map(function (q) {
+                  var o = { text: q.quote, cite: q.source };
+                  if (q.url) o.url = q.url;
+                  return o;
+                })
+              };
+              if (r.venue) p.venue = r.venue;
+              if (gallery.length > 1) p.gallery = gallery;
+              if (extra.honours && extra.honours.length) p.honours = extra.honours;
+              if (r.video_url) p.trailer = r.video_url;
+              return p;
+            }
+            var selected = prods.filter(function (r) { return r.in_selected_works; })
+              .sort(function (a, b) { return (a.selected_order || 0) - (b.selected_order || 0); });
+            if (selected.length < 20) return;
+            PRODUCTIONS.length = 0;
+            selected.map(adapt).forEach(function (p) { PRODUCTIONS.push(p); });
+            prodById = {};
+            PRODUCTIONS.forEach(function (p) { prodById[p.id] = p; });
+            prodBySlug = {};
+            PRODUCTIONS.forEach(function (p) {
+              prodBySlug[p.slug] = p;
+              var ts = slugifyTitle(p.title);
+              if (!prodBySlug[ts]) prodBySlug[ts] = p;
+              if (!prodBySlug[p.id]) prodBySlug[p.id] = p;
+            });
+            var regions = { canada: [], us: [], film: [] };
+            prods.forEach(function (r) {
+              var extra = parseJson(r.extra, {}) || {};
+              var region = extra.region ||
+                (r.country === "Canada" ? "canada" : (r.country === "United States" ? "us" : (r.category === "film" ? "film" : null)));
+              if (!region || !regions[region]) return;
+              var credits = parseJson(r.credits, []) || [];
+              var role = "";
+              credits.forEach(function (c) { if (c[1] === "Brian Dudkiewicz") role = c[0]; });
+              var comp = r.company || "";
+              if (r.director) comp = comp ? comp + " / " + r.director : r.director;
+              regions[region].push([extra.index_title || r.title,
+                role ? role + " Designer" : "", comp,
+                r.in_selected_works ? r.slug : null, extra.award_note || null, r.year || null]);
+            });
+            if (regions.canada.length && regions.us.length) {
+              INDEX.canada = regions.canada;
+              INDEX.us = regions.us;
+              INDEX.film = regions.film;
+              var pressed = document.querySelector(".region-toggle button[aria-pressed='true']");
+              renderIndex(pressed ? pressed.getAttribute("data-region") : "canada");
+            }
+            renderGrid();
+            var heroRows = prods.filter(function (r) { return r.homepage_slot >= 1 && r.homepage_slot <= 4; })
+              .sort(function (a, b) { return a.homepage_slot - b.homepage_slot; });
+            if (heroRows.length === 4 && window.__heroSetSlides) {
+              var items = heroRows.map(function (r) {
+                var p = prodById[r.slug];
+                return {
+                  prod: r.slug,
+                  img: p && p.img ? p.img : relUrl(r.main_image_url),
+                  alt: p ? p.alt : "",
+                  show: r.homepage_show || r.title,
+                  aria: (r.homepage_show || r.title) + (r.homepage_theatre ? " at " + r.homepage_theatre : ""),
+                  label: "<em>" + (r.homepage_show || r.title) + "</em> — " + (r.homepage_theatre || "") +
+                    (r.homepage_year ? ", " + r.homepage_year : ""),
+                  credit: r.homepage_credit || ""
+                };
+              });
+              if (items.every(function (it) { return !!it.img; })) window.__heroSetSlides(items);
+            }
+            var aboutVal = null;
+            (content || []).forEach(function (c) { if (c.key === "about") aboutVal = c.value; });
+            if (aboutVal) {
+              var paras = String(aboutVal).split(/\n\s*\n/).map(function (s) { return s.trim(); })
+                .filter(function (s) { return !!s; });
+              var els = document.querySelectorAll(".about-copy > p");
+              if (paras.length && els.length >= paras.length) {
+                els.forEach(function (el, i) { if (i < paras.length) el.textContent = paras[i]; });
+              }
+            }
+          } catch (e) { /* any surprise: the baked-in page stays */ }
+        }
+      })();
     </script>
   </body>
 </html>
