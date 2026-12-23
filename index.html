@@ -432,33 +432,39 @@
           .lb-video { position: absolute; inset: 0; background: #000; z-index: 3; }
       .lb-video iframe { width: 100%; height: 100%; border: 0; display: block; }
       .lb-thumbs button.lb-vthumb img { filter: brightness(0.6); }
-      .lb-vthumb .lb-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 2.2rem; height: 2.2rem; border: 1.5px solid var(--brass); border-radius: 50%; background: rgba(0, 0, 0, 0.35); }
-      .lb-vthumb .lb-play::after { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-style: solid; border-width: 0.42rem 0 0.42rem 0.7rem; border-color: transparent transparent transparent var(--brass); }
+      .lb-vthumb .lb-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 2.2rem; height: 2.2rem; }
+      .lb-vthumb .lb-play::after { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-style: solid; border-width: 0.5rem 0 0.5rem 0.85rem; border-color: transparent transparent transparent var(--brass); }
       .lb-vthumb .lb-vtag { position: absolute; left: 0; right: 0; bottom: 0.3rem; text-align: center; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; }
       /* ---------- Video-forward production pages ----------
          A production with a trailer — a YouTube embed, or a link-out like
          Streetcar's Facebook video — gets the video-forward page: a Watch
-         trailer button up top, a 16:9 stage while the video plays, a play
-         badge on its grid card, and on desktop a two-column split (title
-         and credits left, video and gallery right). On a phone it gets a
-         sticky title bar, a full-bleed stage and a credits accordion.
-         Photo-only productions keep the original page, untouched. */
+         trailer button below the stage (on a phone it moves into the
+         sticky title bar, opposite the title), a 16:9 stage while the
+         video plays, a play badge on its grid card, and on desktop a
+         two-column split (title and credits left, video and gallery
+         right). On a phone it gets a sticky title bar, a full-bleed stage
+         and a credits accordion. The play mark is a bare brass triangle —
+         no disc, no ring. Photo-only productions keep the original page,
+         untouched. */
       .lb-watch {
         display: inline-flex; align-items: center; gap: 0.55rem;
-        min-height: 2.75rem; padding: 0.4rem 0.1rem; border: none; background: none;
+        min-height: 2.75rem; margin-top: 0.55rem; padding: 0.4rem 0.1rem; border: none; background: none;
         font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; cursor: pointer;
       }
       .lb-watch[hidden] { display: none; }
       .lb-watch:hover { color: var(--ink); }
       .lb-watch-play {
-        position: relative; flex: none; width: 1.9rem; height: 1.9rem;
-        border: 1.5px solid var(--brass); border-radius: 50%; background: rgba(0, 0, 0, 0.35);
+        position: relative; flex: none; width: 0.6rem; height: 0.72rem;
       }
       .lb-watch-play::after {
-        content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+        content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
         border-style: solid; border-width: 0.36rem 0 0.36rem 0.6rem;
         border-color: transparent transparent transparent var(--brass);
       }
+      /* The phone's Watch trailer control lives in the sticky title bar,
+         opposite the title; the in-flow button below the stage hides. */
+      .lb-watch-m { display: none; }
+      .lb-watch-m[hidden] { display: none; }
       .lb-stage.video-on { aspect-ratio: 16 / 9; }
       .card .ph .card-play {
         position: absolute; right: 0.6rem; bottom: 0.6rem; width: 2rem; height: 2rem;
@@ -482,22 +488,36 @@
         .lightbox.has-video .lb-inner {
           max-width: 1240px; display: grid; align-items: start;
           grid-template-columns: minmax(290px, 5fr) 7fr; column-gap: 2.6rem;
-          grid-template-areas: "top top" "body stage" "body thumbs" "body photo";
+          grid-template-areas: "top top" "body stage" "body thumbs" "body watch" "body photo";
         }
         .lightbox.has-video .lb-top { grid-area: top; }
         .lightbox.has-video .lb-body { grid-area: body; padding-top: 0.35rem; }
         .lightbox.has-video .lb-stage { grid-area: stage; }
         .lightbox.has-video .lb-thumbs { grid-area: thumbs; }
+        .lightbox.has-video .lb-watch { grid-area: watch; justify-self: start; }
         .lightbox.has-video .lb-photo { grid-area: photo; }
       }
       @media (max-width: 700px) {
         .lightbox.has-video .lb-mbar {
-          display: block; position: sticky; top: 0; z-index: 4;
+          display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+          position: sticky; top: 0; z-index: 4;
           margin: 0 calc(-1 * clamp(0.9rem, 4vw, 2rem)); padding: 0.55rem clamp(0.9rem, 4vw, 2rem);
           background: var(--bg); border-bottom: 1px solid var(--line);
           font-family: var(--serif); font-weight: 600; font-size: 1.05rem; line-height: 1.25;
-          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
+        .lightbox.has-video .lb-mbar #lb-mbar-title {
+          min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+        }
+        .lightbox.has-video .lb-watch-m {
+          display: inline-flex; align-items: center; gap: 0.45rem; flex: none;
+          min-height: 2.75rem; padding: 0.3rem 0 0.3rem 0.5rem; border: none; background: none;
+          font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+          letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft);
+          white-space: nowrap; cursor: pointer;
+        }
+        .lightbox.has-video .lb-watch-m[hidden] { display: none; }
+        .lightbox.has-video .lb-watch-m:hover { color: var(--ink); }
+        .lightbox .lb-watch { display: none; }
         .lightbox.has-video .lb-stage {
           margin-left: calc(-1 * clamp(0.9rem, 4vw, 2rem));
           margin-right: calc(-1 * clamp(0.9rem, 4vw, 2rem));
@@ -734,14 +754,13 @@
       </header>
       <div class="lb-inner">
         <div class="lb-top">
-          <button type="button" class="lb-watch" id="lb-watch" hidden><span class="lb-watch-play" aria-hidden="true"></span>Watch trailer</button>
           <div class="lb-top-actions">
             <button type="button" class="lb-mini" id="lb-photo-prev">&lsaquo; Prev show</button>
             <button type="button" class="lb-mini" id="lb-photo-next">Next show &rsaquo;</button>
             <button type="button" class="lb-close" id="lb-close">Close</button>
           </div>
         </div>
-        <div class="lb-mbar" id="lb-mbar" aria-hidden="true"><span id="lb-mbar-title"></span></div>
+        <div class="lb-mbar" id="lb-mbar"><span id="lb-mbar-title" aria-hidden="true"></span><button type="button" class="lb-watch-m" id="lb-watch-m" hidden aria-label="Watch trailer"><span class="lb-watch-play" aria-hidden="true"></span>Trailer</button></div>
         <div class="lb-stage" id="lb-stage">
           <img class="lb-img" id="lb-img" alt="Production photograph — set design by Brian Dudkiewicz" />
           <div class="lb-tile" id="lb-tile" hidden><div class="tile-in"><span class="t-k" id="lb-tile-k"></span><span class="t-t" id="lb-tile-t"></span></div></div>
@@ -753,6 +772,7 @@
           </button>
         </div>
         <div class="lb-thumbs" id="lb-thumbs" hidden></div>
+        <button type="button" class="lb-watch" id="lb-watch" hidden><span class="lb-watch-play" aria-hidden="true"></span>Watch trailer</button>
         <p class="lb-photo" id="lb-photo"></p>
         <div class="lb-body">
           <h3 id="lb-title"></h3>
@@ -1694,10 +1714,12 @@
       var lbArrowPrev = document.getElementById("lb-arrow-prev");
       var lbArrowNext = document.getElementById("lb-arrow-next");
       var lbWatch = document.getElementById("lb-watch");
+      var lbWatchM = document.getElementById("lb-watch-m");
       var lbMbarTitle = document.getElementById("lb-mbar-title");
       var lbCreditsToggle = document.getElementById("lb-credits-toggle");
-      /* The Watch trailer button: a YouTube trailer plays in the stage; a
-         link-out trailer (Streetcar, on Facebook) opens in a new tab. */
+      /* The Watch trailer buttons — below the stage on desktop, in the
+         sticky title bar on a phone: a YouTube trailer plays in the stage;
+         a link-out trailer (Streetcar, on Facebook) opens in a new tab. */
       function openTrailer() {
         var p = visible[currentIndex];
         if (!hasTrailer(p)) return;
@@ -1706,6 +1728,7 @@
         lbStage.scrollIntoView({ block: "start" });
       }
       lbWatch.addEventListener("click", openTrailer);
+      lbWatchM.addEventListener("click", openTrailer);
       lbCreditsToggle.addEventListener("click", function () {
         var open = lbCredits.classList.toggle("open");
         lbCreditsToggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -1815,6 +1838,7 @@
         hideVideo();
         lb.classList.toggle("has-video", hasTrailer(p));
         lbWatch.hidden = !hasTrailer(p);
+        lbWatchM.hidden = !hasTrailer(p);
         lbMbarTitle.textContent = p.title;
         lbCredits.classList.remove("open");
         lbCreditsToggle.setAttribute("aria-expanded", "false");
