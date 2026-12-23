@@ -1473,6 +1473,64 @@
         }
       ];
 
+      /* Productions with a page of their own but no place in Selected
+         Works: index-only shows that have photographs. Each opens from
+         its Productions index row and from its own fragment; while one
+         of them is open the lightbox steps through this list. The
+         Supabase adapter replaces the list with the live set when it
+         swaps in, and the fallback sync keeps this snapshot current. */
+      var PAGE_PRODUCTIONS = [
+        {
+          id: "disneys-frozen-the-broadway-musical-canadian-premiere", slug: "disneys-frozen-the-broadway-musical-canadian-premiere", title: "Disney’s Frozen: The Broadway Musical (Canadian Premiere)", cat: "play", year: 2024, place: "",
+          img: "https://hamiltoncitymagazine.ca/app/uploads/2025/11/Disneys-Frozen-The-Musical-Neptune-Theatre-%C2%A9-Photo-Credit-@stoometzphoto-226.jpeg",
+          gallery: [
+            { src: "https://hamiltoncitymagazine.ca/app/uploads/2025/11/Disneys-Frozen-The-Musical-Neptune-Theatre-%C2%A9-Photo-Credit-@stoometzphoto-226.jpeg", alt: "" },
+            { src: "https://cloudimages2.broadwayworld.com/upload13/2345428/DisneysFrozenTheMusical%20Media%20Call%20-%20Neptune%20Theatre%20-%20%C2%A9%20Photo%20Credit%20%40stoometzphoto-30.jpg?width=2400", alt: "" },
+            { src: "https://static.wixstatic.com/media/b0850a_4f60f5b70db345478f2526da1cb88c69~mv2.jpg/v1/fill/w_2400,h_1600,al_c,q_90,enc_jpg/DisneysFrozenTheMusical%20Media%20Call%20-%20Neptune%20Theatre%20-%20%C2%A9%20Photo%20Credit%20_stoometzphoto-16_jp.jpg", alt: "" },
+            { src: "https://www.twisitheatreblog.com/wp-content/uploads/2024/11/DSC_03551.jpg", alt: "" },
+          ],
+          alt: "",
+          byline: "",
+          company: "Neptune Theatre",
+          credits: [["Director", "Jeremy Webb"], ["Set & Props", "Brian Dudkiewicz"]],
+          photo: "Photography by Stoo Metz",
+          quotes: []
+        },
+        {
+          id: "priscilla-queen-of-the-desert", slug: "priscilla-queen-of-the-desert", title: "Priscilla Queen of the Desert", cat: "play", year: 2024, place: "Cambridge / Grand Bend",
+          img: "https://www.draytonentertainment.com/de/cache/shows/189/lg_Priscilla-62.jpg",
+          gallery: [
+            { src: "https://www.draytonentertainment.com/de/cache/shows/189/lg_Priscilla-62.jpg", alt: "" },
+            { src: "https://www.draytonentertainment.com/de/cache/shows/189/lg_Priscilla-76.jpg", alt: "" },
+            { src: "https://www.draytonentertainment.com/de/cache/shows/189/lg_Priscilla-90.jpg", alt: "" },
+            { src: "https://www.draytonentertainment.com/de/cache/shows/189/lg_Priscilla-159.jpg", alt: "" },
+          ],
+          alt: "",
+          byline: "",
+          company: "Drayton Entertainment",
+          venue: "Hamilton Family Theatre Cambridge / Huron Country Playhouse", city: "Cambridge / Grand Bend",
+          credits: [["Director", "David Connolly"], ["Set & Props", "Brian Dudkiewicz"]],
+          photo: "",
+          quotes: []
+        },
+        {
+          id: "a-year-with-frog-and-toad", slug: "a-year-with-frog-and-toad", title: "A Year with Frog and Toad", cat: "play", year: 2024, place: "Port Hope",
+          img: "https://www.sesayarts.com/wp-content/uploads/2024/05/5.-A-Year-with-Frog-and-Toad_Haneul-Yi-Joel-Cumber_photo-by-Tracey-Allison.jpg",
+          gallery: [
+            { src: "https://www.sesayarts.com/wp-content/uploads/2024/05/5.-A-Year-with-Frog-and-Toad_Haneul-Yi-Joel-Cumber_photo-by-Tracey-Allison.jpg", alt: "" },
+            { src: "https://www.sesayarts.com/wp-content/uploads/2024/05/2.-A-Year-with-Frog-and-Toad_Haneul-Yi-Yunike-Soedarmasto-Ben-Page-Taylor-Lovelace-and-Joel-Cumber-_photographer-Tracey-Allison.jpg", alt: "" },
+            { src: "https://www.entertainthisthought.com/VuEz5/wp-content/uploads/2024/05/Frog-and-Toad.jpg", alt: "" },
+          ],
+          alt: "",
+          byline: "",
+          company: "Port Hope Capitol Theatre",
+          venue: "Capitol Theatre", city: "Port Hope",
+          credits: [["Director", "Fiona Sauder"], ["Set & Props", "Brian Dudkiewicz"]],
+          photo: "Photography by Tracey Allison",
+          quotes: []
+        }
+      ];
+
       var grid = document.getElementById("grid");
       var currentFilter = "all";
       var visible = [];
@@ -1606,13 +1664,13 @@
           ["Casey and Diana", "Set, Props & Costume Designer", "YES Theatre / Robert McQueen", null, null, 2025],
           ["Clue: On Stage", "Set & Props Designer", "The Segal Centre — Sylvan Adams Theatre, Montreal, 2025 / Lisa Rubin", "clue-on-stage", "META nomination — Outstanding Set Design", 2025],
           ["A Strange Loop", "Set & Props Designer", "Musical Stage Company · Soulpepper · Crow’s Theatre · TO Live — Young Centre, Toronto, 2025 / Ray Hogg", "a-strange-loop", null, 2025],
-          ["Disney’s Frozen: The Broadway Musical (Canadian Premiere)", "Set & Props Designer", "Neptune Theatre / Jeremy Webb", null, null, 2024],
+          ["Disney’s Frozen: The Broadway Musical (Canadian Premiere)", "Set & Props Designer", "Neptune Theatre / Jeremy Webb", "disneys-frozen-the-broadway-musical-canadian-premiere", null, 2024],
           ["Dear Jack, Dear Louise", "Set & Props Designer", "Drayton Entertainment / David Eisner", null, null, 2024],
           ["King James", "Set, Props & Costumes Designer", "Theatre Aquarius, Hamilton — in association with Alberta Theatre Projects, 2024 / Haysam Kadri", "king-james", null, 2024],
           ["A Streetcar Named Desire", "Set & Props Designer", "Citadel Theatre & Theatre Calgary — Shoctor Theatre, Edmonton, 2024 · Max Bell Theatre, Calgary, 2025 / Daryl Cloran", "a-streetcar-named-desire", null, 2024],
-          ["Priscilla Queen of the Desert", "Set & Props Designer", "Drayton Entertainment — Hamilton Family Theatre Cambridge / Huron Country Playhouse, Cambridge / Grand Bend, 2024 / David Connolly", null, null, 2024],
+          ["Priscilla Queen of the Desert", "Set & Props Designer", "Drayton Entertainment — Hamilton Family Theatre Cambridge / Huron Country Playhouse, Cambridge / Grand Bend, 2024 / David Connolly", "priscilla-queen-of-the-desert", null, 2024],
           ["The Marvellous Wonderettes", "Set & Props Designer", "Drayton Entertainment / Jordan Laffrenier", null, null, 2024],
-          ["A Year with Frog and Toad", "Set & Props Designer", "Port Hope Capitol Theatre / Fiona Sauder", null, null, 2024],
+          ["A Year with Frog and Toad", "Set & Props Designer", "Port Hope Capitol Theatre / Fiona Sauder", "a-year-with-frog-and-toad", null, 2024],
           ["An American Hymnal (World Premiere)", "Set & Props Designer", "Terra Bruce Productions Inc. / Courtney Brown", null, null, 2024],
           ["Angels in America", "Set & Props Designer", "That Theatre Company / Craig Pike", null, null, 2023],
           ["Kinky Boots", "Set & Props Designer", "Drayton Entertainment", "kinky-boots", null, 2023],
@@ -1684,6 +1742,7 @@
       });
       var prodById = {};
       PRODUCTIONS.forEach(function (p) { prodById[p.id] = p; });
+      PAGE_PRODUCTIONS.forEach(function (p) { if (!prodById[p.id]) prodById[p.id] = p; });
 
       /* ---------- Direct links: every production has its own shareable fragment ----------
          Slug comes from the title (lowercase, hyphenated): #othello, #a-strange-loop,
@@ -1699,7 +1758,19 @@
         prodBySlug[p.slug] = p;
         if (!prodBySlug[p.id]) prodBySlug[p.id] = p;
       });
+      PAGE_PRODUCTIONS.forEach(function (p) {
+        p.slug = p.slug || slugifyTitle(p.title);
+        if (!prodBySlug[p.slug]) prodBySlug[p.slug] = p;
+        if (!prodBySlug[p.id]) prodBySlug[p.id] = p;
+      });
       function prodSlug(p) { return p.slug || p.id; }
+      /* The lightbox's working list is the grid's `visible` array while a
+         Selected Work is open, and this page list while a page-only
+         production is open; lbListIsPages says which is live, so closing
+         can hand the grid list back. The adapter replaces pageList with
+         the live set when it swaps in. */
+      var pageList = PAGE_PRODUCTIONS.slice();
+      var lbListIsPages = false;
       /* Main views are linkable too: friendly aliases for the section ids. */
       var HASH_TARGETS = {
         "productions": "index", "selected-works": "work",
@@ -2179,7 +2250,17 @@
           setFilter("all", document.querySelector('.work .filters button[data-filter="all"]'));
         }
         var idx = visible.findIndex(function (p) { return p.id === id; });
-        if (idx >= 0) openLightbox(idx, fromEl, opts);
+        if (idx >= 0) { lbListIsPages = (visible === pageList); openLightbox(idx, fromEl, opts); return; }
+        /* Not in the list the lightbox is walking: a page-only production
+           (an index-only show with photographs) steps through the page
+           list instead of the grid list. */
+        var j = pageList.findIndex(function (p) { return p.id === id; });
+        if (j >= 0) { visible = pageList; lbListIsPages = true; openLightbox(j, fromEl, opts); return; }
+        /* The lightbox may be walking the page list while the target is
+           a Selected Work: rebuild the grid list and look once more. */
+        renderGrid();
+        idx = visible.findIndex(function (p) { return p.id === id; });
+        if (idx >= 0) { lbListIsPages = false; openLightbox(idx, fromEl, opts); }
       }
       function hideLightbox(opts) {
         opts = opts || {};
@@ -2193,6 +2274,10 @@
         document.title = DEFAULT_TITLE;
         if (lastFocus && opts.restoreFocus !== false) lastFocus.focus();
         updateActiveNav();
+        /* If the page list was the lightbox's working list, hand the
+           grid list back so a grid card click can never land on the
+           wrong production. */
+        if (lbListIsPages) { lbListIsPages = false; renderGrid(); }
       }
       function closeLightbox(opts) {
         opts = opts || {};
@@ -2294,6 +2379,31 @@
           var el = document.getElementById(targetId);
           if (el) el.scrollIntoView();
         }
+      }
+      /* Live data has just replaced the baked-in copy (the Supabase
+         adapter at the bottom of this script): put the visitor on the
+         live version of whatever they are looking at. A production that
+         is already open — a deep link like #king-james, rendered from
+         the baked-in copy before the database answered — is re-opened in
+         place from the live data, so its photographs are the real ones,
+         not the snapshot's. A production named by the fragment that only
+         exists in the live data (an index-only show's page) opens now.
+         Anything else — a section fragment, a visitor reading the home
+         page — is left exactly where it is: nothing scrolls, nothing
+         closes, and the stay-put rule above is untouched (this runs
+         once, from the data load, never from a fragment change). While
+         a trailer is playing the open page is left alone; its
+         photographs are current the next time it opens. */
+      function refreshAfterLiveData() {
+        if (lb.classList.contains("open")) {
+          if (videoMode) return;
+          var cur = currentProdSlug ? prodBySlug[currentProdSlug] : null;
+          if (cur) openProduction(cur.id, lastFocus, { push: false });
+          return;
+        }
+        var hash = window.location.hash.replace(/^#/, "");
+        var p = hash ? prodBySlug[hash] : null;
+        if (p) openProduction(p.id, null, { push: false });
       }
       window.addEventListener("popstate", function () { routeFromHash(true); });
       window.addEventListener("hashchange", function () { routeFromHash(false); });
@@ -2494,7 +2604,11 @@
         var SB_KEY = "sb_publishable_1C--Gz-DHd5d98fVtYy5Tg_jckkZ257";
         if (!window.fetch) return;
         var ctrl = ("AbortController" in window) ? new AbortController() : null;
-        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 2500);
+        /* One shared clock for all four payloads. Six seconds, not two
+           and a half: on a slow connection the tighter budget aborted
+           loads that would have succeeded, stranding the visitor on
+           the baked-in copy for the whole visit. */
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
         function get(path) {
           return fetch(SB_URL + "/rest/v1/" + path, {
             headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
@@ -2536,8 +2650,6 @@
                degrade the baked-in page — stay on the built-in copy. */
             if (!Array.isArray(quotes) || quotes.length < 40) return;
             if (!Array.isArray(images) || images.length < 200) return;
-            var lbEl = document.getElementById("lightbox");
-            if (lbEl && lbEl.classList.contains("open")) return;
             var byId = {};
             prods.forEach(function (r) { byId[String(r.id)] = r; });
             var imgsBy = {}, quotesBy = {};
@@ -2602,11 +2714,31 @@
             if (selected.length < 20) return;
             PRODUCTIONS.length = 0;
             selected.map(adapt).forEach(function (p) { PRODUCTIONS.push(p); });
+            /* Productions with a page but no place in Selected Works:
+               published, not selected, and carrying at least one
+               photograph. They join the lookups — so their index rows
+               link and their fragments open — and form the page list
+               the lightbox steps through while one of them is open. */
+            var pageAdapted = {};
+            prods.forEach(function (r) {
+              if (r.in_selected_works) return;
+              if ((imgsBy[String(r.id)] || []).length) pageAdapted[r.slug] = adapt(r);
+            });
             prodById = {};
             PRODUCTIONS.forEach(function (p) { prodById[p.id] = p; });
+            Object.keys(pageAdapted).forEach(function (s) {
+              if (!prodById[s]) prodById[s] = pageAdapted[s];
+            });
             prodBySlug = {};
             PRODUCTIONS.forEach(function (p) {
               prodBySlug[p.slug] = p;
+              var ts = slugifyTitle(p.title);
+              if (!prodBySlug[ts]) prodBySlug[ts] = p;
+              if (!prodBySlug[p.id]) prodBySlug[p.id] = p;
+            });
+            Object.keys(pageAdapted).forEach(function (s) {
+              var p = pageAdapted[s];
+              if (!prodBySlug[p.slug]) prodBySlug[p.slug] = p;
               var ts = slugifyTitle(p.title);
               if (!prodBySlug[ts]) prodBySlug[ts] = p;
               if (!prodBySlug[p.id]) prodBySlug[p.id] = p;
@@ -2633,11 +2765,27 @@
               if (r.director) comp = comp ? comp + " / " + r.director : r.director;
               regions[region].push([extra.index_title || r.title,
                 role ? role + " Designer" : "", comp,
-                r.in_selected_works ? r.slug : null, extra.award_note || null, r.year || null,
+                (r.in_selected_works || pageAdapted[r.slug]) ? r.slug : null, extra.award_note || null, r.year || null,
                 /* index_order exists only once index-order.sql has run;
                    until then the row is simply unnumbered. */
                 (typeof r.index_order === "number") ? r.index_order : null]);
             });
+            /* The page list walks in index order: region by region, rows
+               in the order the index prints them. A page production
+               with no index row (no region) keeps its database place
+               at the end. */
+            var newPageList = [];
+            ["canada", "us", "film"].forEach(function (region) {
+              regions[region].slice().sort(compareIndexRows).forEach(function (row) {
+                var p = row[3] ? pageAdapted[row[3]] : null;
+                if (p && newPageList.indexOf(p) === -1) newPageList.push(p);
+              });
+            });
+            prods.forEach(function (r) {
+              var p = pageAdapted[r.slug];
+              if (p && newPageList.indexOf(p) === -1) newPageList.push(p);
+            });
+            pageList = newPageList;
             if (regions.canada.length && regions.us.length) {
               INDEX.canada = regions.canada;
               INDEX.us = regions.us;
@@ -2708,6 +2856,10 @@
                 }
               }
             }
+            /* The swap is in: refresh whatever the visitor is looking
+               at from the live data (an open production, or a fragment
+               that only the live data can answer). */
+            refreshAfterLiveData();
           } catch (e) { /* any surprise: the baked-in page stays */ }
         }
       })();
