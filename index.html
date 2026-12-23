@@ -2330,6 +2330,12 @@
         function applySupabase(prods, images, quotes, content) {
           try {
             if (!Array.isArray(prods) || prods.length < 25) return;
+            /* Completeness gate: the full seed carries 52 quotes and 238
+               images. A partial database (seed still being loaded, or a
+               table the public key cannot read) must never swap in and
+               degrade the baked-in page — stay on the built-in copy. */
+            if (!Array.isArray(quotes) || quotes.length < 40) return;
+            if (!Array.isArray(images) || images.length < 200) return;
             var lbEl = document.getElementById("lightbox");
             if (lbEl && lbEl.classList.contains("open")) return;
             var byId = {};
