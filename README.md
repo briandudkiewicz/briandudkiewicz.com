@@ -195,6 +195,29 @@ _Last updated: December 23, 2026._
 
 ---
 
+## Keeping content and code in sync
+
+Two kinds of changes, two different doors — they never mix:
+
+- **Content** (productions, photos, quotes, the About text) is edited
+  **only** in the Supabase admin (or through its API). Never edit the
+  catalogue data baked into `index.html` to change content: the live
+  site reads the database anyway, and the next time the built-in
+  fallback is regenerated, hand edits inside the file would be erased.
+- **Code and design** (layout, styling, how the site behaves) change
+  **only** through GitHub: edit the site files and push. The admin
+  cannot change how the site looks or works.
+- The catalogue built into `index.html` is a **snapshot of the
+  database**, taken when it was last generated. It drifts out of date
+  as the admin is edited. Regenerate it after major content changes,
+  or roughly monthly, from the live database, so the emergency
+  fallback stays close to the real site.
+- **Never re-run `seed.sql`.** It was the one-time load on
+  December 23, 2026. Running it again would overwrite everything
+  edited in the admin since then.
+
+---
+
 ## Editing the site, step by step
 
 1. Go to https://briandudkiewicz.com/admin/ and sign in.

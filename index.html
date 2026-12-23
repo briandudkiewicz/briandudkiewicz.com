@@ -496,6 +496,25 @@
         .lightbox.has-video .lb-thumbs { grid-area: thumbs; }
         .lightbox.has-video .lb-watch { grid-area: watch; justify-self: start; }
         .lightbox.has-video .lb-photo { grid-area: photo; }
+        /* Tight first viewport: the stack in the right column — big
+           picture, Watch trailer, thumbnails, photo credit — must sit
+           whole on screen when the page opens. Two moves make that
+           hold. The text column can run long (credits, quotes), so it
+           no longer stretches the gallery rows apart: it keeps its
+           place at the top and the rest of it stays scrollable. And
+           the stage is capped against the viewport, allowing room for
+           the header, the controls row, the button, three rows of
+           thumbnails and the credit — so the whole stack fits at any
+           window height. The photograph is still contained and
+           uncropped; a capped stage simply letterboxes a little more. */
+        .lightbox.has-video .lb-body { height: 0; }
+        .lightbox.has-video .lb-stage {
+          max-height: calc(100vh - 465px);
+          max-height: calc(100dvh - 465px);
+        }
+        .lightbox.has-video .lb-watch { margin-top: 0.35rem; }
+        .lightbox.has-video .lb-thumbs { margin-top: 0.5rem; }
+        .lightbox.has-video .lb-photo { margin-top: 0.5rem; }
       }
       @media (max-width: 700px) {
         .lightbox.has-video .lb-mbar {

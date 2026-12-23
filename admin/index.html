@@ -308,6 +308,14 @@
           <li>Re-running the seed resets the database to the snapshot — edits made in the admin since would be overwritten. Treat it as a reset, not an update.</li>
         </ul>
 
+        <h3>Keeping content and code in sync</h3>
+        <ul>
+          <li><strong>Content</strong> (productions, photos, quotes, About) is edited <strong>only</strong> here in the admin (or its API) — never by editing the catalogue data baked into <code>index.html</code>: the live site reads the database anyway, and hand edits in the file would be erased the next time the fallback is regenerated.</li>
+          <li><strong>Code and design</strong> change <strong>only</strong> through GitHub — edit the site files and push.</li>
+          <li>The catalogue built into <code>index.html</code> is a snapshot of the database and drifts as this admin is edited. Regenerate it after major content changes, or roughly monthly, from the live database, so the fallback stays close to the real site.</li>
+          <li><strong>Never re-run <code>seed.sql</code></strong> — it was the one-time load on December 23, 2026, and running it again would overwrite edits made here since.</li>
+        </ul>
+
         <h3>Editing, step by step</h3>
         <ol>
           <li>Sign in at https://briandudkiewicz.com/admin/</li>
