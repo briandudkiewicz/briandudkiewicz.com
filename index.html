@@ -2449,5 +2449,65 @@
         }
       })();
     </script>
+    <script>
+      /* ---------- Viewership beacon ----------
+         One anonymous page-view row per page load, and one per production
+         opened, POSTed to the page_views table in Supabase. Fail-silent by
+         design: if the table doesn't exist yet (stats.sql not run), or
+         anything is offline, nothing happens and the page is unaffected.
+         Country/city come from a single session-cached lookup. */
+      (function () {
+        try {
+          var PV_URL = "https://frhrguxrhbbeqiikmvha.supabase.co/rest/v1/page_views";
+          var PV_KEY = "sb_publishable_1C--Gz-DHd5d98fVtYy5Tg_jckkZ257";
+          var geo = null, geoTried = false;
+          function send(slug) {
+            try {
+              fetch(PV_URL, {
+                method: "POST",
+                headers: { apikey: PV_KEY, Authorization: "Bearer " + PV_KEY,
+                  "Content-Type": "application/json", Prefer: "return=minimal" },
+                body: JSON.stringify({ path: location.pathname, slug: slug || null,
+                  referrer: document.referrer || null,
+                  country: geo ? geo.country : null, city: geo ? geo.city : null }),
+                keepalive: true
+              }).catch(function () {});
+            } catch (e) {}
+          }
+          function withGeo(fn) {
+            if (geoTried) return fn();
+            geoTried = true;
+            try {
+              var cached = sessionStorage.getItem("pv_geo");
+              if (cached) { geo = JSON.parse(cached); return fn(); }
+            } catch (e) {}
+            var ctrl = ("AbortController" in window) ? new AbortController() : null;
+            var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 2000);
+            fetch("https://ipapi.co/json/", { signal: ctrl ? ctrl.signal : undefined })
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                clearTimeout(t);
+                geo = { country: d.country_name || null, city: d.city || null };
+                try { sessionStorage.setItem("pv_geo", JSON.stringify(geo)); } catch (e) {}
+                fn();
+              })
+              .catch(function () { clearTimeout(t); fn(); });
+          }
+          var SECTIONS = { "": 1, productions: 1, "selected-works": 1, about: 1, contact: 1 };
+          function hashSlug() {
+            var h = (location.hash || "").replace(/^#\/?/, "");
+            return h && !SECTIONS[h] ? h : null;
+          }
+          withGeo(function () { send(hashSlug()); });
+          var lastHash = location.hash;
+          window.addEventListener("hashchange", function () {
+            if (location.hash === lastHash) return;
+            lastHash = location.hash;
+            var s = hashSlug();
+            if (s) send(s);
+          });
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>

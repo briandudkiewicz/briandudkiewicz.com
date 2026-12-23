@@ -140,6 +140,25 @@
   .arch-row:first-of-type{border-top:0}
   .arch-row .nm{flex:1;min-width:0}
   .arch-row .ct{color:var(--ink-2);font-size:12.5px;white-space:nowrap}
+  /* Editor view (restructure) */
+  .badge.site{background:#e1ecf7;color:#0b5394}
+  .editor-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .editor-top .spacer{flex:1}
+  .sect{font-size:15px;font-weight:600;margin:26px 0 2px;padding-top:20px;
+    border-top:1px solid var(--line-2)}
+  .hint{color:var(--ink-2);font-size:12.5px;margin:2px 0 6px}
+  .cred-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;margin-top:8px;align-items:center}
+  @media(max-width:640px){.cred-row{grid-template-columns:1fr}}
+  .video-on{color:#0b513e;font-weight:600}
+  .slot-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  /* Stats view */
+  .stat-row{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line-2)}
+  .stat-row:first-of-type{border-top:0}
+  .stat-row .nm{flex:0 0 170px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat-row .bar{flex:1;background:#ebebeb;border-radius:4px;height:12px;overflow:hidden}
+  .stat-row .bar i{display:block;height:100%;background:var(--green)}
+  .stat-row .ct{flex:0 0 52px;text-align:right;font-weight:600}
+  .stat-total{font-size:28px;font-weight:600;line-height:1.2}
 </style>
 </head>
 <body>
@@ -170,22 +189,22 @@
   <div class="layout">
     <aside class="sidebar">
       <nav>
-        <a href="#productions-card">
+        <a href="#" id="navProductions">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
           Productions</a>
-        <a href="#about-card">
+        <a href="#" id="navAbout">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
           About</a>
-        <a href="#quotes-card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>
-          Press quotes</a>
-        <a href="#status-card">
+        <a href="#" id="navStats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+          Stats</a>
+        <a href="#status-card" class="nav-list" data-target="status-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
           Status</a>
-        <a href="#guide-card">
+        <a href="#guide-card" class="nav-list" data-target="guide-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
           Site guide</a>
-        <a href="#archive-card">
+        <a href="#archive-card" class="nav-list" data-target="archive-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>
           Archive</a>
         <a href="/" target="_blank" rel="noopener">
@@ -204,6 +223,7 @@
     </aside>
 
     <div class="content">
+      <div id="listView">
       <div class="page-head">
         <h1>Productions</h1>
         <div class="spacer"></div>
@@ -217,91 +237,11 @@
         <div id="list"></div>
       </div>
 
-      <div class="card" id="editorCard" style="display:none">
-        <h2 id="editorTitle">Production</h2>
-        <label for="f_title">Title</label><input id="f_title">
-        <div class="row">
-          <div><label for="f_slug">Slug (URL)</label><input id="f_slug"></div>
-          <div><label for="f_status">Status</label><select id="f_status">
-            <option value="draft">Draft</option><option value="published">Published</option>
-            <option value="archived">Archived</option></select></div>
-        </div>
-        <div class="row">
-          <div><label for="f_company">Company / Theatre</label><input id="f_company"></div>
-          <div><label for="f_venue">Venue</label><input id="f_venue"></div>
-        </div>
-        <div class="row">
-          <div><label for="f_city">City</label><input id="f_city"></div>
-          <div><label for="f_year">Year</label><input id="f_year" type="number"></div>
-        </div>
-        <div class="row">
-          <div><label for="f_director">Director</label><input id="f_director"></div>
-          <div><label for="f_category">Category</label><input id="f_category"></div>
-        </div>
-        <label for="f_description">Description</label><textarea id="f_description"></textarea>
-        <label for="f_credits">Credits (JSON — a list of [label, name] pairs)</label>
-        <textarea id="f_credits" class="mono" placeholder='[["Director", "…"], ["Set &amp; Props", "Brian Dudkiewicz"], ["Sound", "…"]]'></textarea>
-        <label for="f_video_url">Video URL</label><input id="f_video_url">
-        <label for="f_main_image_url">Main image URL</label><input id="f_main_image_url">
-
-        <h3>Selected Works</h3>
-        <div class="check"><input type="checkbox" id="f_in_selected_works">
-          <span>In Selected Works</span></div>
-        <label for="f_selected_order">Selected Works order</label><input id="f_selected_order" type="number">
-
-        <h3>Homepage</h3>
-        <label for="f_homepage_slot">Homepage slot</label>
-        <select id="f_homepage_slot">
-          <option value="">Not on homepage</option><option value="1">1</option>
-          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
-        </select>
-        <small>Choosing a slot bumps out whoever held it.</small>
-        <div class="row">
-          <div><label for="f_homepage_show">Homepage show</label><input id="f_homepage_show"></div>
-          <div><label for="f_homepage_theatre">Homepage theatre</label><input id="f_homepage_theatre"></div>
-        </div>
-        <div class="row">
-          <div><label for="f_homepage_year">Homepage year</label><input id="f_homepage_year"></div>
-          <div><label for="f_homepage_credit">Homepage credit</label><input id="f_homepage_credit"></div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn" id="saveProd">Save production</button>
-          <button class="btn danger" id="deleteProd">Delete</button>
-        </div>
-
-        <h3>Images</h3>
-        <div class="imgs" id="images"></div>
-        <label for="upload">Upload new image</label>
-        <input id="upload" type="file" accept="image/*">
-        <div class="check"><input type="checkbox" id="optimize" checked>
-          <span>Optimize photo on upload (resize to max 2400px, compress) — recommended</span></div>
-        <small id="optInfo"></small>
-        <label for="imgUrl">…or add by URL</label>
-        <div class="row"><input id="imgUrl" placeholder="https://…">
-        <button class="btn ghost" id="addImgUrl" type="button">Add image</button></div>
-        <div class="row">
-          <div><label for="imgCaption">Caption for new image</label><input id="imgCaption"></div>
-          <div><label for="imgCredit">Credit for new image</label><input id="imgCredit"></div>
-        </div>
-      </div>
-      <div class="card" id="emptyCard"><p class="sub" style="margin:0">Pick a production above, or create a new one.</p></div>
-
       <div class="card" id="about-card">
         <h2>About</h2>
         <label for="about">About text (one box)</label>
         <textarea id="about" style="min-height:160px"></textarea>
         <div class="btn-row"><button class="btn" id="saveAbout">Save About</button></div>
-      </div>
-
-      <div class="card" id="quotes-card">
-        <h2 id="quotesTitle">Press quotes</h2>
-        <p class="sub" id="quotesSub">Showing quotes for every production. Open a production to manage just its quotes.</p>
-        <div id="quotes"></div>
-        <label for="qText">Quote</label><textarea id="qText"></textarea>
-        <div class="row"><div><label for="qSource">Source</label><input id="qSource"></div>
-        <div><label for="qUrl">Link</label><input id="qUrl"></div></div>
-        <div class="btn-row"><button class="btn" id="addQuote">Add quote</button></div>
       </div>
 
       <div class="card" id="status-card">
@@ -313,7 +253,8 @@
           <tr><td>Hosting</td><td>GitHub Pages — repo <code>briandudkiewicz/briandudkiewicz.com</code> (public). Publishing = pushing to <code>main</code>; the site redeploys in about a minute. Mirror: briandudkiewicz.github.io/briandudkiewicz.com</td></tr>
           <tr><td>HTTPS</td><td>Certificate still provisioning when last checked (Dec 23, 2026) — the site serves over HTTP for now. Once GitHub finishes, enable <strong>Enforce HTTPS</strong> in the repo under Settings → Pages.</td></tr>
           <tr><td>Database</td><td>Supabase, <strong>Free plan</strong>, Canada Central (project ref <code>frhrguxrhbbeqiikmvha</code>). A keep-alive ping every 3 days stops the free project pausing. If it pauses, the public site is unaffected — restore it from the Supabase dashboard.</td></tr>
-          <tr><td>Database seed</td><td><strong>Not yet run</strong> (checked Dec 23, 2026) — the database is still empty, so the public site is running on its built-in copy, exactly as designed. To load the database, run <code>seed.sql</code> once in the Supabase SQL Editor.</td></tr>
+          <tr><td>Database seed</td><td><strong>Loaded</strong> — <code>seed.sql</code> was run on December 23, 2026. The database is live (73 productions, 238 photos, 52 quotes) and the public site is reading from it, with the built-in copy as fallback.</td></tr>
+          <tr><td>Viewership stats</td><td>The site records anonymous page views into a <code>page_views</code> table, shown in the admin's Stats view. <strong>One-time setup still to do:</strong> run <code>stats.sql</code> once in the Supabase SQL Editor. Until then nothing is recorded and the site is unaffected.</td></tr>
           <tr><td>Old-site archive</td><td>Master copy in <strong>Brian's Google Drive</strong>: <a href="https://drive.google.com/file/d/1uA2_T2k7zkXLixAWnE0_p6xiPaSGMWIX/view?usp=drivesdk" target="_blank" rel="noopener">briandudkiewicz.com - Squarespace archive 2026-12-22.zip</a> (~417 MB). Second copy, byte-identical, in Andrew's project folder. Inventory in the Archive section below.</td></tr>
         </table>
       </div>
@@ -347,7 +288,7 @@
         <h3>Supabase — the database</h3>
         <ul>
           <li>Project <code>briandudkiewicz.com</code>, ref <code>frhrguxrhbbeqiikmvha</code>, Canada Central, Free plan, under Brian's Supabase organization (Brian signs in with GitHub).</li>
-          <li>Tables: <code>productions</code>, <code>production_images</code>, <code>press_quotes</code>, <code>site_content</code>. Storage bucket: <code>production-images</code> (photos uploaded here).</li>
+          <li>Tables: <code>productions</code>, <code>production_images</code>, <code>press_quotes</code>, <code>site_content</code>, and <code>page_views</code> (anonymous viewership counts, created by <code>stats.sql</code>). Storage bucket: <code>production-images</code> (photos uploaded here).</li>
           <li>Only <strong>brian.dudkiewicz@gmail.com</strong> and <strong>acmyers@gmail.com</strong> can write (row-level security). The public reads published rows with the publishable key printed in the site files — it is designed to be public and cannot write.</li>
           <li>Free projects pause after about a week idle, so the project is pinged every 3 days. If it pauses anyway: the public site is unaffected — sign in at supabase.com, open the project, click Restore.</li>
         </ul>
@@ -356,12 +297,13 @@
         <ul>
           <li>Address: https://briandudkiewicz.com/admin/ — sign in by magic link or email + password; only the two emails above work. Supabase's email sending is rate-limited, so use the password sign-in if links stop arriving.</li>
           <li><strong>Set password</strong> (sidebar, under Account) sets or changes your own password after a magic-link sign-in.</li>
-          <li>It edits productions, photos, the four homepage slots (choosing a slot bumps out the previous holder), the About text, and press quotes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
+          <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo; a homepage slot can also be assigned from the Photos area. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
+          <li><strong>Stats</strong> (sidebar) shows the last 30 days of anonymous page views — by day, top productions, country and city. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
         </ul>
 
         <h3>The seed &amp; the built-in fallback</h3>
         <ul>
-          <li><code>seed.sql</code> (kept with the site files) is a full snapshot of the catalogue as database commands. Run it <strong>once</strong> in the Supabase dashboard (SQL Editor → paste → Run) to load the database. Until then the database is empty and the site uses its built-in copy.</li>
+          <li><code>seed.sql</code> (kept with the site files) is a full snapshot of the catalogue as database commands. It was run <strong>once</strong> in the Supabase dashboard (SQL Editor) on December 23, 2026 — the database is live and the public site reads from it. (Before it ran, the site used its built-in copy.)</li>
           <li>On every visit the public site asks Supabase first; on any failure it silently uses the built-in copy. A broken backend never breaks the site.</li>
           <li>Re-running the seed resets the database to the snapshot — edits made in the admin since would be overwritten. Treat it as a reset, not an update.</li>
         </ul>
@@ -463,6 +405,138 @@
         <div class="arch-row"><span class="nm"><strong>Unseamly</strong></span><span class="ct">8 photos</span><span class="badge arch">Archive only</span></div>
         <div class="arch-row"><span class="nm"><strong>Yale Cabaret</strong></span><span class="ct">29 photos</span><span class="badge arch">Archive only</span></div>
       </div>
+      <div id="editorView" style="display:none">
+      <div class="card" id="editorCard">
+        <div class="editor-top">
+          <button class="btn ghost" id="backToList" type="button">← All productions</button>
+          <div class="spacer"></div>
+          <span id="edBadges"></span>
+        </div>
+        <h2 id="editorTitle">Production</h2>
+
+        <div class="check"><input type="checkbox" id="f_in_selected_works">
+          <span><strong>In Selected Works</strong> — this production gets its own page and a spot in the Selected Works grid.</span></div>
+        <label for="f_selected_order">Selected Works order</label><input id="f_selected_order" type="number">
+
+        <h3 class="sect">Basics</h3>
+        <p class="hint">The core details — they appear on the production's own page and in the Productions index.</p>
+        <label for="f_title">Title</label><input id="f_title">
+        <div class="row">
+          <div>
+            <label for="f_slug">Slug (URL)</label>
+            <div style="display:flex;gap:8px;align-items:flex-start">
+              <input id="f_slug" readonly>
+              <button class="mini" id="editSlug" type="button" style="flex:0 0 auto;margin-top:2px">Edit slug</button>
+            </div>
+            <small id="slugHint">Made automatically from the title — it's this production's address on the site (briandudkiewicz.com/#slug).</small>
+            <small id="slugWarn" style="display:none;color:#7a1c05">Careful: changing the slug changes the production's web address, and existing links to the old address will break.</small>
+          </div>
+          <div><label for="f_status">Status</label><select id="f_status">
+            <option value="draft">Draft</option><option value="published">Published</option>
+            <option value="archived">Archived</option></select>
+            <small>Published = the public can see it. Draft and Archived stay hidden from the site.</small></div>
+        </div>
+        <div class="row">
+          <div><label for="f_category">Category</label><select id="f_category">
+            <option value="play">Play</option><option value="musical">Musical</option>
+            <option value="film">Film</option></select></div>
+          <div><label for="f_year">Year</label><input id="f_year" type="number"></div>
+        </div>
+        <div class="row">
+          <div><label for="f_company">Company / Theatre</label><input id="f_company"></div>
+          <div><label for="f_venue">Venue</label><input id="f_venue"></div>
+        </div>
+        <div class="row">
+          <div><label for="f_city">City</label><input id="f_city"></div>
+          <div><label for="f_director">Director</label><input id="f_director"></div>
+        </div>
+        <label for="f_description">Description</label><textarea id="f_description"></textarea>
+
+        <h3 class="sect">Selected Works page</h3>
+        <p class="hint">Credits, video, photos and press quotes (below) — what appears on this production's own page.</p>
+        <label>Credits</label>
+        <div id="creditsRows"></div>
+        <div class="btn-row" style="margin-top:10px"><button class="mini" id="addCredit" type="button">+ Add credit</button></div>
+        <label for="f_video_url">Video URL</label><input id="f_video_url">
+        <small>Adding a video switches this production's page to the video layout (Watch trailer button, wide player). Leave empty for the photo layout.</small>
+        <span id="videoState"></span>
+
+        <h3 class="sect">Photos</h3>
+        <p class="hint">The main image is the cover photo — it's also the one the homepage hero uses. Set it with the Main button on any photo.</p>
+        <div class="imgs" id="images"></div>
+        <div class="check"><input type="checkbox" id="f_coming_soon">
+          <span>Use the “Photographs coming soon” placeholder image — tick this and Save, and it becomes the main image until real photos replace it.</span></div>
+        <label for="upload">Upload new image</label>
+        <input id="upload" type="file" accept="image/*">
+        <div class="check"><input type="checkbox" id="optimize" checked>
+          <span>Optimize photo on upload (resize to max 2400px, compress) — recommended</span></div>
+        <small id="optInfo"></small>
+        <label for="imgUrl">…or add by URL</label>
+        <div class="row"><input id="imgUrl" placeholder="https://…">
+        <button class="btn ghost" id="addImgUrl" type="button">Add image</button></div>
+        <div class="row">
+          <div><label for="imgCaption">Caption for new image</label><input id="imgCaption"></div>
+          <div><label for="imgCredit">Credit for new image</label><input id="imgCredit"></div>
+        </div>
+        <label>Homepage hero slot</label>
+        <div id="slotNow"><small></small></div>
+        <div class="slot-btns">
+          <button class="mini" type="button" onclick="assignSlot(1)">Slot 1</button>
+          <button class="mini" type="button" onclick="assignSlot(2)">Slot 2</button>
+          <button class="mini" type="button" onclick="assignSlot(3)">Slot 3</button>
+          <button class="mini" type="button" onclick="assignSlot(4)">Slot 4</button>
+          <button class="mini" type="button" onclick="assignSlot(null)">Clear</button>
+        </div>
+        <small>Assigns this production to a homepage slot right away — no need to Save first — and bumps out whoever held the slot.</small>
+
+        <h3 class="sect">Homepage hero</h3>
+        <p class="hint">The large rotating photos at the top of the homepage. Only productions with a slot appear there.</p>
+        <label for="f_homepage_slot">Homepage slot</label>
+        <select id="f_homepage_slot">
+          <option value="">Not on homepage</option><option value="1">1</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        </select>
+        <small>Choosing a slot here applies when you Save, and bumps out whoever held it.</small>
+        <div id="homepageFields">
+          <div class="row">
+            <div><label for="f_homepage_show">Homepage show</label><input id="f_homepage_show"></div>
+            <div><label for="f_homepage_theatre">Homepage theatre</label><input id="f_homepage_theatre"></div>
+          </div>
+          <div class="row">
+            <div><label for="f_homepage_year">Homepage year</label><input id="f_homepage_year"></div>
+            <div><label for="f_homepage_credit">Homepage photography credit</label><input id="f_homepage_credit"></div>
+          </div>
+        </div>
+        <p class="hint" id="homepageNoSlot">Pick a homepage slot above to set this production's hero caption.</p>
+
+        <h3 class="sect">Productions index</h3>
+        <p class="hint">The index is the site's full list of productions, grouped by country. This only affects that listing — the production's own page uses the Basics above.</p>
+        <label for="f_country">Country</label><input id="f_country" placeholder="Canada">
+
+        <div class="btn-row">
+          <button class="btn" id="saveProd">Save production</button>
+          <button class="btn danger" id="deleteProd">Delete</button>
+        </div>
+      </div>
+      <div class="card" id="quotes-card">
+        <h2 id="quotesTitle">Press quotes</h2>
+        <p class="sub" id="quotesSub">Showing quotes for every production. Open a production to manage just its quotes.</p>
+        <div id="quotes"></div>
+        <label for="qText">Quote</label><textarea id="qText"></textarea>
+        <div class="row"><div><label for="qSource">Source</label><input id="qSource"></div>
+        <div><label for="qUrl">Link</label><input id="qUrl"></div></div>
+        <div class="btn-row"><button class="btn" id="addQuote">Add quote</button></div>
+      </div>
+
+      </div>
+      <div id="statsView" style="display:none">
+        <div class="page-head"><h1>Stats</h1></div>
+        <div class="card" id="stats-card">
+          <h2>Visits — last 30 days</h2>
+          <div id="statsBody"><p class="sub">Loading…</p></div>
+        </div>
+      </div>
+      </div>
     </div>
   </div>
 </main>
@@ -550,34 +624,204 @@ function renderList(){
     <small>${p.company||""}${p.year?" · "+p.year:""}</small></span>
     <span class="badges">
     ${p.homepage_slot?`<span class="badge">Home ${p.homepage_slot}</span>`:""}
-    ${p.in_selected_works?`<span class="badge">Selected #${p.selected_order??""}</span>`:""}
+    ${p.in_selected_works?`<span class="badge site">On the site</span><span class="badge">Selected #${p.selected_order??""}</span>`:""}
     <span class="badge ${p.status==="published"?"pub":p.status==="draft"?"draft":"arch"}">${p.status}</span>
     </span></div>`).join("") || `<p class="sub">No productions yet.</p>`;
 }
 $("filter").oninput = renderList;
 $("newProd").onclick = () => openProd(null);
 
-const FIELDS = ["title","slug","status","company","venue","city","year","director","category",
-  "description","video_url","main_image_url","selected_order",
+const FIELDS = ["title","slug","status","company","venue","city","country","year","director","category",
+  "description","video_url","selected_order",
   "homepage_show","homepage_theatre","homepage_year","homepage_credit"];
+const COMING_SOON_URL = "https://briandudkiewicz.com/assets/img-a1af66bd570fac1b.jpg";
+let slugAuto = false;   // true while a new production's slug is still just its title, restated
+
+/* Views: the productions list (with About / Status / Guide / Archive), the
+   per-production editor, and Stats. Exactly one is visible at a time. */
+function showView(name){
+  $("listView").style.display = name==="list" ? "block" : "none";
+  $("editorView").style.display = name==="editor" ? "block" : "none";
+  $("statsView").style.display = name==="stats" ? "block" : "none";
+  window.scrollTo(0,0);
+}
+$("navProductions").onclick = e => { e.preventDefault(); showView("list"); };
+$("navAbout").onclick = e => { e.preventDefault(); showView("list"); $("about-card").scrollIntoView(); };
+$("navStats").onclick = e => { e.preventDefault(); showView("stats"); loadStats(); };
+document.querySelectorAll(".nav-list").forEach(a => a.onclick = e => {
+  e.preventDefault(); showView("list");
+  const t = $(a.getAttribute("data-target")); if(t) t.scrollIntoView();
+});
+$("backToList").onclick = () => { current = null; showView("list"); };
+
+function renderEdBadges(){
+  const st = $("f_status").value;
+  const cls = st==="published" ? "pub" : st==="draft" ? "draft" : "arch";
+  let h = `<span class="badge ${cls}">${st}</span>`;
+  if($("f_in_selected_works").checked) h += ` <span class="badge site">On the site</span>`;
+  const slot = $("f_homepage_slot").value;
+  if(slot) h += ` <span class="badge">Home ${slot}</span>`;
+  $("edBadges").innerHTML = h;
+}
+function syncHomepageFields(){
+  const has = !!$("f_homepage_slot").value;
+  $("homepageFields").style.display = has ? "block" : "none";
+  $("homepageNoSlot").style.display = has ? "none" : "block";
+  renderEdBadges();
+}
+function updateVideoState(){
+  $("videoState").innerHTML = $("f_video_url").value.trim()
+    ? ' <span class="video-on">● Video layout active</span>' : "";
+}
+
+/* Credits as fields: rows of Role + Name in the editor, saved back to the
+   credits jsonb array-of-pairs the public site and the seed use. */
+function creditRow(role, name){
+  const div = document.createElement("div");
+  div.className = "cred-row";
+  const r = document.createElement("input");
+  r.placeholder = "Role — e.g. Set & Props"; r.value = role || "";
+  const n = document.createElement("input");
+  n.placeholder = "Name"; n.value = name || "";
+  const b = document.createElement("button");
+  b.className = "mini"; b.type = "button"; b.textContent = "Remove";
+  b.onclick = () => div.remove();
+  div.append(r, n, b);
+  return div;
+}
+function setCredits(credits){
+  const box = $("creditsRows"); box.innerHTML = "";
+  const rows = Array.isArray(credits) && credits.length ? credits : [["",""]];
+  rows.forEach(pair => box.appendChild(creditRow(pair?.[0], pair?.[1])));
+}
+function readCredits(){
+  return [...$("creditsRows").querySelectorAll(".cred-row")].map(div => {
+    const ins = div.querySelectorAll("input");
+    return [ins[0].value.trim(), ins[1].value.trim()];
+  }).filter(([a,b]) => a || b);
+}
+$("addCredit").onclick = () => $("creditsRows").appendChild(creditRow("",""));
+
+/* Slug: auto-generated from the title and locked, until Edit slug unlocks it. */
+function setSlugLocked(locked){
+  $("f_slug").readOnly = locked;
+  $("editSlug").textContent = locked ? "Edit slug" : "Editing…";
+  $("slugWarn").style.display = locked ? "none" : "block";
+}
+$("editSlug").onclick = () => { slugAuto = false; setSlugLocked(false); $("f_slug").focus(); };
+$("f_title").addEventListener("input", () => {
+  if(slugAuto && $("f_slug").readOnly) $("f_slug").value = slugify($("f_title").value);
+});
+$("f_video_url").addEventListener("input", updateVideoState);
+$("f_status").addEventListener("change", renderEdBadges);
+$("f_in_selected_works").addEventListener("change", renderEdBadges);
+$("f_homepage_slot").addEventListener("change", syncHomepageFields);
+
+/* Homepage slot control in the Photos area: applies immediately via the
+   same RPC the Save path uses. */
+function renderSlotControl(){
+  const el = $("slotNow");
+  if(!current){ el.innerHTML = "<small>Save the production first, then assign a homepage slot.</small>"; return; }
+  el.innerHTML = `<small>Current slot: <strong>${current.homepage_slot ? "Slot "+current.homepage_slot : "Not on the homepage"}</strong></small>`;
+}
+window.assignSlot = async n => {
+  if(!current) return msg("Save the production first", false);
+  const { error } = await sb.rpc("assign_homepage_slot",
+    { p_production_id: current.id, p_slot: n });
+  if(error) return msg(error.message,false);
+  productions.forEach(x=>{ if(x.homepage_slot===n && x.id!==current.id) x.homepage_slot=null; });
+  current.homepage_slot = n;
+  const p = productions.find(x=>x.id===current.id); if(p) p.homepage_slot = n;
+  $("f_homepage_slot").value = n ?? "";
+  syncHomepageFields(); renderSlotControl(); loadProductions();
+  msg(n ? "Homepage slot "+n+" assigned." : "Removed from the homepage.");
+};
+
+/* Keep productions.main_image_url in step with the chosen main image, so
+   the database stays consistent for the public site's fallback order. */
+async function syncMainImage(){
+  if(!current) return;
+  const { data } = await sb.from("production_images").select("*")
+    .eq("production_id", current.id).eq("is_main", true).limit(1);
+  const main = data?.[0];
+  if(main && main.url !== current.main_image_url){
+    await sb.from("productions").update({ main_image_url: main.url }).eq("id", current.id);
+    current.main_image_url = main.url;
+    const p = productions.find(x=>x.id===current.id); if(p) p.main_image_url = main.url;
+  }
+}
+async function setMainRow(id){
+  await sb.from("production_images").update({is_main:false}).eq("production_id",current.id);
+  await sb.from("production_images").update({is_main:true}).eq("id",id);
+  await syncMainImage();
+}
+async function ensureComingSoon(){
+  const { data } = await sb.from("production_images").select("*")
+    .eq("production_id", current.id).eq("url", COMING_SOON_URL);
+  if(data && data.length){ await setMainRow(data[0].id); return; }
+  await sb.from("production_images").update({is_main:false}).eq("production_id", current.id);
+  await sb.from("production_images").insert({
+    production_id: current.id, url: COMING_SOON_URL,
+    caption: "Photographs coming soon — " + current.title, is_main: true });
+  await syncMainImage();
+}
+
+/* Selected Works order behaves like an insert, not a raw number: saving a
+   production into position N pushes the productions at N and below down one,
+   and the whole selected set is rewritten 1..n — no duplicates, no gaps.
+   Removing a production from Selected Works closes its gap the same way. */
+async function applySelectedOrder(savedId, wantIn, wantPos){
+  const others = productions
+    .filter(p => p.in_selected_works && p.id !== savedId)
+    .sort((a,b) => (a.selected_order ?? 9999) - (b.selected_order ?? 9999));
+  let list = others;
+  if(wantIn){
+    const me = productions.find(p=>p.id===savedId) || { id: savedId };
+    let pos = wantPos ? parseInt(wantPos) : list.length + 1;
+    pos = Math.max(1, Math.min(pos, list.length + 1));
+    list = [...others.slice(0, pos-1), me, ...others.slice(pos-1)];
+  }
+  for(let i=0;i<list.length;i++){
+    const p = list[i];
+    if(p.selected_order !== i+1 || p.in_selected_works !== true){
+      await sb.from("productions").update(
+        { selected_order: i+1, in_selected_works: true }).eq("id", p.id);
+      p.selected_order = i+1; p.in_selected_works = true;
+    }
+  }
+  if(!wantIn){
+    const me = productions.find(p=>p.id===savedId);
+    if(me && me.selected_order !== null && me.selected_order !== undefined){
+      await sb.from("productions").update({ selected_order: null }).eq("id", savedId);
+      me.selected_order = null;
+    }
+  }
+}
+
 function openProd(id){
   current = productions.find(p=>p.id===id) || null;
-  $("editorCard").style.display="block"; $("emptyCard").style.display="none";
+  showView("editor");
   $("editorTitle").textContent = current ? current.title : "New production";
   FIELDS.forEach(f=> $("f_"+f).value = current?.[f] ?? "");
   $("f_status").value = current?.status || "draft";
-  $("f_credits").value = current ? JSON.stringify(current.credits||[],null,2) : "[]";
+  if(!$("f_category").value) $("f_category").value = "play";
+  setCredits(current?.credits || []);
   $("f_in_selected_works").checked = !!current?.in_selected_works;
   $("f_homepage_slot").value = current?.homepage_slot ?? "";
+  $("f_coming_soon").checked = false;
+  slugAuto = !current;
+  setSlugLocked(true);
   // Prefill homepage caption from production fields when blank
   if(current){
     if(!$("f_homepage_show").value) $("f_homepage_show").value = current.title||"";
     if(!$("f_homepage_theatre").value) $("f_homepage_theatre").value = current.company||"";
     if(!$("f_homepage_year").value) $("f_homepage_year").value = current.year||"";
   }
+  syncHomepageFields();
+  updateVideoState();
+  renderSlotControl();
   loadImages();
   loadQuotes();
-  $("editorCard").scrollIntoView({behavior:"smooth", block:"start"});
 }
 window.openProd = openProd;
 
@@ -586,15 +830,12 @@ $("saveProd").onclick = async () => {
   FIELDS.forEach(f=>{ const v=$("f_"+f).value.trim(); row[f]= v===""?null:v; });
   row.title = $("f_title").value.trim();
   if(!row.title) return msg("Title is required",false);
-  row.slug = row.slug || slugify(row.title);
+  if(!row.slug) row.slug = slugify(row.title);
   row.year = row.year ? parseInt(row.year) : null;
   row.homepage_year = row.homepage_year ? parseInt(row.homepage_year) : null;
   row.selected_order = row.selected_order ? parseInt(row.selected_order) : null;
   row.in_selected_works = $("f_in_selected_works").checked;
-  try{ row.credits = JSON.parse($("f_credits").value||"[]"); }
-  catch(e){ return msg("Credits must be valid JSON",false); }
-  if(!Array.isArray(row.credits))
-    return msg("Credits must be a JSON list of [label, name] pairs",false);
+  row.credits = readCredits();
   const slot = $("f_homepage_slot").value ? parseInt($("f_homepage_slot").value) : null;
 
   let res = current
@@ -605,16 +846,23 @@ $("saveProd").onclick = async () => {
   const rpc = await sb.rpc("assign_homepage_slot",
     { p_production_id: current.id, p_slot: slot });
   if(rpc.error) return msg(rpc.error.message,false);
+  current.homepage_slot = slot;
+  const li = productions.findIndex(p=>p.id===current.id);
+  if(li>=0) productions[li] = { ...productions[li], ...res.data };
+  else productions.push({ ...res.data });
+  await applySelectedOrder(current.id, row.in_selected_works, row.selected_order);
+  current = productions.find(p=>p.id===current.id) || current;
+  await syncMainImage();
+  if($("f_coming_soon").checked) await ensureComingSoon();
   msg("Saved."); await loadProductions(); openProd(current.id);
 };
 $("deleteProd").onclick = async () => {
   if(!current || !confirm("Delete "+current.title+"?")) return;
   const { error } = await sb.from("productions").delete().eq("id",current.id);
   if(error) return msg(error.message,false);
-  current=null; $("editorCard").style.display="none"; $("emptyCard").style.display="block";
-  msg("Deleted."); loadProductions(); loadQuotes();
+  current=null; showView("list");
+  msg("Deleted."); loadProductions();
 };
-
 async function loadImages(){
   if(!current){ $("images").innerHTML="<small>Save the production first, then add images.</small>"; return; }
   const { data, error } = await sb.from("production_images").select("*")
@@ -628,10 +876,8 @@ async function loadImages(){
     || "<small>No images yet.</small>";
 }
 window.setMain = async (id,url) => {
-  await sb.from("production_images").update({is_main:false}).eq("production_id",current.id);
-  await sb.from("production_images").update({is_main:true}).eq("id",id);
-  await sb.from("productions").update({main_image_url:url}).eq("id",current.id);
-  $("f_main_image_url").value=url; msg("Main image set."); loadImages();
+  await setMainRow(id);
+  msg("Main image set."); loadImages();
 };
 window.delImg = async id => {
   if(!confirm("Delete this image?")) return;
@@ -694,27 +940,76 @@ $("saveAbout").onclick = async () => {
 };
 
 async function loadQuotes(){
-  let query = sb.from("press_quotes").select("*").order("sort_order");
-  if(current) query = query.eq("production_id", current.id);
-  const { data } = await query;
-  $("quotesTitle").textContent = current ? "Press quotes — " + current.title : "Press quotes";
-  $("quotesSub").textContent = current
-    ? "Showing quotes for this production only."
-    : "Showing quotes for every production. Open a production to manage just its quotes.";
+  if(!current){
+    $("quotesTitle").textContent = "Press quotes";
+    $("quotesSub").textContent = "Save the production first, then add its press quotes here.";
+    $("quotes").innerHTML = "";
+    return;
+  }
+  const { data } = await sb.from("press_quotes").select("*")
+    .eq("production_id", current.id).order("sort_order");
+  $("quotesTitle").textContent = "Press quotes — " + current.title;
+  $("quotesSub").textContent = "These appear on this production's page, under its credits.";
   $("quotes").innerHTML = (data||[]).map(q=>`<div class="quote-item">
     <button class="mini" onclick="delQuote('${q.id}')">Delete</button>
     “${q.quote}”<br><small>${q.source||""}</small></div>`).join("")
-    || `<p class="sub">No quotes${current?" for this production":""} yet.</p>`;
+    || `<p class="sub">No quotes for this production yet.</p>`;
 }
 window.delQuote = async id => { await sb.from("press_quotes").delete().eq("id",id); loadQuotes(); };
 $("addQuote").onclick = async () => {
+  if(!current) return msg("Save the production first", false);
   const { error } = await sb.from("press_quotes").insert({
     quote:$("qText").value, source:$("qSource").value||null, url:$("qUrl").value||null,
-    production_id: current?.id || null });
+    production_id: current.id });
   if(error) return msg(error.message,false);
   $("qText").value=$("qSource").value=$("qUrl").value=""; loadQuotes();
 };
 
+/* Stats: reads page_views with the signed-in session. Until the table
+   exists (stats.sql run once in the SQL Editor), the read fails and the
+   view shows a set-up note instead of an error. */
+async function loadStats(){
+  const body = $("statsBody");
+  body.innerHTML = `<p class="sub">Loading…</p>`;
+  const since = new Date(Date.now() - 30*24*3600*1000).toISOString();
+  let rows = [], from = 0;
+  while(true){
+    const { data, error } = await sb.from("page_views").select("*")
+      .gte("created_at", since).order("created_at", { ascending:true })
+      .range(from, from + 999);
+    if(error){
+      body.innerHTML = `<p class="sub">Stats aren’t set up yet — the <code>page_views</code> table needs to be created in Supabase (run <code>stats.sql</code> once in the SQL Editor). Once it exists, visits will appear here.</p>`;
+      return;
+    }
+    rows = rows.concat(data || []);
+    if(!data || data.length < 1000) break;
+    from += 1000;
+  }
+  const dayKey = d => d.toISOString().slice(0,10);
+  const days = [];
+  for(let i=29;i>=0;i--) days.push(dayKey(new Date(Date.now() - i*24*3600*1000)));
+  const byDay = {}; days.forEach(k=>byDay[k]=0);
+  const bySlug = {}, byCountry = {}, byCity = {};
+  rows.forEach(r=>{
+    const k = dayKey(new Date(r.created_at)); if(k in byDay) byDay[k]++;
+    const s = r.slug || "(home / other pages)"; bySlug[s] = (bySlug[s]||0)+1;
+    const c = r.country || "Unknown"; byCountry[c] = (byCountry[c]||0)+1;
+    if(r.city){ const ck = r.country ? r.city+", "+r.country : r.city; byCity[ck] = (byCity[ck]||0)+1; }
+  });
+  const bars = entries => {
+    if(!entries.length) return `<p class="sub">No visits yet.</p>`;
+    const max = Math.max(1, ...entries.map(e=>e[1]));
+    return entries.map(([k,v])=>`<div class="stat-row"><span class="nm">${k}</span><span class="bar"><i style="width:${Math.round(v/max*100)}%"></i></span><span class="ct">${v}</span></div>`).join("");
+  };
+  const top = obj => Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  body.innerHTML = `
+    <p class="sub">Total views, last 30 days</p>
+    <div class="stat-total">${rows.length}</div>
+    <h3>Visits by day</h3>${bars(days.map(k=>[k, byDay[k]]))}
+    <h3>Top productions</h3>${bars(top(bySlug))}
+    <h3>By country</h3>${bars(top(byCountry))}
+    <h3>By city</h3>${bars(top(byCity))}`;
+}
 sb.auth.onAuthStateChange((event, session)=>boot(session));
 init();
 </script>

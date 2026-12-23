@@ -95,6 +95,8 @@ _Last updated: December 23, 2026._
   - `production_images` — the photos for each production
   - `press_quotes` — the set-design review quotes
   - `site_content` — the About text
+  - `page_views` — anonymous viewership counts (see "Viewership stats"
+    below; created by `stats.sql`, not by the seed)
 - **Storage:** one bucket, `production-images`, holds photos uploaded
   through the admin.
 - **Who can change what (row-level security):** only
@@ -119,17 +121,57 @@ _Last updated: December 23, 2026._
     links stop arriving during heavy testing, use the password sign-in.
   - **Set password** (in the sidebar, under Account): after signing in
     by magic link, you can set or change your own password there.
-- **What it edits:** productions (every field, credits, status —
-  draft / published / archived), photos (upload, set the main image,
-  delete), which four productions sit on the homepage and in which
-  slots (choosing a slot bumps out the previous holder), the About
-  text, and press quotes.
+- **What it edits:** productions, photos, the homepage slots, the
+  About text, and press quotes. Clicking a production opens its own
+  editor screen (Back returns to the list). Inside the editor:
+  - **Credits are plain fields** — one Role + Name row per credit,
+    with add/remove buttons. No JSON to type.
+  - **Press quotes live in the production's editor**, under its
+    photos — there is no separate quotes page.
+  - The **slug** (the production's web address) is made automatically
+    from the title and stays locked; **Edit slug** unlocks it, with a
+    warning that changing it breaks existing links.
+  - **In Selected Works** sits at the top of the editor. Its order
+    number works like an insert: pick position 2 and the production
+    that was at 2 (and everything below it) shifts down one. The
+    selected list is always renumbered 1, 2, 3… with no duplicates or
+    gaps, and removing a production closes its gap.
+  - **Status** is colour-coded everywhere (green Published, amber
+    Draft, grey Archived), and productions in Selected Works carry an
+    **"On the site"** marker, so it's obvious what the public can see.
+  - The main image is chosen with the **Main** button on a photo —
+    there is no image-URL field to fill in. A **homepage slot** can
+    also be assigned right from the Photos area.
+  - A new production can start with the **"Photographs coming soon"
+    placeholder** image, so it never sits empty before photos arrive.
+  - Adding a **video URL** switches that production's page to the
+    video layout (Watch trailer button, wide player); the editor
+    shows a "Video layout active" marker when one is set.
 - **Photos** are optimized on upload by default: resized to a maximum
   of 2400px on the long edge and saved as JPEG at quality 0.82. The
   checkbox can be unticked to upload an original untouched.
 - The admin also contains a **Site guide** (a built-in copy of this
-  document), a **Status** card (domain, plan, and database facts), and
-  an **Archive** inventory of the old Squarespace site.
+  document), a **Status** card (domain, plan, and database facts), an
+  **Archive** inventory of the old Squarespace site, and a **Stats**
+  view (next section).
+
+---
+
+## Viewership stats
+
+- The public site quietly records **anonymous page views** — which
+  page or production was opened, and the visitor's rough country and
+  city (from their IP address; nothing is stored that identifies a
+  person). No cookies are set for this.
+- Views land in the **`page_views`** table, and the admin's **Stats**
+  view shows the last 30 days: total views, visits by day, top
+  productions, and views by country and city.
+- **One-time setup:** run **`stats.sql`** once in the Supabase SQL
+  Editor. Until then, nothing is recorded and the Stats view shows a
+  "Stats aren't set up yet" note — the site itself is completely
+  unaffected either way.
+- **Privacy shape:** the public can only *add* rows to `page_views`,
+  never read them. Only the two admin accounts can read the stats.
 
 ---
 
@@ -138,10 +180,12 @@ _Last updated: December 23, 2026._
 - **`seed.sql`** (kept in the project folder with the site files) is a
   complete snapshot of the catalogue — all productions, photos, quotes,
   and the About text — written as database commands.
-- It has to be **run once** in the Supabase dashboard
-  (**SQL Editor → paste → Run**) to load the database. Until it is run,
-  the database is empty and the public site simply uses its built-in
-  copy — which is why the site looks complete either way.
+- It had to be **run once** in the Supabase dashboard
+  (**SQL Editor → paste → Run**) to load the database — **done on
+  December 23, 2026; the database is live** and the public site reads
+  from it. (Before it ran, the database was empty and the public site
+  simply used its built-in copy — which is why the site looks complete
+  either way.)
 - **How the public site loads:** on every visit it first asks Supabase
   for the current data. If anything goes wrong — no answer, an error,
   an empty database — it silently uses the built-in copy instead.
