@@ -155,13 +155,36 @@
   .video-on{color:#0b513e;font-weight:600}
   .slot-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   /* Stats view */
+  .stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  @media(max-width:900px){.stat-cards{grid-template-columns:repeat(2,1fr)}}
+  .stat-mini{margin-bottom:0}
+  .stat-mini .stat-label{font-size:13px;color:var(--ink-2);font-weight:500}
+  .stat-mini .stat-num{font-size:26px;font-weight:600;line-height:1.2;margin-top:2px}
+  .stat-mini .delta{font-size:12.5px;margin-top:2px;color:var(--ink-2)}
+  .stat-mini .delta.up{color:#0b513e}
+  .stat-mini .delta.down{color:var(--red)}
+  .chart{width:100%;height:auto;display:block;margin-top:6px}
+  .chart .grid{stroke:var(--line-2);stroke-width:1}
+  .chart .axis{font-size:11px;fill:var(--ink-2)}
+  .chart .peak{font-size:11.5px;font-weight:600;fill:var(--ink)}
+  .chart .line{fill:none;stroke:var(--green);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .chart .area{fill:rgba(0,128,96,.10);stroke:none}
+  .chart .dot{fill:var(--green);stroke:#fff;stroke-width:1.5}
+  .stat-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px}
+  @media(max-width:900px){.stat-groups{grid-template-columns:1fr}}
+  .stat-groups .card{margin-bottom:0}
   .stat-row{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line-2)}
   .stat-row:first-of-type{border-top:0}
-  .stat-row .nm{flex:0 0 170px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stat-row .bar{flex:1;background:#ebebeb;border-radius:4px;height:12px;overflow:hidden}
+  .stat-row .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat-row .bar{flex:0 0 34%;background:#ebebeb;border-radius:4px;height:10px;overflow:hidden}
   .stat-row .bar i{display:block;height:100%;background:var(--green)}
-  .stat-row .ct{flex:0 0 52px;text-align:right;font-weight:600}
-  .stat-total{font-size:28px;font-weight:600;line-height:1.2}
+  .stat-row .ct{flex:0 0 40px;text-align:right;font-weight:600}
+  .stat-row.other .nm,.stat-row.other .ct{color:var(--ink-2);font-weight:400}
+  .recent-row{display:flex;align-items:baseline;gap:12px;padding:6px 0;border-top:1px solid var(--line-2)}
+  .recent-row:first-of-type{border-top:0}
+  .recent-row .rt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+  .recent-row .rp{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .recent-row .rw{color:var(--ink-2);white-space:nowrap;font-size:13px}
 </style>
 </head>
 <body>
@@ -303,9 +326,9 @@
         <ul>
           <li>Address: https://briandudkiewicz.com/admin/ — sign in by magic link or email + password; only the two emails above work. Supabase's email sending is rate-limited, so use the password sign-in if links stop arriving.</li>
           <li><strong>Set password</strong> (sidebar, under Account) sets or changes your own password after a magic-link sign-in.</li>
-          <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo. The homepage slot is set in one place — the <strong>Homepage hero</strong> section of the editor — with the Slot 1–4 / Clear buttons there; they apply right away, no Save needed, and the hero caption fields sit with them. <strong>Prev / Next</strong> buttons at the top of the editor step through the productions in list order, wrapping around at the ends, and ask before switching if you have unsaved changes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
+          <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. The <strong>Index order</strong> field in the Productions index section works the same way within the production’s region — the index lists the newest year first, and the number orders productions inside their year. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo. The homepage slot is set in one place — the <strong>Homepage hero</strong> section of the editor — with the Slot 1–4 / Clear buttons there; they apply right away, no Save needed, and the hero caption fields sit with them. <strong>Prev / Next</strong> buttons at the top of the editor step through the productions in list order, wrapping around at the ends, and ask before switching if you have unsaved changes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
           <li>The <strong>About</strong> card (in the productions list view) edits both the About text and the <strong>Homepage line</strong> — the short line under Brian's name on the homepage, whose first sentence shows in bold. Both are stored in <code>site_content</code>.</li>
-          <li><strong>Stats</strong> (sidebar) shows the last 30 days of anonymous page views — by day, top productions, country and city. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
+          <li><strong>Stats</strong> (sidebar) shows anonymous page-view stats at a glance — views today, the last 7 and 30 days with trends against the previous periods, a 30-day chart, the top productions, places and sources, and the most recent views. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
         </ul>
 
         <h3>The seed &amp; the built-in fallback</h3>
@@ -547,10 +570,7 @@
       </div>
       <div id="statsView" style="display:none">
         <div class="page-head"><h1>Stats</h1></div>
-        <div class="card" id="stats-card">
-          <h2>Visits — last 30 days</h2>
-          <div id="statsBody"><p class="sub">Loading…</p></div>
-        </div>
+        <div id="statsBody"><div class="card"><p class="sub">Loading…</p></div></div>
       </div>
     </div>
   </div>
@@ -1033,48 +1053,143 @@ $("addQuote").onclick = async () => {
 
 /* Stats: reads page_views with the signed-in session. Until the table
    exists (stats.sql run once in the SQL Editor), the read fails and the
-   view shows a set-up note instead of an error. */
+   view shows a set-up note instead of an error. Layout: summary cards
+   with period-over-period deltas, a 30-day trend chart, ranked lists
+   (productions / places / sources) and the most recent views. */
+const STATS_NOT_READY = `<div class="card"><p class="sub">Stats aren’t set up yet — the <code>page_views</code> table needs to be created in Supabase (run <code>stats.sql</code> once in the SQL Editor). Once it exists, visits will appear here.</p></div>`;
+function escStat(s){ return String(s ?? "").replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function statDayKey(t){ const d = new Date(t);
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" +
+    String(d.getDate()).padStart(2,"0"); }
+function statDayLabel(key){ const p = key.split("-").map(Number);
+  return new Date(p[0], p[1]-1, p[2])
+    .toLocaleDateString("en-US", { month:"short", day:"numeric" }); }
+function statDelta(cur, prev, vsLabel){
+  if(cur === prev) return `<div class="delta">— no change ${vsLabel}</div>`;
+  const up = cur > prev;
+  const txt = prev > 0
+    ? `${up ? "▲" : "▼"} ${Math.abs(Math.round((cur - prev) / prev * 100))}%`
+    : `${up ? "▲" : "▼"} ${Math.abs(cur - prev)}`;
+  return `<div class="delta ${up ? "up" : "down"}">${txt} ${vsLabel}</div>`;
+}
+function statRelTime(t){
+  const d = new Date(t), now = new Date();
+  const secs = Math.max(0, Math.floor((now - d) / 1000));
+  const hhmm = String(d.getHours()).padStart(2,"0") + ":" +
+    String(d.getMinutes()).padStart(2,"0");
+  if(secs < 60) return "just now";
+  if(secs < 3600) return Math.floor(secs / 60) + " min ago";
+  if(statDayKey(d) === statDayKey(now)) return "Today " + hhmm;
+  const y = new Date(now); y.setDate(y.getDate() - 1);
+  if(statDayKey(d) === statDayKey(y)) return "Yesterday " + hhmm;
+  return d.toLocaleDateString("en-US", { month:"short", day:"numeric" }) + ", " + hhmm;
+}
+function statSource(ref){
+  if(!ref || !String(ref).trim()) return "Direct";
+  const s = String(ref).trim();
+  try {
+    const host = new URL(/^https?:\/\//i.test(s) ? s : "https://" + s).hostname;
+    if(host) return host.replace(/^www\./, "").toLowerCase();
+  } catch(e) { /* fall through to the raw value */ }
+  return s;
+}
+function statRankRows(entries, limit = 8){
+  const sorted = entries.slice()
+    .sort((a,b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  let shown = sorted, other = 0;
+  if(sorted.length > limit){
+    shown = sorted.slice(0, limit);
+    other = sorted.slice(limit).reduce((n,e) => n + e[1], 0);
+  }
+  const max = Math.max(1, ...shown.map(e => e[1]), other);
+  const row = (name, v, cls) => `<div class="stat-row${cls ? " " + cls : ""}"><span class="nm">${escStat(name)}</span><span class="bar"><i style="width:${Math.round(v / max * 100)}%"></i></span><span class="ct">${v}</span></div>`;
+  return shown.map(e => row(e[0], e[1])).join("") +
+    (other ? row("Other", other, "other") : "");
+}
 async function loadStats(){
   const body = $("statsBody");
-  body.innerHTML = `<p class="sub">Loading…</p>`;
-  const since = new Date(Date.now() - 30*24*3600*1000).toISOString();
-  let rows = [], from = 0;
-  while(true){
-    const { data, error } = await sb.from("page_views").select("*")
-      .gte("created_at", since).order("created_at", { ascending:true })
-      .range(from, from + 999);
-    if(error){
-      body.innerHTML = `<p class="sub">Stats aren’t set up yet — the <code>page_views</code> table needs to be created in Supabase (run <code>stats.sql</code> once in the SQL Editor). Once it exists, visits will appear here.</p>`;
-      return;
-    }
-    rows = rows.concat(data || []);
-    if(!data || data.length < 1000) break;
-    from += 1000;
-  }
-  const dayKey = d => d.toISOString().slice(0,10);
-  const days = [];
-  for(let i=29;i>=0;i--) days.push(dayKey(new Date(Date.now() - i*24*3600*1000)));
-  const byDay = {}; days.forEach(k=>byDay[k]=0);
-  const bySlug = {}, byCountry = {}, byCity = {};
-  rows.forEach(r=>{
-    const k = dayKey(new Date(r.created_at)); if(k in byDay) byDay[k]++;
-    const s = r.slug || "(home / other pages)"; bySlug[s] = (bySlug[s]||0)+1;
-    const c = r.country || "Unknown"; byCountry[c] = (byCountry[c]||0)+1;
-    if(r.city){ const ck = r.country ? r.city+", "+r.country : r.city; byCity[ck] = (byCity[ck]||0)+1; }
-  });
-  const bars = entries => {
-    if(!entries.length) return `<p class="sub">No visits yet.</p>`;
-    const max = Math.max(1, ...entries.map(e=>e[1]));
-    return entries.map(([k,v])=>`<div class="stat-row"><span class="nm">${k}</span><span class="bar"><i style="width:${Math.round(v/max*100)}%"></i></span><span class="ct">${v}</span></div>`).join("");
-  };
-  const top = obj => Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  body.innerHTML = `<div class="card"><p class="sub">Loading…</p></div>`;
+  const since = new Date(Date.now() - 60*24*3600*1000).toISOString();
+  const { data, error } = await sb.from("page_views").select("*")
+    .gte("created_at", since).order("created_at", { ascending:false }).limit(10000);
+  if(error){ body.innerHTML = STATS_NOT_READY; return; }
+  const rows = (data || []).slice().sort((a,b) =>
+    a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0);
+  const now = Date.now(), DAY = 24*3600*1000;
+  const dayAt = i => statDayKey(new Date(now - i*DAY));
+  const count = (newest, oldest, pred) => rows.filter(r => {
+    const k = statDayKey(r.created_at);
+    return k <= dayAt(newest) && k >= dayAt(oldest) && (!pred || pred(r));
+  }).length;
+  const todayN = count(0,0), yestN = count(1,1);
+  const w7 = count(0,6), w7p = count(7,13);
+  const w30 = count(0,29), w30p = count(30,59);
+  const open30 = count(0,29, r => !!r.slug), open30p = count(30,59, r => !!r.slug);
+
+  /* Trend chart: views per day, last 30 days. */
+  const series = [];
+  for(let i=29;i>=0;i--) series.push({ key: dayAt(i), n: count(i,i) });
+  const maxN = Math.max(1, ...series.map(s => s.n));
+  const peak = series.reduce((a,b) => b.n > a.n ? b : a, series[0]);
+  const W = 720, H = 190, PL = 36, PR = 10, PT = 22, PB = 24;
+  const pw = W - PL - PR, ph = H - PT - PB;
+  const X = i => PL + (pw * i) / 29, Y = v => PT + ph - (v / maxN) * ph;
+  const line = series.map((s,i) =>
+    (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(s.n).toFixed(1)).join(" ");
+  const area = line + `L${X(29).toFixed(1)},${(PT + ph).toFixed(1)} ` +
+    `L${X(0).toFixed(1)},${(PT + ph).toFixed(1)} Z`;
+  const grid = [...new Set([maxN, Math.round(maxN / 2), 0])].map(v =>
+    `<line class="grid" x1="${PL}" x2="${W - PR}" y1="${Y(v)}" y2="${Y(v)}"/>` +
+    `<text class="axis" x="${PL - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("");
+  const ticks = [0,6,12,18,24,29].map(i =>
+    `<text class="axis" x="${X(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 29 ? "end" : "middle"}">${statDayLabel(series[i].key)}</text>`).join("");
+  const peakI = series.indexOf(peak);
+  const peakSvg = peak.n > 0
+    ? `<circle class="dot" cx="${X(peakI)}" cy="${Y(peak.n)}" r="4"/>` +
+      `<text class="peak" x="${X(peakI)}" y="${Math.max(12, Y(peak.n) - 10)}" ` +
+      `text-anchor="${peakI <= 3 ? "start" : peakI >= 26 ? "end" : "middle"}">Peak: ${peak.n} · ${statDayLabel(peak.key)}</text>`
+    : "";
+  const chart = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Views per day, last 30 days">${grid}<path class="area" d="${area}"/><path class="line" d="${line}"/>${peakSvg}${ticks}</svg>`;
+
+  /* Ranked lists over the last 30 days. */
+  const rows30 = rows.filter(r => statDayKey(r.created_at) >= dayAt(29));
+  const titleOf = slug =>
+    (productions.find(p => p.slug === slug) || {}).title || slug;
+  const tally = (list, keyFn) => { const m = {};
+    list.forEach(r => { const k = keyFn(r); m[k] = (m[k] || 0) + 1; });
+    return Object.entries(m); };
+  const listOr = entries => entries.length ? statRankRows(entries)
+    : `<p class="sub">No visits yet.</p>`;
+  const prodEntries = tally(rows30.filter(r => r.slug), r => titleOf(r.slug));
+  const placeEntries = tally(rows30, r => r.city && r.country
+    ? r.city + ", " + r.country : (r.country || r.city || "Unknown"));
+  const srcEntries = tally(rows30, r => statSource(r.referrer));
+
+  const recent = rows.slice(0, 10).map(r => {
+    const place = r.city && r.country ? r.city + ", " + r.country
+      : (r.country || r.city || "");
+    return `<div class="recent-row"><span class="rt">${escStat(r.slug ? titleOf(r.slug) : "Homepage")}</span>` +
+      (place ? `<span class="rp">${escStat(place)}</span>` : "") +
+      `<span class="rw">${statRelTime(r.created_at)}</span></div>`;
+  }).join("");
+
+  const card = (label, num, delta) =>
+    `<div class="card stat-mini"><div class="stat-label">${label}</div><div class="stat-num">${num}</div>${delta}</div>`;
   body.innerHTML = `
-    <p class="sub">Total views, last 30 days</p>
-    <div class="stat-total">${rows.length}</div>
-    <h3>Visits by day</h3>${bars(days.map(k=>[k, byDay[k]]))}
-    <h3>Top productions</h3>${bars(top(bySlug))}
-    <h3>By country</h3>${bars(top(byCountry))}
-    <h3>By city</h3>${bars(top(byCity))}`;
+    <div class="stat-cards">
+      ${card("Views today", todayN, statDelta(todayN, yestN, "vs yesterday"))}
+      ${card("Last 7 days", w7, statDelta(w7, w7p, "vs prior 7 days"))}
+      ${card("Last 30 days", w30, statDelta(w30, w30p, "vs prior 30 days"))}
+      ${card("Production opens · 30 days", open30, statDelta(open30, open30p, "vs prior 30 days"))}
+    </div>
+    <div class="card"><h2>Views per day</h2><p class="sub">Last 30 days</p>${chart}</div>
+    <div class="stat-groups">
+      <div class="card"><h2>Top productions</h2><p class="sub">Last 30 days</p>${listOr(prodEntries)}</div>
+      <div class="card"><h2>Top places</h2><p class="sub">Last 30 days</p>${listOr(placeEntries)}</div>
+      <div class="card"><h2>Top sources</h2><p class="sub">Last 30 days</p>${listOr(srcEntries)}</div>
+    </div>
+    <div class="card"><h2>Recent views</h2>${rows.length ? recent : `<p class="sub">No visits yet.</p>`}</div>`;
 }
 sb.auth.onAuthStateChange((event, session)=>boot(session));
 init();

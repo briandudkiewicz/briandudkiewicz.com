@@ -1583,6 +1583,13 @@
           ["Lovit (Music Video)", "Set & Props Designer", "Republic Records / Universal Music / Marian Hill", null, null, 2013]
         ]
       };
+      /* The baked-in rows stand in the résumé's own order (see the note
+         above); record that order as each row's manual index order — the
+         same numbers index-order.sql seeds into the database — so the
+         fallback breaks year ties exactly as the live data will. */
+      Object.keys(INDEX).forEach(function (region) {
+        INDEX[region].forEach(function (row, i) { row[6] = i + 1; });
+      });
       var prodById = {};
       PRODUCTIONS.forEach(function (p) { prodById[p.id] = p; });
 
@@ -1698,9 +1705,33 @@
         document.fonts.ready.then(function () { reserveNavWidths(); updateActiveNav(); });
       }
       var indexList = document.getElementById("index-list");
+      /* Index order: year, newest first (a row with no year goes last in
+         its region); within a year, the manual index order from the admin
+         (unnumbered rows after numbered ones); then title A–Z. A row's
+         year resolves exactly as the row itself displays it. */
+      function indexRowYear(row) {
+        var pid = row[3];
+        return (pid && prodById[pid] && prodById[pid].year) ? prodById[pid].year : (row[5] || null);
+      }
+      function compareIndexRows(a, b) {
+        var ya = indexRowYear(a), yb = indexRowYear(b);
+        if (ya !== yb) {
+          if (ya == null) return 1;
+          if (yb == null) return -1;
+          return yb - ya;
+        }
+        var oa = (typeof a[6] === "number") ? a[6] : null;
+        var ob = (typeof b[6] === "number") ? b[6] : null;
+        if (oa !== ob) {
+          if (oa == null) return 1;
+          if (ob == null) return -1;
+          return oa - ob;
+        }
+        return String(a[0]).localeCompare(String(b[0]));
+      }
       function renderIndex(region) {
         indexList.innerHTML = "";
-        INDEX[region].forEach(function (row) {
+        INDEX[region].slice().sort(compareIndexRows).forEach(function (row) {
           var pid = row[3];
           var linked = !!(pid && prodById[pid]);
           var el = document.createElement(linked ? "button" : "div");
@@ -2466,7 +2497,10 @@
               if (r.director) comp = comp ? comp + " / " + r.director : r.director;
               regions[region].push([extra.index_title || r.title,
                 role ? role + " Designer" : "", comp,
-                r.in_selected_works ? r.slug : null, extra.award_note || null, r.year || null]);
+                r.in_selected_works ? r.slug : null, extra.award_note || null, r.year || null,
+                /* index_order exists only once index-order.sql has run;
+                   until then the row is simply unnumbered. */
+                (typeof r.index_order === "number") ? r.index_order : null]);
             });
             if (regions.canada.length && regions.us.length) {
               INDEX.canada = regions.canada;
