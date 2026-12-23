@@ -160,8 +160,11 @@
   .video-on{color:#0b513e;font-weight:600}
   .slot-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   /* Stats view */
-  .stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
-  @media(max-width:900px){.stat-cards{grid-template-columns:repeat(2,1fr)}}
+  .stat-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
+  @media(max-width:640px){.stat-cards{grid-template-columns:1fr}}
+  .stat-range{display:inline-flex;background:var(--line-2);border-radius:9px;padding:3px;gap:2px;margin-bottom:20px}
+  .stat-range button{appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:500;color:var(--ink-2);padding:5px 14px;border-radius:7px;cursor:pointer}
+  .stat-range button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.18)}
   .stat-mini{margin-bottom:0}
   .stat-mini .stat-label{font-size:13px;color:var(--ink-2);font-weight:500}
   .stat-mini .stat-num{font-size:26px;font-weight:600;line-height:1.2;margin-top:2px}
@@ -1261,10 +1264,27 @@ $("addQuote").onclick = async () => {
 
 /* Stats: reads page_views with the signed-in session. Until the table
    exists (stats.sql run once in the SQL Editor), the read fails and the
-   view shows a set-up note instead of an error. Layout: summary cards
-   with period-over-period deltas, a 30-day trend chart, ranked lists
-   (productions / places / sources) and the most recent views. */
+   view shows a set-up note instead of an error. One fetch pulls up to
+   two years of rows; the range toggle (30 / 90 / 180 / 365 days — 90 by
+   default, remembered across visits) then re-scopes everything
+   client-side without refetching: summary cards with deltas against the
+   preceding equal-length period, a trend chart (daily buckets at 30/90,
+   weekly at 180/365), ranked lists (productions / places / sources) and
+   the most recent views. */
 const STATS_NOT_READY = `<div class="card"><p class="sub">Stats aren’t set up yet — the <code>page_views</code> table needs to be created in Supabase (run <code>stats.sql</code> once in the SQL Editor). Once it exists, visits will appear here.</p></div>`;
+const STATS_RANGES = [30, 90, 180, 365];
+let statsRows = null;     // rows from the last successful loadStats fetch
+let statsRange = null;    // active range in days; null = not chosen yet
+function statsStoredRange(){
+  try {
+    const n = parseInt(localStorage.getItem("bdStatsRange"), 10);
+    if(STATS_RANGES.includes(n)) return n;
+  } catch(e) { /* storage unavailable — fall through to the default */ }
+  return 90;
+}
+function statsStoreRange(n){
+  try { localStorage.setItem("bdStatsRange", String(n)); } catch(e) { /* ignore */ }
+}
 function escStat(s){ return String(s ?? "").replace(/[&<>"']/g,
   c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function statDayKey(t){ const d = new Date(t);
@@ -1318,50 +1338,99 @@ function statRankRows(entries, limit = 8){
 async function loadStats(){
   const body = $("statsBody");
   body.innerHTML = `<div class="card"><p class="sub">Loading…</p></div>`;
-  const since = new Date(Date.now() - 60*24*3600*1000).toISOString();
+  const since = new Date(Date.now() - 730*24*3600*1000).toISOString();
   const { data, error } = await sb.from("page_views").select("*")
-    .gte("created_at", since).order("created_at", { ascending:false }).limit(10000);
+    .gte("created_at", since).order("created_at", { ascending:false }).limit(50000);
   if(error){ body.innerHTML = STATS_NOT_READY; return; }
-  const rows = (data || []).slice().sort((a,b) =>
+  statsRows = (data || []).slice().sort((a,b) =>
     a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0);
+  if(!STATS_RANGES.includes(statsRange)) statsRange = statsStoredRange();
+  renderStats();
+}
+function renderStats(){
+  const body = $("statsBody");
+  if(!STATS_RANGES.includes(statsRange)) statsRange = statsStoredRange();
+  const N = statsRange, rows = statsRows || [];
   const now = Date.now(), DAY = 24*3600*1000;
   const dayAt = i => statDayKey(new Date(now - i*DAY));
-  const count = (newest, oldest, pred) => rows.filter(r => {
-    const k = statDayKey(r.created_at);
-    return k <= dayAt(newest) && k >= dayAt(oldest) && (!pred || pred(r));
-  }).length;
-  const todayN = count(0,0), yestN = count(1,1);
-  const w7 = count(0,6), w7p = count(7,13);
-  const w30 = count(0,29), w30p = count(30,59);
-  const open30 = count(0,29, r => !!r.slug), open30p = count(30,59, r => !!r.slug);
+  const toggle = `<div class="stat-range" role="group" aria-label="Stats range">` +
+    STATS_RANGES.map(n => `<button type="button" data-range="${n}"` +
+      ` class="${n === N ? "on" : ""}">${n} days</button>`).join("") + `</div>`;
+  const wireToggle = () => body.querySelectorAll(".stat-range button").forEach(b =>
+    b.onclick = () => { const n = +b.dataset.range;
+      if(n !== statsRange){ statsRange = n; statsStoreRange(n); renderStats(); } });
 
-  /* Trend chart: views per day, last 30 days. */
-  const series = [];
-  for(let i=29;i>=0;i--) series.push({ key: dayAt(i), n: count(i,i) });
-  const maxN = Math.max(1, ...series.map(s => s.n));
-  const peak = series.reduce((a,b) => b.n > a.n ? b : a, series[0]);
+  /* Per-day tallies across everything fetched. */
+  const byDay = new Map();
+  rows.forEach(r => {
+    const k = statDayKey(r.created_at);
+    let e = byDay.get(k); if(!e){ e = { n:0, opens:0 }; byDay.set(k, e); }
+    e.n++; if(r.slug) e.opens++;
+  });
+  const sumDays = (from, to, field) => { let s = 0;
+    for(let i = from; i <= to; i++){ const e = byDay.get(dayAt(i)); if(e) s += e[field]; }
+    return s; };
+  const viewsN = sumDays(0, N - 1, "n"), viewsP = sumDays(N, 2 * N - 1, "n");
+  const opensN = sumDays(0, N - 1, "opens"), opensP = sumDays(N, 2 * N - 1, "opens");
+
+  if(!viewsN){
+    body.innerHTML = toggle +
+      `<div class="card"><p class="sub">No visits in the last ${N} days yet.</p></div>`;
+    wireToggle();
+    return;
+  }
+
+  /* Trend chart: daily buckets at 30/90 days, weekly at 180/365. */
+  const weekly = N > 90;
+  const pts = [];
+  if(!weekly){
+    for(let i = N - 1; i >= 0; i--){
+      const k = dayAt(i);
+      pts.push({ key: k, n: byDay.get(k)?.n || 0 });
+    }
+  } else {
+    const buckets = Math.ceil(N / 7);
+    for(let b = 0; b < buckets; b++){
+      let n = 0, firstKey = null;
+      for(let p = b * 7; p < Math.min(b * 7 + 7, N); p++){
+        const k = dayAt((N - 1) - p);
+        if(firstKey === null) firstKey = k;
+        n += byDay.get(k)?.n || 0;
+      }
+      pts.push({ key: firstKey, n });
+    }
+  }
+  const maxN = Math.max(1, ...pts.map(s => s.n));
+  const peak = pts.reduce((a,b) => b.n > a.n ? b : a, pts[0]);
   const W = 720, H = 190, PL = 36, PR = 10, PT = 22, PB = 24;
   const pw = W - PL - PR, ph = H - PT - PB;
-  const X = i => PL + (pw * i) / 29, Y = v => PT + ph - (v / maxN) * ph;
-  const line = series.map((s,i) =>
+  const X = i => PL + (pw * i) / (pts.length - 1), Y = v => PT + ph - (v / maxN) * ph;
+  const line = pts.map((s,i) =>
     (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(s.n).toFixed(1)).join(" ");
-  const area = line + `L${X(29).toFixed(1)},${(PT + ph).toFixed(1)} ` +
+  const area = line + `L${X(pts.length - 1).toFixed(1)},${(PT + ph).toFixed(1)} ` +
     `L${X(0).toFixed(1)},${(PT + ph).toFixed(1)} Z`;
   const grid = [...new Set([maxN, Math.round(maxN / 2), 0])].map(v =>
     `<line class="grid" x1="${PL}" x2="${W - PR}" y1="${Y(v)}" y2="${Y(v)}"/>` +
     `<text class="axis" x="${PL - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("");
-  const ticks = [0,6,12,18,24,29].map(i =>
-    `<text class="axis" x="${X(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 29 ? "end" : "middle"}">${statDayLabel(series[i].key)}</text>`).join("");
-  const peakI = series.indexOf(peak);
+  const tickIdx = [...new Set([0, 0.2, 0.4, 0.6, 0.8, 1]
+    .map(f => Math.round(f * (pts.length - 1))))];
+  const ticks = tickIdx.map(i =>
+    `<text class="axis" x="${X(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}">${statDayLabel(pts[i].key)}</text>`).join("");
+  const peakI = pts.indexOf(peak);
+  const peakTxt = (weekly ? `Peak: ${peak.n} · week of ` : `Peak: ${peak.n} · `) +
+    statDayLabel(peak.key);
   const peakSvg = peak.n > 0
     ? `<circle class="dot" cx="${X(peakI)}" cy="${Y(peak.n)}" r="4"/>` +
       `<text class="peak" x="${X(peakI)}" y="${Math.max(12, Y(peak.n) - 10)}" ` +
-      `text-anchor="${peakI <= 3 ? "start" : peakI >= 26 ? "end" : "middle"}">Peak: ${peak.n} · ${statDayLabel(peak.key)}</text>`
+      `text-anchor="${peakI <= pts.length * 0.12 ? "start" : peakI >= pts.length * 0.88 ? "end" : "middle"}">${peakTxt}</text>`
     : "";
-  const chart = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Views per day, last 30 days">${grid}<path class="area" d="${area}"/><path class="line" d="${line}"/>${peakSvg}${ticks}</svg>`;
+  const chartTitle = weekly ? "Views per week" : "Views per day";
+  const chart = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${chartTitle}, last ${N} days">${grid}<path class="area" d="${area}"/><path class="line" d="${line}"/>${peakSvg}${ticks}</svg>`;
 
-  /* Ranked lists over the last 30 days. */
-  const rows30 = rows.filter(r => statDayKey(r.created_at) >= dayAt(29));
+  /* Ranked lists and recent views, within the range. */
+  const lo = dayAt(N - 1), hi = dayAt(0);
+  const rowsIn = rows.filter(r => { const k = statDayKey(r.created_at);
+    return k >= lo && k <= hi; });
   const titleOf = slug =>
     (productions.find(p => p.slug === slug) || {}).title || slug;
   const tally = (list, keyFn) => { const m = {};
@@ -1369,12 +1438,12 @@ async function loadStats(){
     return Object.entries(m); };
   const listOr = entries => entries.length ? statRankRows(entries)
     : `<p class="sub">No visits yet.</p>`;
-  const prodEntries = tally(rows30.filter(r => r.slug), r => titleOf(r.slug));
-  const placeEntries = tally(rows30, r => r.city && r.country
+  const prodEntries = tally(rowsIn.filter(r => r.slug), r => titleOf(r.slug));
+  const placeEntries = tally(rowsIn, r => r.city && r.country
     ? r.city + ", " + r.country : (r.country || r.city || "Unknown"));
-  const srcEntries = tally(rows30, r => statSource(r.referrer));
+  const srcEntries = tally(rowsIn, r => statSource(r.referrer));
 
-  const recent = rows.slice(0, 10).map(r => {
+  const recent = rowsIn.slice(0, 10).map(r => {
     const place = r.city && r.country ? r.city + ", " + r.country
       : (r.country || r.city || "");
     return `<div class="recent-row"><span class="rt">${escStat(r.slug ? titleOf(r.slug) : "Homepage")}</span>` +
@@ -1384,20 +1453,19 @@ async function loadStats(){
 
   const card = (label, num, delta) =>
     `<div class="card stat-mini"><div class="stat-label">${label}</div><div class="stat-num">${num}</div>${delta}</div>`;
-  body.innerHTML = `
+  body.innerHTML = toggle + `
     <div class="stat-cards">
-      ${card("Views today", todayN, statDelta(todayN, yestN, "vs yesterday"))}
-      ${card("Last 7 days", w7, statDelta(w7, w7p, "vs prior 7 days"))}
-      ${card("Last 30 days", w30, statDelta(w30, w30p, "vs prior 30 days"))}
-      ${card("Production opens · 30 days", open30, statDelta(open30, open30p, "vs prior 30 days"))}
+      ${card(`Views · last ${N} days`, viewsN, statDelta(viewsN, viewsP, `vs prior ${N} days`))}
+      ${card(`Production opens · last ${N} days`, opensN, statDelta(opensN, opensP, `vs prior ${N} days`))}
     </div>
-    <div class="card"><h2>Views per day</h2><p class="sub">Last 30 days</p>${chart}</div>
+    <div class="card"><h2>${chartTitle}</h2><p class="sub">Last ${N} days</p>${chart}</div>
     <div class="stat-groups">
-      <div class="card"><h2>Top productions</h2><p class="sub">Last 30 days</p>${listOr(prodEntries)}</div>
-      <div class="card"><h2>Top places</h2><p class="sub">Last 30 days</p>${listOr(placeEntries)}</div>
-      <div class="card"><h2>Top sources</h2><p class="sub">Last 30 days</p>${listOr(srcEntries)}</div>
+      <div class="card"><h2>Top productions</h2><p class="sub">Last ${N} days</p>${listOr(prodEntries)}</div>
+      <div class="card"><h2>Top places</h2><p class="sub">Last ${N} days</p>${listOr(placeEntries)}</div>
+      <div class="card"><h2>Top sources</h2><p class="sub">Last ${N} days</p>${listOr(srcEntries)}</div>
     </div>
-    <div class="card"><h2>Recent views</h2>${rows.length ? recent : `<p class="sub">No visits yet.</p>`}</div>`;
+    <div class="card"><h2>Recent views</h2>${recent}</div>`;
+  wireToggle();
 }
 sb.auth.onAuthStateChange((event, session)=>boot(session));
 init();
