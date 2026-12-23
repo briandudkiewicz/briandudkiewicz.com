@@ -480,12 +480,38 @@ function msg(text, ok=true){ const m=$("msg"); m.textContent=text; m.className=o
 const slugify = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
   .replace(/['’]/g,"").trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
+/* Auth rendering has exactly one path: boot() records the current session
+   and renderAuth() sets BOTH views from it, so the end state never depends
+   on the order auth events and getSession() happen to resolve in. (The old
+   init() only ever showed views and never hid the login form, so a session
+   arriving after an early signed-out pass left both on screen at once.) */
+let authSession;            // undefined = not known yet, null = signed out
+let bootedFor = null;       // user id whose data has already been loaded
+
+function renderAuth(){
+  if(authSession){
+    $("login").style.display = "none";
+    $("who").innerHTML = authSession.user.email + ' <button onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>';
+    $("app").style.display = "block";
+  } else if(authSession === null){
+    $("app").style.display = "none";
+    $("who").innerHTML = "";
+    $("login").style.display = "block";
+  }
+}
+
+async function boot(session){
+  authSession = session || null;
+  renderAuth();
+  if(!authSession){ bootedFor = null; return; }
+  if(bootedFor === authSession.user.id) return;
+  bootedFor = authSession.user.id;
+  await Promise.all([loadProductions(), loadAbout(), loadQuotes()]);
+}
+
 async function init(){
   const { data:{ session } } = await sb.auth.getSession();
-  if(!session){ $("login").style.display="block"; return; }
-  $("who").innerHTML = session.user.email + ' <button onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>';
-  $("app").style.display="block";
-  await Promise.all([loadProductions(), loadAbout(), loadQuotes()]);
+  await boot(session);
 }
 $("sendLink").onclick = async () => {
   const email = $("email").value.trim(); if(!email) return msg("Enter your email", false);
@@ -689,7 +715,7 @@ $("addQuote").onclick = async () => {
   $("qText").value=$("qSource").value=$("qUrl").value=""; loadQuotes();
 };
 
-sb.auth.onAuthStateChange(()=>init());
+sb.auth.onAuthStateChange((event, session)=>boot(session));
 init();
 </script>
 </body>
