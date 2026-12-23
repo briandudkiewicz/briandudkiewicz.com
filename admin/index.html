@@ -242,6 +242,9 @@
 
       <div class="card" id="about-card">
         <h2>About</h2>
+        <label for="heroLine">Homepage line</label>
+        <textarea id="heroLine" style="min-height:64px"></textarea>
+        <p class="sub">The short line under Brian's name on the homepage. Its first sentence appears in bold.</p>
         <label for="about">About text (one box)</label>
         <textarea id="about" style="min-height:160px"></textarea>
         <div class="btn-row"><button class="btn" id="saveAbout">Save About</button></div>
@@ -301,6 +304,7 @@
           <li>Address: https://briandudkiewicz.com/admin/ — sign in by magic link or email + password; only the two emails above work. Supabase's email sending is rate-limited, so use the password sign-in if links stop arriving.</li>
           <li><strong>Set password</strong> (sidebar, under Account) sets or changes your own password after a magic-link sign-in.</li>
           <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo. The homepage slot is set in one place — the <strong>Homepage hero</strong> section of the editor — with the Slot 1–4 / Clear buttons there; they apply right away, no Save needed, and the hero caption fields sit with them. <strong>Prev / Next</strong> buttons at the top of the editor step through the productions in list order, wrapping around at the ends, and ask before switching if you have unsaved changes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
+          <li>The <strong>About</strong> card (in the productions list view) edits both the About text and the <strong>Homepage line</strong> — the short line under Brian's name on the homepage, whose first sentence shows in bold. Both are stored in <code>site_content</code>.</li>
           <li><strong>Stats</strong> (sidebar) shows the last 30 days of anonymous page views — by day, top productions, country and city. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
         </ul>
 
@@ -985,14 +989,20 @@ $("upload").onchange = async e => {
   addImage(data.publicUrl, path);
 };
 
+const DEFAULT_HERO_LINE = "Scenic designer. Brian Dudkiewicz is an award-winning designer for theatre and opera; his productions have been seen across Canada, the United States, and Asia. MFA, Yale School of Drama.";
 async function loadAbout(){
   const { data } = await sb.from("site_content").select("*").eq("key","about").single();
   $("about").value = data?.value || "";
+  const { data: hero } = await sb.from("site_content").select("*").eq("key","hero_line").single();
+  $("heroLine").value = hero?.value || DEFAULT_HERO_LINE;
 }
 $("saveAbout").onclick = async () => {
   const { error } = await sb.from("site_content")
     .upsert({ key:"about", value:$("about").value });
-  msg(error ? error.message : "About saved.", !error);
+  if(error) return msg(error.message, false);
+  const { error: heroError } = await sb.from("site_content")
+    .upsert({ key:"hero_line", value:$("heroLine").value });
+  msg(heroError ? heroError.message : "About saved.", !heroError);
 };
 
 async function loadQuotes(){
