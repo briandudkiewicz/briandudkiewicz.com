@@ -349,7 +349,6 @@
       .lb-head { z-index: 5; padding-top: env(safe-area-inset-top, 0px); }
       .lb-inner { max-width: 1060px; margin: 0 auto; padding: 0.4rem clamp(0.9rem, 4vw, 2rem) 3rem; }
       .lb-top { display: flex; justify-content: space-between; align-items: center; gap: 0.2rem 1rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
-      .lb-count { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
       .lb-top-actions { display: flex; align-items: center; gap: 0.25rem 1.1rem; margin-left: auto; flex-wrap: wrap; }
       /* A little Next (and Prev) beside Close — same quiet text treatment,
          a touch smaller, so stepping through a gallery never means
@@ -645,10 +644,9 @@
       </header>
       <div class="lb-inner">
         <div class="lb-top">
-          <span class="lb-count" id="lb-count" aria-live="polite"></span>
           <div class="lb-top-actions">
-            <button type="button" class="lb-mini" id="lb-photo-prev" hidden>&lsaquo; Prev photo</button>
-            <button type="button" class="lb-mini" id="lb-photo-next" hidden>Next photo &rsaquo;</button>
+            <button type="button" class="lb-mini" id="lb-photo-prev">&lsaquo; Prev show</button>
+            <button type="button" class="lb-mini" id="lb-photo-next">Next show &rsaquo;</button>
             <button type="button" class="lb-close" id="lb-close">Close</button>
           </div>
         </div>
@@ -1580,7 +1578,6 @@
       var lbPrev = document.getElementById("lb-prev");
       var lbNext = document.getElementById("lb-next");
       var lbStage = document.getElementById("lb-stage");
-      var lbCount = document.getElementById("lb-count");
       var lbPhotoPrev = document.getElementById("lb-photo-prev");
       var lbPhotoNext = document.getElementById("lb-photo-next");
       var lbArrowPrev = document.getElementById("lb-arrow-prev");
@@ -1597,15 +1594,14 @@
           thumbBtns.forEach(function (b, j) { b.setAttribute("aria-pressed", j === activeIdx ? "true" : "false"); });
         }
       }
-      /* Show one photograph of the current gallery: update the stage, the
-         thumb strip's pressed state, and the quiet counter by Close, then
-         quietly preload the neighbours so stepping feels instant. */
+      /* Show one photograph of the current gallery: update the stage and
+         the thumb strip's pressed state, then quietly preload the
+         neighbours so stepping feels instant. */
       function showPhoto(j) {
         if (!currentGallery.length) return;
         currentPhoto = ((j % currentGallery.length) + currentGallery.length) % currentGallery.length;
         var g = currentGallery[currentPhoto];
         setLbImage(g.src, g.alt, currentThumbBtns, currentPhoto);
-        lbCount.textContent = "Photo " + (currentPhoto + 1) + " of " + currentGallery.length;
         [currentPhoto + 1, currentPhoto - 1].forEach(function (n) {
           var nb = currentGallery[((n % currentGallery.length) + currentGallery.length) % currentGallery.length];
           if (nb && nb.src !== g.src) { var pre = new Image(); pre.src = nb.src; }
@@ -1613,15 +1609,13 @@
       }
       function stepPhoto(d) { showPhoto(currentPhoto + d); }
       /* Photo stepping only exists where a production has more than one
-         photograph: the little Prev/Next beside Close, the chevrons on the
-         big photograph, and the counter all appear and hide together. */
+         photograph: the chevrons on the big photograph appear and hide with
+         the gallery. The little Prev/Next beside Close step between shows
+         and are always present while a production is open. */
       function setPhotoNav(hasGallery) {
-        lbPhotoPrev.hidden = !hasGallery;
-        lbPhotoNext.hidden = !hasGallery;
         lbArrowPrev.hidden = !hasGallery;
         lbArrowNext.hidden = !hasGallery;
         lbStage.classList.toggle("has-gallery", hasGallery);
-        if (!hasGallery) lbCount.textContent = "";
         lbImg.title = hasGallery ? "Next photo" : "";
       }
 
@@ -1830,8 +1824,8 @@
          all walk the gallery — no trip down to the thumbnail squares
          needed. The arrows and top buttons wrap around the gallery, like
          the production stepping below. */
-      lbPhotoPrev.addEventListener("click", function () { stepPhoto(-1); });
-      lbPhotoNext.addEventListener("click", function () { stepPhoto(1); });
+      lbPhotoPrev.addEventListener("click", function () { step(-1); });
+      lbPhotoNext.addEventListener("click", function () { step(1); });
       lbArrowPrev.addEventListener("click", function () { stepPhoto(-1); });
       lbArrowNext.addEventListener("click", function () { stepPhoto(1); });
       lbImg.addEventListener("click", function () { if (currentGallery.length) stepPhoto(1); });
