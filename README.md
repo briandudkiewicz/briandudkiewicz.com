@@ -213,11 +213,12 @@ should ever be added to it.**
 ## The old Squarespace site archive
 
 - The complete old site was captured before the move: **62 pages, 558
-  unique photos, 869 files, about 417 MB**, in one file:
-  **`squarespace-archive.zip`**.
-- **Master copy: Brian's Google Drive — Squarespace archive** (exact
-  folder link to be added once confirmed). A second copy is held in
-  Andrew's Muse project folder (`brian-website/archive/`).
+  unique photos, 869 files, about 417 MB**, in one zip file.
+- **Master copy: Brian's Google Drive** — the file
+  **"briandudkiewicz.com - Squarespace archive 2026-12-22.zip"**:
+  https://drive.google.com/file/d/1uA2_T2k7zkXLixAWnE0_p6xiPaSGMWIX/view?usp=drivesdk
+  A second copy, byte-identical (437,337,743 bytes), is held in
+  Andrew's Muse project folder (`brian-website/archive/squarespace-archive.zip`).
 - The admin's **Archive** section lists every archived page and photo
   count, marked "On the site" or "Archive only."
 - The archive is a **safety copy only** — nothing from it is published
