@@ -34,8 +34,7 @@
         "affiliation": { "@type": "Organization", "name": "The Talent House", "url": "https://www.talenthouse.ca/brian-dudkiewicz" },
         "sameAs": [
           "https://www.instagram.com/briandud1",
-          "https://www.talenthouse.ca/brian-dudkiewicz",
-          "https://thetalenthouse.sharepoint.com/Shared%20Documents/Forms/AllItems.aspx?id=%2FShared%20Documents%2FTalent%20House%20%2D%20Toronto%2FCLIENT%20MANAGEMENT%2FRESUMES%2FMen%2FDesigners%2FDudkiewicz%2C%20Brian%20%2D%20Set%20Designer%2Epdf&parent=%2FShared%20Documents%2FTalent%20House%20%2D%20Toronto%2FCLIENT%20MANAGEMENT%2FRESUMES%2FMen%2FDesigners&p=true&ga=1&share=cQoivvMuK4siSLXL9Z1a76U3EgUDHGEoWNLpcTNx1gS6e44pGw"
+          "https://www.talenthouse.ca/brian-dudkiewicz"
         ],
         "knowsAbout": ["Set design", "Scenic design", "Costume design", "Theatre design", "Opera design"]
       }
@@ -233,11 +232,15 @@
       .filters button small { font-weight: 400; margin-left: 0.25rem; font-size: 0.82rem; }
       .filters button:hover { color: var(--ink); }
       .filters button[aria-pressed="true"] { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
-      .grid { display: grid; gap: 2.4rem 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: clamp(1.8rem, 4vw, 2.8rem); }
+      .grid { display: grid; gap: 2.4rem 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: clamp(1.8rem, 4vw, 2.8rem); align-items: start; }
       @media (min-width: 1020px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-      .card { background: none; border: none; padding: 0; text-align: left; width: 100%; }
-      .card .ph { aspect-ratio: 3 / 2; overflow: hidden; background: var(--tile); }
-      .card .ph img { width: 100%; height: 100%; object-fit: cover; }
+      .card { background: none; border: none; padding: 0; text-align: left; width: 100%; display: flex; flex-direction: column; }
+      /* Every cover sits in the identical 3:2 frame, whatever shape the
+         original photograph is: the frame is fixed by aspect-ratio and the
+         image fills it absolutely, so no photograph can make its card
+         taller, shorter, or shift a row while it loads. */
+      .card .ph { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--tile); flex: none; width: 100%; }
+      .card .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.12; margin: 0.75rem 0 0; }
       .card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
       .card .co { color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; line-height: 1.45; }
@@ -247,10 +250,9 @@
       .tile-in .t-k { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
       .tile-in .t-t { display: block; font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.1; }
       .lb-tile {
-        background: var(--tile); position: relative;
-        aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; text-align: center;
+        background: var(--tile); position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center; text-align: center;
       }
-      @media (max-width: 700px) { .lb-tile { aspect-ratio: 4 / 3; } }
       .lb-tile .t-t { font-size: clamp(1.9rem, 5.5vw, 2.8rem); }
 
       /* ---------- Chronological index (Devlin: title, place, year) ---------- */
@@ -346,22 +348,61 @@
          production content ever hides underneath it. */
       .lb-head { z-index: 5; padding-top: env(safe-area-inset-top, 0px); }
       .lb-inner { max-width: 1060px; margin: 0 auto; padding: 0.4rem clamp(0.9rem, 4vw, 2rem) 3rem; }
-      .lb-top { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; margin-bottom: 0.9rem; }
+      .lb-top { display: flex; justify-content: space-between; align-items: center; gap: 0.2rem 1rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+      .lb-count { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .lb-top-actions { display: flex; align-items: center; gap: 0.25rem 1.1rem; margin-left: auto; flex-wrap: wrap; }
+      /* A little Next (and Prev) beside Close — same quiet text treatment,
+         a touch smaller, so stepping through a gallery never means
+         travelling down to the thumbnail strip. */
+      .lb-mini {
+        min-height: 2.75rem; padding: 0.4rem 0.1rem; border: none; background: none;
+        font-size: 0.88rem; font-weight: 500; color: var(--muted); white-space: nowrap;
+      }
+      .lb-mini:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
       .lb-close {
         min-height: 2.75rem; padding: 0.4rem 0.2rem; border: none; background: none;
         font-size: 0.95rem; font-weight: 600; color: var(--ink-soft);
         text-decoration: underline; text-underline-offset: 4px;
       }
       .lb-close:hover { color: var(--ink); }
-      /* The main photograph shows at its natural proportions — galleries
-         mix landscape and portrait shots, and nothing is cropped. */
-      .lb-img { width: 100%; height: auto; max-height: 82vh; object-fit: contain; background: var(--tile); }
+      /* The main photograph always fills the same even stage — 16:10 on
+         desktop, 4:3 on a phone — whatever shape the original is. The
+         photograph itself is never cropped: it is contained, centred, and
+         the stage's quiet tile tone fills any difference at the sides, so
+         portrait and landscape shots alike land in an identical frame and
+         the thumbnails and text below never jump around between photos. */
+      .lb-stage { position: relative; aspect-ratio: 16 / 10; background: var(--tile); overflow: hidden; }
+      @media (max-width: 700px) { .lb-stage { aspect-ratio: 4 / 3; } }
+      .lb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--tile); }
+      .lb-stage.has-gallery .lb-img { cursor: pointer; }
+      /* Quiet chevrons at the big photograph's edges: always faintly there
+         so a visitor can see the photograph itself is steppable, full
+         strength only on hover or focus — tactful, never a billboard. */
+      .lb-arrow {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+        width: 2.6rem; height: 2.6rem; border-radius: 50%; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: rgba(22, 21, 18, 0.38); color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.32); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        opacity: 0.72; transition: opacity 0.25s ease, background 0.25s ease;
+      }
+      .lb-stage:hover .lb-arrow, .lb-stage:focus-within .lb-arrow { opacity: 1; }
+      .lb-arrow:hover { background: rgba(22, 21, 18, 0.62); }
+      .lb-arrow:focus-visible { outline-color: #fff; opacity: 1; }
+      .lb-arrow svg { width: 1rem; height: 1rem; display: block; }
+      #lb-arrow-prev { left: 0.75rem; }
+      #lb-arrow-next { right: 0.75rem; }
+      @media (max-width: 700px) {
+        .lb-arrow { width: 2.4rem; height: 2.4rem; opacity: 0.88; }
+        #lb-arrow-prev { left: 0.55rem; }
+        #lb-arrow-next { right: 0.55rem; }
+      }
       /* Photo cluster: hero shot, detail shots beneath */
       .lb-thumbs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
-      .lb-thumbs button { padding: 0; border: none; background: none; flex: 0 0 calc((100% - 5 * 0.6rem) / 6); opacity: 0.55; }
+      .lb-thumbs button { position: relative; padding: 0; border: none; background: none; flex: 0 0 calc((100% - 5 * 0.6rem) / 6); aspect-ratio: 3 / 2; overflow: hidden; opacity: 0.55; }
       @media (max-width: 700px) { .lb-thumbs button { flex-basis: calc((100% - 3 * 0.6rem) / 4); } }
       .lb-thumbs button[aria-pressed="true"] { opacity: 1; box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 4px var(--ink); }
-      .lb-thumbs img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+      .lb-thumbs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .lb-photo { color: var(--muted); font-size: 0.86rem; margin-top: 0.6rem; }
       .lb-body { padding-top: 1.6rem; }
       .lb-body h3 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 5.5vw, 3.1rem); line-height: 1.02; margin: 0; }
@@ -570,7 +611,7 @@
             </div>
             <div class="row">
               <h3>Résumé</h3>
-              <a href="https://thetalenthouse.sharepoint.com/Shared%20Documents/Forms/AllItems.aspx?id=%2FShared%20Documents%2FTalent%20House%20%2D%20Toronto%2FCLIENT%20MANAGEMENT%2FRESUMES%2FMen%2FDesigners%2FDudkiewicz%2C%20Brian%20%2D%20Set%20Designer%2Epdf&amp;parent=%2FShared%20Documents%2FTalent%20House%20%2D%20Toronto%2FCLIENT%20MANAGEMENT%2FRESUMES%2FMen%2FDesigners&amp;p=true&amp;ga=1&amp;share=cQoivvMuK4siSLXL9Z1a76U3EgUDHGEoWNLpcTNx1gS6e44pGw" target="_blank" rel="noopener">Current résumé (PDF) — The Talent House</a>
+              <a href="https://www.talenthouse.ca/brian-dudkiewicz" target="_blank" rel="noopener">Résumé available on Brian&rsquo;s Talent House profile</a>
             </div>
             <div class="row">
               <h3>Agent profile</h3>
@@ -604,10 +645,23 @@
       </header>
       <div class="lb-inner">
         <div class="lb-top">
-          <button type="button" class="lb-close" id="lb-close">Close</button>
+          <span class="lb-count" id="lb-count" aria-live="polite"></span>
+          <div class="lb-top-actions">
+            <button type="button" class="lb-mini" id="lb-photo-prev" hidden>&lsaquo; Prev photo</button>
+            <button type="button" class="lb-mini" id="lb-photo-next" hidden>Next photo &rsaquo;</button>
+            <button type="button" class="lb-close" id="lb-close">Close</button>
+          </div>
         </div>
-        <img class="lb-img" id="lb-img" alt="Production photograph — set design by Brian Dudkiewicz" />
-        <div class="lb-tile" id="lb-tile" hidden><div class="tile-in"><span class="t-k" id="lb-tile-k"></span><span class="t-t" id="lb-tile-t"></span></div></div>
+        <div class="lb-stage" id="lb-stage">
+          <img class="lb-img" id="lb-img" alt="Production photograph — set design by Brian Dudkiewicz" />
+          <div class="lb-tile" id="lb-tile" hidden><div class="tile-in"><span class="t-k" id="lb-tile-k"></span><span class="t-t" id="lb-tile-t"></span></div></div>
+          <button type="button" class="lb-arrow" id="lb-arrow-prev" aria-label="Previous photo" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="lb-arrow" id="lb-arrow-next" aria-label="Next photo" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
         <div class="lb-thumbs" id="lb-thumbs" hidden></div>
         <p class="lb-photo" id="lb-photo"></p>
         <div class="lb-body">
@@ -1525,6 +1579,17 @@
       var lbPhoto = document.getElementById("lb-photo");
       var lbPrev = document.getElementById("lb-prev");
       var lbNext = document.getElementById("lb-next");
+      var lbStage = document.getElementById("lb-stage");
+      var lbCount = document.getElementById("lb-count");
+      var lbPhotoPrev = document.getElementById("lb-photo-prev");
+      var lbPhotoNext = document.getElementById("lb-photo-next");
+      var lbArrowPrev = document.getElementById("lb-arrow-prev");
+      var lbArrowNext = document.getElementById("lb-arrow-next");
+      /* Gallery state for the open production: which photographs it has,
+         which one is showing, and the thumb buttons that mirror it. */
+      var currentGallery = [];
+      var currentPhoto = 0;
+      var currentThumbBtns = [];
 
       function setLbImage(src, alt, thumbBtns, activeIdx) {
         lbImg.src = src; lbImg.alt = alt;
@@ -1532,31 +1597,63 @@
           thumbBtns.forEach(function (b, j) { b.setAttribute("aria-pressed", j === activeIdx ? "true" : "false"); });
         }
       }
+      /* Show one photograph of the current gallery: update the stage, the
+         thumb strip's pressed state, and the quiet counter by Close, then
+         quietly preload the neighbours so stepping feels instant. */
+      function showPhoto(j) {
+        if (!currentGallery.length) return;
+        currentPhoto = ((j % currentGallery.length) + currentGallery.length) % currentGallery.length;
+        var g = currentGallery[currentPhoto];
+        setLbImage(g.src, g.alt, currentThumbBtns, currentPhoto);
+        lbCount.textContent = "Photo " + (currentPhoto + 1) + " of " + currentGallery.length;
+        [currentPhoto + 1, currentPhoto - 1].forEach(function (n) {
+          var nb = currentGallery[((n % currentGallery.length) + currentGallery.length) % currentGallery.length];
+          if (nb && nb.src !== g.src) { var pre = new Image(); pre.src = nb.src; }
+        });
+      }
+      function stepPhoto(d) { showPhoto(currentPhoto + d); }
+      /* Photo stepping only exists where a production has more than one
+         photograph: the little Prev/Next beside Close, the chevrons on the
+         big photograph, and the counter all appear and hide together. */
+      function setPhotoNav(hasGallery) {
+        lbPhotoPrev.hidden = !hasGallery;
+        lbPhotoNext.hidden = !hasGallery;
+        lbArrowPrev.hidden = !hasGallery;
+        lbArrowNext.hidden = !hasGallery;
+        lbStage.classList.toggle("has-gallery", hasGallery);
+        if (!hasGallery) lbCount.textContent = "";
+        lbImg.title = hasGallery ? "Next photo" : "";
+      }
 
       function fillLightbox() {
         var p = visible[currentIndex];
         lbThumbs.innerHTML = "";
-        if (p.gallery && p.gallery.length > 1) {
+        currentGallery = (p.gallery && p.gallery.length > 1) ? p.gallery : [];
+        currentThumbBtns = [];
+        currentPhoto = 0;
+        if (currentGallery.length) {
           lbImg.style.display = ""; lbTile.hidden = true;
           lbThumbs.hidden = false;
-          var btns = [];
-          p.gallery.forEach(function (g, j) {
+          setPhotoNav(true);
+          currentGallery.forEach(function (g, j) {
             var b = document.createElement("button");
             b.type = "button";
             b.setAttribute("aria-label", "Photo " + (j + 1) + " of " + p.title);
             b.setAttribute("aria-pressed", j === 0 ? "true" : "false");
             var t = document.createElement("img"); t.src = thumbFor(g.src); t.alt = g.alt; t.loading = "lazy"; t.decoding = "async";
             b.appendChild(t);
-            b.addEventListener("click", function () { setLbImage(g.src, g.alt, btns, j); });
-            lbThumbs.appendChild(b); btns.push(b);
+            b.addEventListener("click", function () { showPhoto(j); });
+            lbThumbs.appendChild(b); currentThumbBtns.push(b);
           });
-          setLbImage(p.gallery[0].src, p.gallery[0].alt, btns, 0);
+          showPhoto(0);
         } else if (p.img) {
           lbThumbs.hidden = true;
+          setPhotoNav(false);
           lbTile.hidden = true; lbImg.style.display = "";
           lbImg.src = p.img; lbImg.alt = p.alt;
         } else {
           lbThumbs.hidden = true;
+          setPhotoNav(false);
           lbImg.style.display = "none"; lbImg.removeAttribute("src"); lbImg.alt = "";
           lbTileK.textContent = companyWithYear(p);
           lbTileT.textContent = p.title;
@@ -1728,6 +1825,16 @@
       document.getElementById("lb-close").addEventListener("click", closeLightbox);
       document.getElementById("lb-prev").addEventListener("click", function () { step(-1); });
       document.getElementById("lb-next").addEventListener("click", function () { step(1); });
+      /* Photo stepping: the little Prev/Next beside Close, the chevrons on
+         the big photograph's edges, and a click on the photograph itself
+         all walk the gallery — no trip down to the thumbnail squares
+         needed. The arrows and top buttons wrap around the gallery, like
+         the production stepping below. */
+      lbPhotoPrev.addEventListener("click", function () { stepPhoto(-1); });
+      lbPhotoNext.addEventListener("click", function () { stepPhoto(1); });
+      lbArrowPrev.addEventListener("click", function () { stepPhoto(-1); });
+      lbArrowNext.addEventListener("click", function () { stepPhoto(1); });
+      lbImg.addEventListener("click", function () { if (currentGallery.length) stepPhoto(1); });
       lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
 
       /* Route from the fragment: a production slug opens that production;
