@@ -435,6 +435,89 @@
       .lb-vthumb .lb-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 2.2rem; height: 2.2rem; border: 1.5px solid var(--brass); border-radius: 50%; background: rgba(0, 0, 0, 0.35); }
       .lb-vthumb .lb-play::after { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-style: solid; border-width: 0.42rem 0 0.42rem 0.7rem; border-color: transparent transparent transparent var(--brass); }
       .lb-vthumb .lb-vtag { position: absolute; left: 0; right: 0; bottom: 0.3rem; text-align: center; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; }
+      /* ---------- Video-forward production pages ----------
+         A production with a trailer — a YouTube embed, or a link-out like
+         Streetcar's Facebook video — gets the video-forward page: a Watch
+         trailer button up top, a 16:9 stage while the video plays, a play
+         badge on its grid card, and on desktop a two-column split (title
+         and credits left, video and gallery right). On a phone it gets a
+         sticky title bar, a full-bleed stage and a credits accordion.
+         Photo-only productions keep the original page, untouched. */
+      .lb-watch {
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        min-height: 2.75rem; padding: 0.4rem 0.1rem; border: none; background: none;
+        font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; cursor: pointer;
+      }
+      .lb-watch[hidden] { display: none; }
+      .lb-watch:hover { color: var(--ink); }
+      .lb-watch-play {
+        position: relative; flex: none; width: 1.9rem; height: 1.9rem;
+        border: 1.5px solid var(--brass); border-radius: 50%; background: rgba(0, 0, 0, 0.35);
+      }
+      .lb-watch-play::after {
+        content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+        border-style: solid; border-width: 0.36rem 0 0.36rem 0.6rem;
+        border-color: transparent transparent transparent var(--brass);
+      }
+      .lb-stage.video-on { aspect-ratio: 16 / 9; }
+      .card .ph .card-play {
+        position: absolute; right: 0.6rem; bottom: 0.6rem; width: 2rem; height: 2rem;
+        border: 1.5px solid var(--brass); border-radius: 50%; background: rgba(0, 0, 0, 0.35);
+      }
+      .card .ph .card-play::after {
+        content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+        border-style: solid; border-width: 0.38rem 0 0.38rem 0.62rem;
+        border-color: transparent transparent transparent var(--brass);
+      }
+      .lb-thumbs a.lb-vthumb {
+        position: relative; flex: 0 0 calc((100% - 5 * 0.6rem) / 6); aspect-ratio: 3 / 2;
+        overflow: hidden; opacity: 0.55; text-decoration: none;
+      }
+      @media (max-width: 700px) { .lb-thumbs a.lb-vthumb { flex-basis: calc((100% - 3 * 0.6rem) / 4); } }
+      .lb-thumbs a.lb-vthumb:hover, .lb-thumbs a.lb-vthumb:focus-visible { opacity: 1; }
+      .lb-thumbs a.lb-vthumb img { filter: brightness(0.6); }
+      .lb-mbar { display: none; }
+      .lb-credits-toggle { display: none; }
+      @media (min-width: 901px) {
+        .lightbox.has-video .lb-inner {
+          max-width: 1240px; display: grid; align-items: start;
+          grid-template-columns: minmax(290px, 5fr) 7fr; column-gap: 2.6rem;
+          grid-template-areas: "top top" "body stage" "body thumbs" "body photo";
+        }
+        .lightbox.has-video .lb-top { grid-area: top; }
+        .lightbox.has-video .lb-body { grid-area: body; padding-top: 0.35rem; }
+        .lightbox.has-video .lb-stage { grid-area: stage; }
+        .lightbox.has-video .lb-thumbs { grid-area: thumbs; }
+        .lightbox.has-video .lb-photo { grid-area: photo; }
+      }
+      @media (max-width: 700px) {
+        .lightbox.has-video .lb-mbar {
+          display: block; position: sticky; top: 0; z-index: 4;
+          margin: 0 calc(-1 * clamp(0.9rem, 4vw, 2rem)); padding: 0.55rem clamp(0.9rem, 4vw, 2rem);
+          background: var(--bg); border-bottom: 1px solid var(--line);
+          font-family: var(--serif); font-weight: 600; font-size: 1.05rem; line-height: 1.25;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .lightbox.has-video .lb-stage {
+          margin-left: calc(-1 * clamp(0.9rem, 4vw, 2rem));
+          margin-right: calc(-1 * clamp(0.9rem, 4vw, 2rem));
+        }
+        .lightbox.has-video .lb-credits { display: none; }
+        .lightbox.has-video .lb-credits.open { display: block; margin-top: 0; }
+        .lightbox.has-video .lb-credits-toggle {
+          display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+          width: 100%; min-height: 2.9rem; margin-top: 1.4rem; padding: 0.5rem 0.1rem;
+          border: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+          background: none; font-size: 0.97rem; font-weight: 600; color: var(--ink-soft);
+          text-align: left; cursor: pointer;
+        }
+        .lct-caret {
+          flex: none; width: 0.55rem; height: 0.55rem;
+          border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+          transform: rotate(45deg); transition: transform 0.2s ease;
+        }
+        .lb-credits-toggle[aria-expanded="true"] .lct-caret { transform: rotate(225deg); }
+      }
     </style>
   </head>
   <body>
@@ -651,12 +734,14 @@
       </header>
       <div class="lb-inner">
         <div class="lb-top">
+          <button type="button" class="lb-watch" id="lb-watch" hidden><span class="lb-watch-play" aria-hidden="true"></span>Watch trailer</button>
           <div class="lb-top-actions">
             <button type="button" class="lb-mini" id="lb-photo-prev">&lsaquo; Prev show</button>
             <button type="button" class="lb-mini" id="lb-photo-next">Next show &rsaquo;</button>
             <button type="button" class="lb-close" id="lb-close">Close</button>
           </div>
         </div>
+        <div class="lb-mbar" id="lb-mbar" aria-hidden="true"><span id="lb-mbar-title"></span></div>
         <div class="lb-stage" id="lb-stage">
           <img class="lb-img" id="lb-img" alt="Production photograph — set design by Brian Dudkiewicz" />
           <div class="lb-tile" id="lb-tile" hidden><div class="tile-in"><span class="t-k" id="lb-tile-k"></span><span class="t-t" id="lb-tile-t"></span></div></div>
@@ -673,6 +758,7 @@
           <h3 id="lb-title"></h3>
           <p class="byline" id="lb-byline"></p>
           <p class="company" id="lb-company"></p>
+          <button type="button" class="lb-credits-toggle" id="lb-credits-toggle" aria-expanded="false" aria-controls="lb-credits">Credits<span class="lct-caret" aria-hidden="true"></span></button>
           <dl class="lb-credits" id="lb-credits"></dl>
           <div id="lb-quotes-wrap" hidden>
             <h4 class="lb-quotes-head">On the set</h4>
@@ -732,6 +818,7 @@
           alt: "Photographs coming soon — Clue: On Stage",
           byline: "By Sandy Rustin · Based on the screenplay by Jonathan Lynn and the Hasbro board game",
           company: "The Segal Centre — Sylvan Adams Theatre, Montreal, 2025",
+          trailer: "https://www.youtube.com/watch?v=5sZ409GMkVs",
           credits: [["Director", "Lisa Rubin"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"], ["Lighting", "Sonoyo Nishikawa"], ["Sound", "Troy Slocum"], ["Fight Director", "Robert Montcalm"]], honours: ["META (Montreal English Theatre Awards) nomination — Outstanding Set Design"],
           photo: "",
           quotes: [
@@ -745,6 +832,7 @@
           alt: "Photographs coming soon — King James",
           byline: "By Rajiv Joseph",
           company: "Theatre Aquarius, Hamilton — in association with Alberta Theatre Projects, 2024",
+          trailer: "https://www.youtube.com/watch?v=b8vf6clyMdo",
           credits: [["Director", "Haysam Kadri"], ["Set, Props & Costumes", "Brian Dudkiewicz"], ["Lighting", "Louise Guinand"], ["Sound", "Maddie Bautista"]],
           photo: "Photography by Dahlia Katz",
           quotes: [
@@ -767,6 +855,7 @@
           alt: "A Streetcar Named Desire at the Citadel Theatre: the full set — the Kowalski apartment open inside the New Orleans tenement facade, spiral staircase at left, Stella and Blanche at the table; set design by Brian Dudkiewicz; photography by Nanc Price",
           byline: "By Tennessee Williams",
           company: "Citadel Theatre & Theatre Calgary — Shoctor Theatre, Edmonton, 2024 · Max Bell Theatre, Calgary, 2025",
+          trailer: "https://www.facebook.com/theatrecalgary/videos/1243981893353566/",
           credits: [["Director", "Daryl Cloran"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Jessica Oostergo"], ["Lighting", "Bonnie Beecher"], ["Sound & Composition", "Joelysa Pankanea"], ["Fight & Intimacy", "Morgan Yamada"]],
           photo: "Photos by Nanc Price for The Citadel Theatre, featuring the cast of A Streetcar Named Desire (2024). Produced in association with Theatre Calgary.",
           quotes: [
@@ -854,6 +943,7 @@
           alt: "Kinky Boots at Drayton Entertainment: the shoe factory floor in full production-number colour; set design by Brian Dudkiewicz; photography by Hilary Gauld Camilleri",
           byline: "By Cyndi Lauper & Harvey Fierstein",
           company: "Drayton Entertainment",
+          trailer: "https://www.youtube.com/watch?v=UbdozEv62qw",
           credits: [["Director & Choreographer", "David Connolly"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Ivan Brozic"], ["Lighting", "Kaileigh Krysztofiak"]],
           photo: "Photography by Hilary Gauld Camilleri",
           quotes: [
@@ -881,6 +971,7 @@
           alt: "Billy Elliot at Neptune Theatre, Halifax: the company in the miners’ hall on Brian Dudkiewicz’s two-level set; photography by Stoo Metz",
           byline: "Music by Elton John · Book & lyrics by Lee Hall",
           company: "Neptune Theatre — Fountain Hall, Halifax, 2023",
+          trailer: "https://www.youtube.com/watch?v=CbLmOmEYgko",
           credits: [["Director", "Jeremy Webb"], ["Choreographer", "Ray Hogg"], ["Music Director", "Paul De Gurse"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Lara De Bruijn"], ["Lighting", "Jess Lewis"], ["Projection", "Matt Downey"], ["Sound", "Jordan Palmer"]],
           photo: "Photography by Stoo Metz",
           quotes: [
@@ -1050,6 +1141,7 @@
           alt: "Photographs coming soon — Prayer for the French Republic",
           byline: "By Joshua Harmon · Canadian Premiere",
           company: "The Segal Centre — Sylvan Adams Theatre, Montreal, 2023",
+          trailer: "https://www.youtube.com/watch?v=NJgweiOOByI",
           credits: [["Director", "Lisa Rubin"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"]],
           honours: ["META (Montreal English Theatre Awards) nomination — Outstanding Set Design", "META (Montreal English Theatre Awards) nomination — Outstanding PACT Production"],
           photo: "",
@@ -1070,6 +1162,7 @@
           alt: "Controlled Damage at The Grand Theatre, London: the ensemble inside the neon-rod cube; set design by Brian Dudkiewicz; photography by Dahlia Katz",
           byline: "By Andrea Scott · Ontario Premiere",
           company: "The Grand Theatre — Spriet Stage, London, 2023",
+          trailer: "https://www.youtube.com/watch?v=wpNTLlihCm4",
           credits: [["Director", "Ray Hogg"], ["Assistant Directors", "Kaylee Harwood & Lennette Randall"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Ming Wong"], ["Lighting", "Jareth Li"], ["Projection", "VideoCompany"], ["Sound", "Richard Feren"]],
           photo: "Photography by Dahlia Katz",
           quotes: [
@@ -1090,6 +1183,7 @@
           ],
           byline: "Created by Keren Peles · Adapted by Akiva Romer-Segal · North American Premiere",
           company: "The Segal Centre — Sylvan Adams Theatre, Montreal, 2022",
+          trailer: "https://www.youtube.com/watch?v=S77531jnj3w",
           credits: [["Director", "Moshe Kepten"], ["Choreographer", "Sean Cheesman"], ["Musical Director", "Nick Burgess"], ["Set & Props", "Brian Dudkiewicz"], ["Costumes", "Louise Bourret"], ["Lighting", "Martin Sirois"], ["Sound", "Sylvin Sévigny"], ["Video", "VideoCompany"]],
           photo: "Photography by Leslie Schachter"
         },
@@ -1293,7 +1387,7 @@
           var card = document.createElement("button");
           card.type = "button";
           card.className = "card";
-          card.setAttribute("aria-label", p.title + " — " + companyWithYear(p) + ". View details.");
+          card.setAttribute("aria-label", p.title + " — " + companyWithYear(p) + ". View details." + (hasTrailer(p) ? " Includes a trailer." : ""));
           var ph = document.createElement("div"); ph.className = "ph";
           if (p.img) {
             var img = document.createElement("img");
@@ -1306,6 +1400,11 @@
             var tt = document.createElement("span"); tt.className = "t-t"; tt.textContent = p.title;
             tin.appendChild(tk); tin.appendChild(tt);
             ph.appendChild(tin);
+          }
+          if (hasTrailer(p)) {
+            var badge = document.createElement("span");
+            badge.className = "card-play"; badge.setAttribute("aria-hidden", "true");
+            ph.appendChild(badge);
           }
           var h = document.createElement("h3"); h.textContent = p.title;
           var co = document.createElement("div"); co.className = "co"; co.textContent = companyWithYear(p);
@@ -1594,6 +1693,23 @@
       var lbPhotoNext = document.getElementById("lb-photo-next");
       var lbArrowPrev = document.getElementById("lb-arrow-prev");
       var lbArrowNext = document.getElementById("lb-arrow-next");
+      var lbWatch = document.getElementById("lb-watch");
+      var lbMbarTitle = document.getElementById("lb-mbar-title");
+      var lbCreditsToggle = document.getElementById("lb-credits-toggle");
+      /* The Watch trailer button: a YouTube trailer plays in the stage; a
+         link-out trailer (Streetcar, on Facebook) opens in a new tab. */
+      function openTrailer() {
+        var p = visible[currentIndex];
+        if (!hasTrailer(p)) return;
+        if (trailerKind(p.trailer) === "linkout") { window.open(p.trailer, "_blank", "noopener"); return; }
+        showVideo();
+        lbStage.scrollIntoView({ block: "start" });
+      }
+      lbWatch.addEventListener("click", openTrailer);
+      lbCreditsToggle.addEventListener("click", function () {
+        var open = lbCredits.classList.toggle("open");
+        lbCreditsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
       /* Gallery state for the open production: which photographs it has,
          which one is showing, and the thumb buttons that mirror it. */
       var currentGallery = [];
@@ -1614,11 +1730,23 @@
         var m = String(url).match(/[?&]v=([\w-]{6,})/) || String(url).match(/youtu\.be\/([\w-]{6,})/);
         return m ? "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0" : null;
       }
+      /* A trailer's kind is decided by its URL alone — the baked-in data
+         and the Supabase adapter (video_url -> trailer) both feed through
+         here. A YouTube URL plays in the stage; a Facebook URL links out
+         (no embed); anything else is not treated as a trailer. */
+      function trailerKind(url) {
+        if (!url) return null;
+        if (trailerEmbed(url)) return "youtube";
+        if (/facebook\.com\//.test(String(url))) return "linkout";
+        return null;
+      }
+      function hasTrailer(p) { return !!(p && trailerKind(p.trailer)); }
       function showVideo() {
         var p = visible[currentIndex];
         var src = p && trailerEmbed(p.trailer);
         if (!src) return;
         videoMode = true;
+        lbStage.classList.add("video-on");
         lbVideoFrame.src = src;
         lbVideo.hidden = false;
         lbImg.style.visibility = "hidden";
@@ -1629,6 +1757,7 @@
       function hideVideo() {
         if (!videoMode && !lbVideoFrame.getAttribute("src")) { lbVideo.hidden = true; return; }
         videoMode = false;
+        lbStage.classList.remove("video-on");
         lbVideoFrame.removeAttribute("src");
         lbVideo.hidden = true;
         lbImg.style.visibility = "";
@@ -1637,16 +1766,25 @@
         setPhotoNav(currentGallery.length > 0);
       }
       function makeVideoTile(p) {
-        var b = document.createElement("button");
-        b.type = "button";
+        var b;
+        if (trailerKind(p.trailer) === "linkout") {
+          b = document.createElement("a");
+          b.href = p.trailer;
+          b.target = "_blank";
+          b.rel = "noopener";
+          b.setAttribute("aria-label", "Watch the trailer for " + p.title + " on Facebook (opens in a new tab)");
+        } else {
+          b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-label", "Watch the trailer for " + p.title);
+          b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", showVideo);
+        }
         b.className = "lb-vthumb";
-        b.setAttribute("aria-label", "Watch the trailer for " + p.title);
-        b.setAttribute("aria-pressed", "false");
         var t = document.createElement("img"); t.src = thumbFor(p.img); t.alt = ""; t.loading = "lazy"; t.decoding = "async";
         var play = document.createElement("span"); play.className = "lb-play"; play.setAttribute("aria-hidden", "true");
         var tag = document.createElement("span"); tag.className = "lb-vtag"; tag.textContent = "Trailer";
         b.appendChild(t); b.appendChild(play); b.appendChild(tag);
-        b.addEventListener("click", showVideo);
         return b;
       }
       function showPhoto(j) {
@@ -1675,6 +1813,11 @@
       function fillLightbox() {
         var p = visible[currentIndex];
         hideVideo();
+        lb.classList.toggle("has-video", hasTrailer(p));
+        lbWatch.hidden = !hasTrailer(p);
+        lbMbarTitle.textContent = p.title;
+        lbCredits.classList.remove("open");
+        lbCreditsToggle.setAttribute("aria-expanded", "false");
         currentVideoBtn = null;
         lbThumbs.innerHTML = "";
         currentGallery = (p.gallery && p.gallery.length > 1) ? p.gallery : [];
@@ -1684,7 +1827,7 @@
           lbImg.style.display = ""; lbTile.hidden = true;
           lbThumbs.hidden = false;
           setPhotoNav(true);
-          if (trailerEmbed(p.trailer)) { currentVideoBtn = makeVideoTile(p); lbThumbs.appendChild(currentVideoBtn); }
+          if (hasTrailer(p)) { currentVideoBtn = makeVideoTile(p); lbThumbs.appendChild(currentVideoBtn); }
           currentGallery.forEach(function (g, j) {
             var b = document.createElement("button");
             b.type = "button";
@@ -1701,7 +1844,7 @@
           setPhotoNav(false);
           lbTile.hidden = true; lbImg.style.display = "";
           lbImg.src = p.img; lbImg.alt = p.alt;
-          if (trailerEmbed(p.trailer)) {
+          if (hasTrailer(p)) {
             lbThumbs.hidden = false;
             currentVideoBtn = makeVideoTile(p);
             lbThumbs.appendChild(currentVideoBtn);
