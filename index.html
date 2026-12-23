@@ -491,6 +491,20 @@
           grid-template-areas: "top top" "body stage" "body watch" "body thumbs" "body photo";
         }
         .lightbox.has-video .lb-top { grid-area: top; }
+        /* The controls row keeps the photo page's measure. The wider
+           1240px inner would otherwise drag the right-aligned Prev /
+           Next / Close group (1240 - 1060) / 2 = 90px further right
+           than on a photo-only page, so stepping between the two
+           templates made the buttons jump sideways. The row takes the
+           standard 1060px inner's content width — 1060 minus its side
+           padding — and centres itself in the grid's top area, landing
+           the three controls on the exact pixels they occupy on a
+           photo page. Below 1060px of inner width the two templates
+           already coincide, and the 100% cap keeps it that way. */
+        .lightbox.has-video .lb-top {
+          width: min(calc(1060px - 2 * clamp(0.9rem, 4vw, 2rem)), 100%);
+          justify-self: center;
+        }
         .lightbox.has-video .lb-body { grid-area: body; padding-top: 0.35rem; }
         .lightbox.has-video .lb-stage { grid-area: stage; }
         .lightbox.has-video .lb-thumbs { grid-area: thumbs; }
@@ -1523,9 +1537,9 @@
       var INDEX = {
         canada: [
           ["Annie", "Set & Props Designer", "Citadel Theatre / Julie Tomaino", null, null, 2027],
+          ["Othello", "Set & Props Designer", "Stratford Festival / Haysam Kadri", "othello", "BroadwayWorld Toronto Award nomination — Best Scenic Design"],
           ["The History of the Jewish People…in 54 Minutes!", "Set, Props & Costume Designer", "Winnipeg Jewish Theatre / Steven Schipper", null, null, 2026],
           ["Fiddler on the Roof", "Set & Props Designer", "Winnipeg Jewish Theatre / Rainbow Stage / Dan Petrenko", null, null, 2026],
-          ["Othello", "Set & Props Designer", "Stratford Festival / Haysam Kadri", "othello", "BroadwayWorld Toronto Award nomination — Best Scenic Design"],
           ["Disney’s Frozen: The Broadway Musical", "Set & Props Designer", "Theatre Aquarius / Jeremy Webb", null, "BroadwayWorld Toronto Award nomination — Best Scenic Design", 2025],
           ["Casey and Diana", "Set, Props & Costume Designer", "YES Theatre / Robert McQueen", null, null, 2025],
           ["Clue: On Stage", "Set & Props Designer", "Segal Centre / Lisa Rubin", "clue", "META nomination — Outstanding Set Design"],
