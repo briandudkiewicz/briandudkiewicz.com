@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Admin — Brian Dudkiewicz</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  /* Shopify-admin (Polaris-like) pattern: dark top bar, light sidebar,
+     grey canvas, white cards, dark primary buttons. */
+  :root{
+    --bg:#f6f6f7; --surface:#ffffff; --ink:#202223; --ink-2:#6d7175; --ink-3:#8c9196;
+    --line:#dfe3e5; --line-2:#ebebeb; --dark:#1a1a1a; --green:#008060; --green-bg:#dff5ea;
+    --red:#d72c0d; --amber-bg:#fff5d7; --radius:8px;
+    --shadow:0 0 0 1px rgba(63,63,68,.05), 0 1px 3px rgba(63,63,68,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  /* Top bar */
+  .topbar{height:56px;background:var(--dark);color:#fff;display:flex;align-items:center;gap:16px;
+    padding:0 20px;position:sticky;top:0;z-index:20}
+  .topbar .logo{font-weight:600;font-size:15px;letter-spacing:.01em;white-space:nowrap}
+  .topbar .logo span{color:#a3a3a3;font-weight:400}
+  .topbar .spacer{flex:1}
+  .topbar .who{font-size:13px;color:#e3e3e3;display:flex;align-items:center;gap:10px}
+  .topbar button{background:#303030;color:#fff;border:1px solid #454545;border-radius:6px;
+    padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
+  .topbar button:hover{background:#454545}
+  /* Messages */
+  #msg{display:none;margin:16px 20px 0;padding:10px 14px;border-radius:var(--radius);font-size:13.5px}
+  #msg.ok{background:var(--green-bg);border:1px solid #95d8b9;color:#0b513e}
+  #msg.err{background:#fdeae6;border:1px solid #f3a08e;color:#7a1c05}
+  /* Layout: sidebar + content */
+  #app{display:none}
+  .layout{display:flex;align-items:flex-start;max-width:1280px;margin:0 auto}
+  .sidebar{width:232px;flex:0 0 232px;position:sticky;top:56px;height:calc(100vh - 56px);
+    padding:16px 8px;border-right:1px solid var(--line-2)}
+  .sidebar nav a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:6px;
+    text-decoration:none;font-size:14px;color:var(--ink);margin-bottom:2px}
+  .sidebar nav a:hover{background:#ebebeb}
+  .sidebar nav a svg{width:18px;height:18px;flex:0 0 18px;color:var(--ink-2)}
+  .sidebar .side-note{margin:18px 10px 0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+  .content{flex:1;min-width:0;padding:20px 24px 60px}
+  .page-head{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+  .page-head h1{font-size:20px;font-weight:600;margin:0}
+  .page-head .spacer{flex:1}
+  @media(max-width:860px){
+    .layout{flex-direction:column}
+    .sidebar{width:100%;flex:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line-2)}
+    .content{padding:16px}
+  }
+  /* Cards */
+  .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:20px;margin-bottom:20px}
+  .card h2{font-size:16px;font-weight:600;margin:0 0 4px}
+  .card h3{font-size:14px;font-weight:600;margin:22px 0 2px;padding-top:18px;border-top:1px solid var(--line-2)}
+  .card .sub{color:var(--ink-2);font-size:13px;margin:0 0 8px}
+  /* Fields */
+  label{display:block;font-size:13px;font-weight:500;color:var(--ink);margin:14px 0 4px}
+  label:first-of-type{margin-top:8px}
+  input,textarea,select{width:100%;padding:8px 12px;border:1px solid #aeb4b9;border-radius:6px;
+    font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--dark);outline-offset:0;border-color:var(--dark)}
+  textarea{min-height:84px;resize:vertical}
+  textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  small{color:var(--ink-2);font-size:12.5px}
+  .check{display:flex;gap:8px;align-items:flex-start;margin-top:16px;font-size:14px}
+  .check input{width:auto;margin-top:3px}
+  /* Buttons */
+  button.btn{background:var(--dark);color:#fff;border:1px solid var(--dark);border-radius:6px;
+    padding:8px 16px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;
+    box-shadow:0 1px 0 rgba(0,0,0,.05)}
+  button.btn:hover{background:#303030}
+  button.btn.ghost{background:#fff;color:var(--ink);border-color:#babfc3;font-weight:400}
+  button.btn.ghost:hover{background:#f6f6f7}
+  button.btn.danger{background:#fff;color:var(--red);border-color:#e3b3a9;font-weight:500}
+  button.btn.danger:hover{background:#fff3f0}
+  button.mini{background:#fff;border:1px solid #babfc3;border-radius:6px;padding:4px 10px;
+    cursor:pointer;font:inherit;font-size:12.5px}
+  button.mini:hover{background:#f6f6f7}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  /* Productions list view */
+  .list-tools{display:flex;gap:10px;align-items:center;margin:12px 0 4px}
+  .list-tools input{flex:1}
+  .prod{display:flex;gap:14px;align-items:center;padding:12px 8px;border-top:1px solid var(--line-2);
+    cursor:pointer;border-radius:4px}
+  .prod:first-of-type{border-top:0}
+  .prod:hover{background:#fafbfb}
+  .prod .thumb{width:64px;height:44px;flex:0 0 64px;border-radius:6px;object-fit:cover;
+    background:#ebebeb;border:1px solid var(--line-2)}
+  .prod .thumb-none{width:64px;height:44px;flex:0 0 64px;border-radius:6px;background:#ebebeb;
+    border:1px solid var(--line-2)}
+  .prod .meta{min-width:0}
+  .prod .meta strong{font-weight:600}
+  .prod .meta small{display:block;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badges{margin-left:auto;flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .badge{font-size:12px;border-radius:6px;padding:2px 8px;background:#ebebeb;color:var(--ink);white-space:nowrap}
+  .badge.pub{background:var(--green-bg);color:#0b513e}
+  .badge.draft{background:var(--amber-bg);color:#6b4e00}
+  .badge.arch{background:#ebebeb;color:var(--ink-2)}
+  /* Images grid */
+  .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+  .img{border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .img img{width:100%;height:96px;object-fit:cover;display:block;background:#ebebeb}
+  .img .cap{padding:8px;font-size:12.5px;color:var(--ink-2)}
+  .img .cap .main-flag{color:#0b513e;font-weight:600}
+  .img .cap button{margin:6px 4px 0 0}
+  /* Quotes */
+  .quote-item{border-top:1px solid var(--line-2);padding:10px 0;font-size:14px}
+  .quote-item:first-of-type{border-top:0}
+  .quote-item small{color:var(--ink-2)}
+  .quote-item button{float:right}
+  /* Login */
+  #login{display:none;max-width:400px;margin:64px auto}
+  #login .card{padding:28px}
+  #login h2{font-size:18px;margin:0 0 6px}
+  #login p{color:var(--ink-2);font-size:13.5px;margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Brian Dudkiewicz <span>· Site Admin</span></div>
+  <div class="spacer"></div>
+  <span class="who" id="who"></span>
+</header>
+<div id="msg"></div>
+
+<section id="login">
+  <div class="card">
+    <h2>Sign in</h2>
+    <p>Enter your email and we’ll send you a sign-in link. No password needed.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+    <div class="btn-row"><button class="btn" id="sendLink">Email me a sign-in link</button></div>
+  </div>
+</section>
+
+<main id="app">
+  <div class="layout">
+    <aside class="sidebar">
+      <nav>
+        <a href="#productions-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+          Productions</a>
+        <a href="#about-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          About</a>
+        <a href="#quotes-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>
+          Press quotes</a>
+        <a href="/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M20 4L11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+          View site</a>
+      </nav>
+      <p class="side-note">Changes save straight to the live site’s database. The public site reads from it and keeps its built-in copy as a fallback.</p>
+    </aside>
+
+    <div class="content">
+      <div class="page-head">
+        <h1>Productions</h1>
+        <div class="spacer"></div>
+        <button class="btn" id="newProd">+ New production</button>
+      </div>
+
+      <div class="card" id="productions-card">
+        <div class="list-tools">
+          <input id="filter" placeholder="Filter productions…">
+        </div>
+        <div id="list"></div>
+      </div>
+
+      <div class="card" id="editorCard" style="display:none">
+        <h2 id="editorTitle">Production</h2>
+        <label for="f_title">Title</label><input id="f_title">
+        <div class="row">
+          <div><label for="f_slug">Slug (URL)</label><input id="f_slug"></div>
+          <div><label for="f_status">Status</label><select id="f_status">
+            <option value="draft">Draft</option><option value="published">Published</option>
+            <option value="archived">Archived</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="f_company">Company / Theatre</label><input id="f_company"></div>
+          <div><label for="f_venue">Venue</label><input id="f_venue"></div>
+        </div>
+        <div class="row">
+          <div><label for="f_city">City</label><input id="f_city"></div>
+          <div><label for="f_year">Year</label><input id="f_year" type="number"></div>
+        </div>
+        <div class="row">
+          <div><label for="f_director">Director</label><input id="f_director"></div>
+          <div><label for="f_category">Category</label><input id="f_category"></div>
+        </div>
+        <label for="f_description">Description</label><textarea id="f_description"></textarea>
+        <label for="f_credits">Credits (JSON — a list of [label, name] pairs)</label>
+        <textarea id="f_credits" class="mono" placeholder='[["Director", "…"], ["Set &amp; Props", "Brian Dudkiewicz"], ["Sound", "…"]]'></textarea>
+        <label for="f_video_url">Video URL</label><input id="f_video_url">
+        <label for="f_main_image_url">Main image URL</label><input id="f_main_image_url">
+
+        <h3>Selected Works</h3>
+        <div class="check"><input type="checkbox" id="f_in_selected_works">
+          <span>In Selected Works</span></div>
+        <label for="f_selected_order">Selected Works order</label><input id="f_selected_order" type="number">
+
+        <h3>Homepage</h3>
+        <label for="f_homepage_slot">Homepage slot</label>
+        <select id="f_homepage_slot">
+          <option value="">Not on homepage</option><option value="1">1</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        </select>
+        <small>Choosing a slot bumps out whoever held it.</small>
+        <div class="row">
+          <div><label for="f_homepage_show">Homepage show</label><input id="f_homepage_show"></div>
+          <div><label for="f_homepage_theatre">Homepage theatre</label><input id="f_homepage_theatre"></div>
+        </div>
+        <div class="row">
+          <div><label for="f_homepage_year">Homepage year</label><input id="f_homepage_year"></div>
+          <div><label for="f_homepage_credit">Homepage credit</label><input id="f_homepage_credit"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="saveProd">Save production</button>
+          <button class="btn danger" id="deleteProd">Delete</button>
+        </div>
+
+        <h3>Images</h3>
+        <div class="imgs" id="images"></div>
+        <label for="upload">Upload new image</label>
+        <input id="upload" type="file" accept="image/*">
+        <div class="check"><input type="checkbox" id="optimize" checked>
+          <span>Optimize photo on upload (resize to max 2400px, compress) — recommended</span></div>
+        <small id="optInfo"></small>
+        <label for="imgUrl">…or add by URL</label>
+        <div class="row"><input id="imgUrl" placeholder="https://…">
+        <button class="btn ghost" id="addImgUrl" type="button">Add image</button></div>
+        <div class="row">
+          <div><label for="imgCaption">Caption for new image</label><input id="imgCaption"></div>
+          <div><label for="imgCredit">Credit for new image</label><input id="imgCredit"></div>
+        </div>
+      </div>
+      <div class="card" id="emptyCard"><p class="sub" style="margin:0">Pick a production above, or create a new one.</p></div>
+
+      <div class="card" id="about-card">
+        <h2>About</h2>
+        <label for="about">About text (one box)</label>
+        <textarea id="about" style="min-height:160px"></textarea>
+        <div class="btn-row"><button class="btn" id="saveAbout">Save About</button></div>
+      </div>
+
+      <div class="card" id="quotes-card">
+        <h2 id="quotesTitle">Press quotes</h2>
+        <p class="sub" id="quotesSub">Showing quotes for every production. Open a production to manage just its quotes.</p>
+        <div id="quotes"></div>
+        <label for="qText">Quote</label><textarea id="qText"></textarea>
+        <div class="row"><div><label for="qSource">Source</label><input id="qSource"></div>
+        <div><label for="qUrl">Link</label><input id="qUrl"></div></div>
+        <div class="btn-row"><button class="btn" id="addQuote">Add quote</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://frhrguxrhbbeqiikmvha.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_1C--Gz-DHd5d98fVtYy5Tg_jckkZ257";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+let productions = [], current = null;
+
+function msg(text, ok=true){ const m=$("msg"); m.textContent=text; m.className=ok?"ok":"err"; m.style.display="block";
+  setTimeout(()=>m.style.display="none", 5000); }
+/* Same slug rules as the public site: accents folded, apostrophes dropped. */
+const slugify = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/['’]/g,"").trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+async function init(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if(!session){ $("login").style.display="block"; return; }
+  $("who").innerHTML = session.user.email + ' <button onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>';
+  $("app").style.display="block";
+  await Promise.all([loadProductions(), loadAbout(), loadQuotes()]);
+}
+$("sendLink").onclick = async () => {
+  const email = $("email").value.trim(); if(!email) return msg("Enter your email", false);
+  const { error } = await sb.auth.signInWithOtp({ email,
+    options:{ emailRedirectTo: location.origin + location.pathname } });
+  msg(error ? error.message : "Check your email for the sign-in link.", !error);
+};
+
+async function loadProductions(){
+  const { data, error } = await sb.from("productions").select("*")
+    .order("in_selected_works",{ascending:false}).order("selected_order").order("year",{ascending:false});
+  if(error) return msg(error.message,false);
+  productions = data; renderList();
+}
+function renderList(){
+  const q = $("filter").value.toLowerCase();
+  $("list").innerHTML = productions.filter(p=>p.title.toLowerCase().includes(q)).map(p=>`
+    <div class="prod" onclick="openProd('${p.id}')">
+    ${p.main_image_url?`<img class="thumb" src="${p.main_image_url}" alt="">`:`<span class="thumb-none"></span>`}
+    <span class="meta"><strong>${p.title}</strong>
+    <small>${p.company||""}${p.year?" · "+p.year:""}</small></span>
+    <span class="badges">
+    ${p.homepage_slot?`<span class="badge">Home ${p.homepage_slot}</span>`:""}
+    ${p.in_selected_works?`<span class="badge">Selected #${p.selected_order??""}</span>`:""}
+    <span class="badge ${p.status==="published"?"pub":p.status==="draft"?"draft":"arch"}">${p.status}</span>
+    </span></div>`).join("") || `<p class="sub">No productions yet.</p>`;
+}
+$("filter").oninput = renderList;
+$("newProd").onclick = () => openProd(null);
+
+const FIELDS = ["title","slug","status","company","venue","city","year","director","category",
+  "description","video_url","main_image_url","selected_order",
+  "homepage_show","homepage_theatre","homepage_year","homepage_credit"];
+function openProd(id){
+  current = productions.find(p=>p.id===id) || null;
+  $("editorCard").style.display="block"; $("emptyCard").style.display="none";
+  $("editorTitle").textContent = current ? current.title : "New production";
+  FIELDS.forEach(f=> $("f_"+f).value = current?.[f] ?? "");
+  $("f_status").value = current?.status || "draft";
+  $("f_credits").value = current ? JSON.stringify(current.credits||[],null,2) : "[]";
+  $("f_in_selected_works").checked = !!current?.in_selected_works;
+  $("f_homepage_slot").value = current?.homepage_slot ?? "";
+  // Prefill homepage caption from production fields when blank
+  if(current){
+    if(!$("f_homepage_show").value) $("f_homepage_show").value = current.title||"";
+    if(!$("f_homepage_theatre").value) $("f_homepage_theatre").value = current.company||"";
+    if(!$("f_homepage_year").value) $("f_homepage_year").value = current.year||"";
+  }
+  loadImages();
+  loadQuotes();
+  $("editorCard").scrollIntoView({behavior:"smooth", block:"start"});
+}
+window.openProd = openProd;
+
+$("saveProd").onclick = async () => {
+  const row = {};
+  FIELDS.forEach(f=>{ const v=$("f_"+f).value.trim(); row[f]= v===""?null:v; });
+  row.title = $("f_title").value.trim();
+  if(!row.title) return msg("Title is required",false);
+  row.slug = row.slug || slugify(row.title);
+  row.year = row.year ? parseInt(row.year) : null;
+  row.homepage_year = row.homepage_year ? parseInt(row.homepage_year) : null;
+  row.selected_order = row.selected_order ? parseInt(row.selected_order) : null;
+  row.in_selected_works = $("f_in_selected_works").checked;
+  try{ row.credits = JSON.parse($("f_credits").value||"[]"); }
+  catch(e){ return msg("Credits must be valid JSON",false); }
+  if(!Array.isArray(row.credits))
+    return msg("Credits must be a JSON list of [label, name] pairs",false);
+  const slot = $("f_homepage_slot").value ? parseInt($("f_homepage_slot").value) : null;
+
+  let res = current
+    ? await sb.from("productions").update(row).eq("id",current.id).select().single()
+    : await sb.from("productions").insert(row).select().single();
+  if(res.error) return msg(res.error.message,false);
+  current = res.data;
+  const rpc = await sb.rpc("assign_homepage_slot",
+    { p_production_id: current.id, p_slot: slot });
+  if(rpc.error) return msg(rpc.error.message,false);
+  msg("Saved."); await loadProductions(); openProd(current.id);
+};
+$("deleteProd").onclick = async () => {
+  if(!current || !confirm("Delete "+current.title+"?")) return;
+  const { error } = await sb.from("productions").delete().eq("id",current.id);
+  if(error) return msg(error.message,false);
+  current=null; $("editorCard").style.display="none"; $("emptyCard").style.display="block";
+  msg("Deleted."); loadProductions(); loadQuotes();
+};
+
+async function loadImages(){
+  if(!current){ $("images").innerHTML="<small>Save the production first, then add images.</small>"; return; }
+  const { data, error } = await sb.from("production_images").select("*")
+    .eq("production_id",current.id).order("sort_order");
+  if(error) return msg(error.message,false);
+  $("images").innerHTML = data.map(im=>`
+    <div class="img"><img src="${im.url}" alt="">
+    <div class="cap">${im.is_main?'<span class="main-flag">★ Main</span><br>':""}${im.caption||""}<br><small>${im.credit||""}</small><br>
+    <button class="mini" onclick="setMain('${im.id}','${im.url}')">Main</button>
+    <button class="mini" onclick="delImg('${im.id}')">Delete</button></div></div>`).join("")
+    || "<small>No images yet.</small>";
+}
+window.setMain = async (id,url) => {
+  await sb.from("production_images").update({is_main:false}).eq("production_id",current.id);
+  await sb.from("production_images").update({is_main:true}).eq("id",id);
+  await sb.from("productions").update({main_image_url:url}).eq("id",current.id);
+  $("f_main_image_url").value=url; msg("Main image set."); loadImages();
+};
+window.delImg = async id => {
+  if(!confirm("Delete this image?")) return;
+  const { error } = await sb.from("production_images").delete().eq("id",id);
+  if(error) return msg(error.message,false);
+  loadImages();
+};
+async function addImage(url, storagePath){
+  const { error } = await sb.from("production_images").insert({
+    production_id: current.id, url, storage_path: storagePath||null,
+    caption: $("imgCaption").value||null, credit: $("imgCredit").value||null,
+    homepage_show: $("f_homepage_show").value||null,
+    homepage_theatre: $("f_homepage_theatre").value||null,
+    homepage_year: $("f_homepage_year").value||null,
+    homepage_credit: $("f_homepage_credit").value||null });
+  if(error) return msg(error.message,false);
+  msg("Image added."); loadImages();
+}
+$("addImgUrl").onclick = () => { if(!current) return msg("Save production first",false);
+  const u=$("imgUrl").value.trim(); if(u) addImage(u); };
+async function optimizeImage(file, maxDim=2400, quality=0.82){
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, maxDim / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width*scale), h = Math.round(bmp.height*scale);
+  const canvas = document.createElement("canvas"); canvas.width=w; canvas.height=h;
+  canvas.getContext("2d").drawImage(bmp,0,0,w,h);
+  const blob = await new Promise(r=>canvas.toBlob(r,"image/jpeg",quality));
+  return { blob, w, h };
+}
+$("upload").onchange = async e => {
+  if(!current) return msg("Save production first",false);
+  const file = e.target.files[0]; if(!file) return;
+  let toUpload = file, name = file.name.replace(/\s+/g,"-");
+  if($("optimize").checked){
+    try{
+      const { blob, w, h } = await optimizeImage(file);
+      if(blob && blob.size < file.size){
+        toUpload = blob; name = name.replace(/\.[^.]+$/,"") + ".jpg";
+        $("optInfo").textContent =
+          `Optimized: ${(file.size/1048576).toFixed(1)} MB → ${(blob.size/1048576).toFixed(2)} MB (${w}×${h}px)`;
+      } else $("optInfo").textContent = "Already small — uploaded as-is.";
+    }catch(err){ $("optInfo").textContent = "Could not optimize; uploading original."; }
+  }
+  const path = current.slug + "/" + Date.now() + "-" + name;
+  const up = await sb.storage.from("production-images")
+    .upload(path, toUpload, { contentType: toUpload.type || "image/jpeg" });
+  if(up.error) return msg(up.error.message,false);
+  const { data } = sb.storage.from("production-images").getPublicUrl(path);
+  addImage(data.publicUrl, path);
+};
+
+async function loadAbout(){
+  const { data } = await sb.from("site_content").select("*").eq("key","about").single();
+  $("about").value = data?.value || "";
+}
+$("saveAbout").onclick = async () => {
+  const { error } = await sb.from("site_content")
+    .upsert({ key:"about", value:$("about").value });
+  msg(error ? error.message : "About saved.", !error);
+};
+
+async function loadQuotes(){
+  let query = sb.from("press_quotes").select("*").order("sort_order");
+  if(current) query = query.eq("production_id", current.id);
+  const { data } = await query;
+  $("quotesTitle").textContent = current ? "Press quotes — " + current.title : "Press quotes";
+  $("quotesSub").textContent = current
+    ? "Showing quotes for this production only."
+    : "Showing quotes for every production. Open a production to manage just its quotes.";
+  $("quotes").innerHTML = (data||[]).map(q=>`<div class="quote-item">
+    <button class="mini" onclick="delQuote('${q.id}')">Delete</button>
+    “${q.quote}”<br><small>${q.source||""}</small></div>`).join("")
+    || `<p class="sub">No quotes${current?" for this production":""} yet.</p>`;
+}
+window.delQuote = async id => { await sb.from("press_quotes").delete().eq("id",id); loadQuotes(); };
+$("addQuote").onclick = async () => {
+  const { error } = await sb.from("press_quotes").insert({
+    quote:$("qText").value, source:$("qSource").value||null, url:$("qUrl").value||null,
+    production_id: current?.id || null });
+  if(error) return msg(error.message,false);
+  $("qText").value=$("qSource").value=$("qUrl").value=""; loadQuotes();
+};
+
+sb.auth.onAuthStateChange(()=>init());
+init();
+</script>
+</body>
+</html>
