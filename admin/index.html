@@ -49,23 +49,43 @@
   .page-head h1{font-size:20px;font-weight:600;margin:0}
   .page-head .spacer{flex:1}
   @media(max-width:860px){
-    .layout{flex-direction:column}
+    /* Column layout must stretch: with the base align-items:flex-start the
+       content column sized to its widest child's max-content (885px on a
+       390px phone) and every view panned sideways. */
+    .layout{flex-direction:column;align-items:stretch}
     .sidebar{width:100%;flex:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line-2);
       padding:10px 8px 12px}
     .content{padding:16px}
-    /* On phones the sidebar nav becomes a tab bar across the top: one
-       horizontally scrollable row, the current section's tab filled. */
-    .sidebar nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;
-      -webkit-overflow-scrolling:touch;scrollbar-width:none}
-    .sidebar nav::-webkit-scrollbar{display:none}
-    .sidebar nav a{flex:0 0 auto;margin-bottom:0;white-space:nowrap;padding:7px 12px}
+    /* On phones the sidebar nav becomes a tab bar across the top: all
+       eight sections in a 4 x 2 grid, icon over label, current tab filled.
+       (The old scrolling row hid half the sections with no cue.) */
+    .sidebar nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    .sidebar nav a{flex-direction:column;justify-content:center;gap:3px;margin-bottom:0;
+      padding:8px 2px 7px;font-size:12px;line-height:1.15;text-align:center;min-height:52px}
+    .sidebar nav a svg{width:20px;height:20px}
     .sidebar nav a.active{background:#e3e3e6;font-weight:600}
+    .sidebar .side-note{display:none}
+    /* Nav taps scroll cards into view; leave room for the sticky top bar. */
+    .card{scroll-margin-top:68px}
+    /* Editor top row: Back + badges on the first row, Prev / Next sharing
+       a full-width second row instead of squeezing into one line. */
+    .editor-top{flex-wrap:wrap;row-gap:8px}
+    #prodNav{flex:1 1 100%;order:3}
+    #prodNav .btn{flex:1 1 0;min-width:0;max-width:none}
+    #backToList{white-space:nowrap}
+    #edBadges{margin-left:auto}
+    .guide,.status-table{overflow-wrap:anywhere}
+    .recent-row .rp{min-width:0}
   }
   @media(max-width:640px){
     /* Top bar on phones: title + Sign out only — the email is hidden so
        nothing clips, fades or wraps out of the bar. */
     .topbar{padding:0 12px;gap:10px}
     .topbar .who-email{display:none}
+    /* Photo tile buttons: thumb-sized. (The grid columns, the status
+       table stack, the stats toggle and the login margins are fixed at
+       the end of the stylesheet, where those overrides win the cascade.) */
+    .img .cap button{min-height:36px;padding:6px 12px}
   }
   /* Cards */
   .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);
@@ -205,6 +225,43 @@
   .recent-row .rt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
   .recent-row .rp{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .recent-row .rw{color:var(--ink-2);white-space:nowrap;font-size:13px}
+  /* Phone overrides that compete with component rules above: same
+     specificity, so they must come last in the stylesheet to win. */
+  @media(max-width:860px){
+    /* 16px fields stop iOS Safari auto-zooming on focus (and leaving the
+       page shifted afterwards). */
+    input,textarea,select{font-size:16px}
+    /* Prev/Next bar may shrink below its buttons' full text width. */
+    #prodNav{min-width:0}
+    #prodNav .btn{max-width:none}
+    /* List rows: badges wrap under the title block when they can't fit
+       beside it (a four-badge row is ~300px on its own), and the badge
+       strip itself may shrink and wrap internally rather than stick out
+       of the row. */
+    .prod{flex-wrap:wrap}
+    .badges{flex:0 1 auto;max-width:100%}
+    /* Zero basis keeps the title block on the thumbnail's line (its
+       nowrap company line makes its content size enormous, which would
+       otherwise push the whole block onto its own line before shrinking). */
+    .prod .meta{flex:1 1 0%}
+  }
+  @media(max-width:640px){
+    /* Photo grid: exactly two per row (auto-fill drops to one column
+       under ~325px of card width). */
+    .imgs{grid-template-columns:repeat(2,1fr)}
+    /* Status table stacks: section label on its own line over its value,
+       one divider per row. */
+    .status-table tr{border-top:1px solid var(--line-2)}
+    .status-table tr:first-child{border-top:0}
+    .status-table td{display:block;width:auto;padding:2px 6px 10px;border-top:0}
+    .status-table td:first-child{width:auto;padding:12px 6px 0}
+    .status-table tr:first-child td:first-child{padding-top:2px}
+    /* Stats range toggle: four even one-line segments across the width. */
+    .stat-range{display:flex;width:100%}
+    .stat-range button{flex:1;padding:5px 4px;white-space:nowrap}
+    /* Login card breathes instead of touching the screen edges. */
+    #login{margin:24px 12px}
+  }
 </style>
 </head>
 <body>
