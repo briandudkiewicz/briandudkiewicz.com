@@ -119,7 +119,7 @@ _Last updated: December 23, 2026._
   email + password. Only the two email addresses above can get in.
   - Supabase's built-in email sending is rate-limited, so if sign-in
     links stop arriving during heavy testing, use the password sign-in.
-  - **Set password** (in the sidebar, under Account): after signing in
+  - **Set password** (Account, in the sidebar menu): after signing in
     by magic link, you can set or change your own password there.
 - **What it edits:** productions, photos, the homepage slots, the
   About text, and press quotes. The **homepage line** — the short line
@@ -267,8 +267,8 @@ should ever be added to it.**
    the user (tick "auto confirm" so no email is needed). The email
    address must be one of the two allowed addresses, or the database
    will still refuse writes.
-4. Or: sign in to the admin by magic link and use **Set password** in
-   the sidebar.
+4. Or: sign in to the admin by magic link and use **Set password** on
+   the Account page.
 
 ### The site is down — check in this order
 

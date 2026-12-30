@@ -25,9 +25,10 @@
   .topbar .logo{font-weight:600;font-size:15px;letter-spacing:.01em;white-space:nowrap}
   .topbar .logo span{color:#a3a3a3;font-weight:400}
   .topbar .spacer{flex:1}
-  .topbar .who{font-size:13px;color:#e3e3e3;display:flex;align-items:center;gap:10px}
+  .topbar .who{font-size:13px;color:#e3e3e3;display:flex;align-items:center;gap:10px;min-width:0}
+  .topbar .who-email{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .topbar button{background:#303030;color:#fff;border:1px solid #454545;border-radius:6px;
-    padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
+    padding:5px 10px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap;flex:0 0 auto}
   .topbar button:hover{background:#454545}
   /* Messages */
   #msg{display:none;margin:16px 20px 0;padding:10px 14px;border-radius:var(--radius);font-size:13.5px}
@@ -43,17 +44,28 @@
   .sidebar nav a:hover{background:#ebebeb}
   .sidebar nav a svg{width:18px;height:18px;flex:0 0 18px;color:var(--ink-2)}
   .sidebar .side-note{margin:18px 10px 0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
-  .sidebar .side-acct{margin:22px 10px 0;padding-top:16px;border-top:1px solid var(--line-2)}
-  .sidebar .side-acct h3{font-size:13px;font-weight:600;margin:0 0 2px}
-  .sidebar .side-acct label{margin-top:10px}
   .content{flex:1;min-width:0;padding:20px 24px 60px}
   .page-head{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
   .page-head h1{font-size:20px;font-weight:600;margin:0}
   .page-head .spacer{flex:1}
   @media(max-width:860px){
     .layout{flex-direction:column}
-    .sidebar{width:100%;flex:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line-2)}
+    .sidebar{width:100%;flex:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line-2);
+      padding:10px 8px 12px}
     .content{padding:16px}
+    /* On phones the sidebar nav becomes a tab bar across the top: one
+       horizontally scrollable row, the current section's tab filled. */
+    .sidebar nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .sidebar nav::-webkit-scrollbar{display:none}
+    .sidebar nav a{flex:0 0 auto;margin-bottom:0;white-space:nowrap;padding:7px 12px}
+    .sidebar nav a.active{background:#e3e3e6;font-weight:600}
+  }
+  @media(max-width:640px){
+    /* Top bar on phones: title + Sign out only — the email is hidden so
+       nothing clips, fades or wraps out of the bar. */
+    .topbar{padding:0 12px;gap:10px}
+    .topbar .who-email{display:none}
   }
   /* Cards */
   .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);
@@ -241,19 +253,14 @@
         <a href="#archive-card" class="nav-list" data-target="archive-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>
           Archive</a>
+        <a href="#" id="navAccount">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Account</a>
         <a href="/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M20 4L11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
           View site</a>
       </nav>
       <p class="side-note">Changes save straight to the live site’s database. The public site reads from it and keeps its built-in copy as a fallback.</p>
-      <div class="side-acct">
-        <h3>Account</h3>
-        <label for="newPw">New password</label>
-        <input id="newPw" type="password" autocomplete="new-password">
-        <label for="newPw2">Confirm password</label>
-        <input id="newPw2" type="password" autocomplete="new-password">
-        <div class="btn-row"><button class="btn ghost" id="setPw">Set password</button></div>
-      </div>
     </aside>
 
     <div class="content">
@@ -333,7 +340,7 @@
         <h3>This admin</h3>
         <ul>
           <li>Address: https://briandudkiewicz.com/admin/ — sign in by magic link or email + password; only the two emails above work. Supabase's email sending is rate-limited, so use the password sign-in if links stop arriving.</li>
-          <li><strong>Set password</strong> (sidebar, under Account) sets or changes your own password after a magic-link sign-in.</li>
+          <li><strong>Set password</strong> (Account, in the sidebar menu) sets or changes your own password after a magic-link sign-in.</li>
           <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. The <strong>Index order</strong> field in the Productions index section works the same way within the production’s region — the index lists the newest year first, and the number orders productions inside their year. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo. For a production with a homepage slot, the hero uses the main photo until you pick a different one with a photo’s Homepage button — the chosen one is marked “⌂ Homepage”, and clicking its Homepage button again goes back to the main photo. The homepage slot is set in one place — the <strong>Homepage hero</strong> section of the editor — with the Slot 1–4 / Clear buttons there; they apply right away, no Save needed, and the hero caption fields sit with them. <strong>Prev / Next</strong> buttons at the top of the editor step through the productions in list order, wrapping around at the ends, and ask before switching if you have unsaved changes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
           <li>The <strong>About</strong> card (in the productions list view) edits both the About text and the <strong>Homepage line</strong> — the short line under Brian's name on the homepage, whose first sentence shows in bold. Both are stored in <code>site_content</code>.</li>
           <li><strong>Stats</strong> (sidebar) shows anonymous page-view stats for a chosen range — 30, 90, 180 or 365 days, picked with the toggle at the top of the view; it opens on the last 90 days and remembers your last choice — with totals and trends against the previous equal period, a chart, the top productions, places and sources, and the most recent views. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
@@ -371,7 +378,7 @@
           <li>Sign in to the Supabase dashboard with Brian's account.</li>
           <li>Open the project → Authentication → Users.</li>
           <li>Send a password reset, or delete and re-create the user (tick “auto confirm”). The email must be one of the two allowed addresses or the database will still refuse writes.</li>
-          <li>Or sign in to the admin by magic link and use Set password in the sidebar.</li>
+          <li>Or sign in to the admin by magic link and use Set password on the Account page.</li>
         </ol>
         <p><strong>The site is down — check in this order:</strong></p>
         <ol>
@@ -590,6 +597,18 @@
         <div class="page-head"><h1>Stats</h1></div>
         <div id="statsBody"><div class="card"><p class="sub">Loading…</p></div></div>
       </div>
+      <div id="accountView" style="display:none">
+        <div class="page-head"><h1>Account</h1></div>
+        <div class="card">
+          <h2>Password</h2>
+          <p class="sub">Set or change the password for your own admin account. Once it’s set, you can sign in with your email and password instead of a sign-in link.</p>
+          <label for="newPw">New password</label>
+          <input id="newPw" type="password" autocomplete="new-password">
+          <label for="newPw2">Confirm password</label>
+          <input id="newPw2" type="password" autocomplete="new-password">
+          <div class="btn-row"><button class="btn ghost" id="setPw">Set password</button></div>
+        </div>
+      </div>
     </div>
   </div>
 </main>
@@ -627,7 +646,7 @@ let bootedFor = null;       // user id whose data has already been loaded
 function renderAuth(){
   if(authSession){
     $("login").style.display = "none";
-    $("who").innerHTML = authSession.user.email + ' <button onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>';
+    $("who").innerHTML = '<span class="who-email">' + authSession.user.email + '</span> <button onclick="sb.auth.signOut().then(()=>location.reload())">Sign out</button>';
     $("app").style.display = "block";
   } else if(authSession === null){
     $("app").style.display = "none";
@@ -715,15 +734,26 @@ function showView(name){
   $("listView").style.display = name==="list" ? "block" : "none";
   $("editorView").style.display = name==="editor" ? "block" : "none";
   $("statsView").style.display = name==="stats" ? "block" : "none";
+  $("accountView").style.display = name==="account" ? "block" : "none";
+  if(name==="editor") markActive($("navProductions"));
+  if(name==="stats") markActive($("navStats"));
+  if(name==="account") markActive($("navAccount"));
   window.scrollTo(0,0);
 }
-$("navProductions").onclick = e => { e.preventDefault(); showView("list"); };
-$("navAbout").onclick = e => { e.preventDefault(); showView("list"); $("about-card").scrollIntoView(); };
+/* The current section's nav item carries .active — on phones, where the
+   nav is a tab bar across the top, that's the highlighted tab. */
+function markActive(el){
+  document.querySelectorAll(".sidebar nav a").forEach(a => a.classList.toggle("active", a === el));
+}
+$("navProductions").onclick = e => { e.preventDefault(); showView("list"); markActive($("navProductions")); };
+$("navAbout").onclick = e => { e.preventDefault(); showView("list"); markActive($("navAbout")); $("about-card").scrollIntoView(); };
 $("navStats").onclick = e => { e.preventDefault(); showView("stats"); loadStats(); };
+$("navAccount").onclick = e => { e.preventDefault(); showView("account"); };
 document.querySelectorAll(".nav-list").forEach(a => a.onclick = e => {
-  e.preventDefault(); showView("list");
+  e.preventDefault(); showView("list"); markActive(a);
   const t = $(a.getAttribute("data-target")); if(t) t.scrollIntoView();
 });
+markActive($("navProductions"));
 $("backToList").onclick = () => { current = null; showView("list"); };
 
 function renderEdBadges(){
