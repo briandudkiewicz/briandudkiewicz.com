@@ -283,6 +283,12 @@
         <label for="heroLine">Homepage line</label>
         <textarea id="heroLine" style="min-height:64px"></textarea>
         <p class="sub">The short line under Brian's name on the homepage. Its first sentence appears in bold.</p>
+        <label for="seoTitle">Search title</label>
+        <input id="seoTitle">
+        <p class="sub">The blue link text for this site on Google — about 60 characters shows. <span id="seoTitleCount"></span> Clear it and save to go back to the built-in title.</p>
+        <label for="seoDescription">Search description</label>
+        <textarea id="seoDescription" style="min-height:64px"></textarea>
+        <p class="sub">The grey text under the link on Google — about 155 characters shows. <span id="seoDescriptionCount"></span> Clear it and save to go back to the built-in description.</p>
         <label for="about">About text (one box)</label>
         <textarea id="about" style="min-height:160px"></textarea>
         <div class="btn-row"><button class="btn" id="saveAbout">Save About</button></div>
@@ -342,7 +348,7 @@
           <li>Address: https://briandudkiewicz.com/admin/ — sign in by magic link or email + password; only the two emails above work. Supabase's email sending is rate-limited, so use the password sign-in if links stop arriving.</li>
           <li><strong>Set password</strong> (Account, in the sidebar menu) sets or changes your own password after a magic-link sign-in.</li>
           <li>Click a production in the list to open its own editor screen (Back returns to the list). Inside the editor: credits are plain Role + Name fields (no JSON); press quotes live in the same editor, under the production; the slug is made automatically from the title and only changes via <strong>Edit slug</strong> (changing it breaks existing links); <strong>In Selected Works</strong> sits at the top, and its order works like an insert — pick a position and the rest shift down, with the list always renumbered 1, 2, 3… and no gaps. The <strong>Index order</strong> field in the Productions index section works the same way within the production’s region — the index lists the newest year first, and the number orders productions inside their year. Status is colour-coded and Selected Works productions carry an “On the site” marker. The main image is chosen with the Main button on a photo. For a production with a homepage slot, the hero uses the main photo until you pick a different one with a photo’s Homepage button — the chosen one is marked “⌂ Homepage”, and clicking its Homepage button again goes back to the main photo. The homepage slot is set in one place — the <strong>Homepage hero</strong> section of the editor — with the Slot 1–4 / Clear buttons there; they apply right away, no Save needed, and the hero caption fields sit with them. <strong>Prev / Next</strong> buttons at the top of the editor step through the productions in list order, wrapping around at the ends, and ask before switching if you have unsaved changes. Photos are optimized on upload by default (max 2400px, JPEG quality 0.82); untick the checkbox to upload an original.</li>
-          <li>The <strong>About</strong> card (in the productions list view) edits both the About text and the <strong>Homepage line</strong> — the short line under Brian's name on the homepage, whose first sentence shows in bold. Both are stored in <code>site_content</code>.</li>
+          <li>The <strong>About</strong> card (in the productions list view) edits the About text, the <strong>Homepage line</strong> — the short line under Brian's name on the homepage, whose first sentence shows in bold — and the <strong>Search title</strong> and <strong>Search description</strong>: the text Google shows for the site. All are stored in <code>site_content</code>. Clearing a search field and saving brings back the site's built-in text.</li>
           <li><strong>Stats</strong> (sidebar) shows anonymous page-view stats for a chosen range — 30, 90, 180 or 365 days, picked with the toggle at the top of the view; it opens on the last 90 days and remembers your last choice — with totals and trends against the previous equal period, a chart, the top productions, places and sources, and the most recent views. One-time setup: run <code>stats.sql</code> once in the Supabase SQL Editor to create the <code>page_views</code> table. Until then the Stats view shows a “not set up yet” note and the site is unaffected. Visitors can only add view rows, never read them; only the two admin accounts can read the stats.</li>
         </ul>
 
@@ -1257,11 +1263,29 @@ $("upload").onchange = async e => {
 };
 
 const DEFAULT_HERO_LINE = "Scenic designer. Brian Dudkiewicz is an award-winning designer for theatre and opera; his productions have been seen across Canada, the United States, and Asia. MFA, Yale School of Drama.";
+/* The site's built-in search title/description (the <title> and meta
+   description in index.html). The fields below start from these when the
+   database has no seo_title / seo_description row yet, so what's in the
+   box is always the text Google currently sees. An empty saved value is
+   ignored by the site — the built-in text stays. */
+const DEFAULT_SEO_TITLE = "Brian Dudkiewicz — Set & Props Designer | Stratford Festival, Segal Centre, Yale MFA";
+const DEFAULT_SEO_DESCRIPTION = "Brian Dudkiewicz is a Toronto set designer (scenic designer) for theatre and opera — Othello at the Stratford Festival, Segal Centre productions, Yale MFA.";
+function seoCounts(){
+  $("seoTitleCount").textContent = "(" + $("seoTitle").value.length + " characters)";
+  $("seoDescriptionCount").textContent = "(" + $("seoDescription").value.length + " characters)";
+}
+$("seoTitle").oninput = seoCounts;
+$("seoDescription").oninput = seoCounts;
 async function loadAbout(){
   const { data } = await sb.from("site_content").select("*").eq("key","about").single();
   $("about").value = data?.value || "";
   const { data: hero } = await sb.from("site_content").select("*").eq("key","hero_line").single();
   $("heroLine").value = hero?.value || DEFAULT_HERO_LINE;
+  const { data: seoT } = await sb.from("site_content").select("*").eq("key","seo_title").single();
+  $("seoTitle").value = seoT?.value || DEFAULT_SEO_TITLE;
+  const { data: seoD } = await sb.from("site_content").select("*").eq("key","seo_description").single();
+  $("seoDescription").value = seoD?.value || DEFAULT_SEO_DESCRIPTION;
+  seoCounts();
 }
 $("saveAbout").onclick = async () => {
   const { error } = await sb.from("site_content")
@@ -1269,7 +1293,13 @@ $("saveAbout").onclick = async () => {
   if(error) return msg(error.message, false);
   const { error: heroError } = await sb.from("site_content")
     .upsert({ key:"hero_line", value:$("heroLine").value });
-  msg(heroError ? heroError.message : "About saved.", !heroError);
+  if(heroError) return msg(heroError.message, false);
+  const { error: seoTitleError } = await sb.from("site_content")
+    .upsert({ key:"seo_title", value:$("seoTitle").value });
+  if(seoTitleError) return msg(seoTitleError.message, false);
+  const { error: seoDescError } = await sb.from("site_content")
+    .upsert({ key:"seo_description", value:$("seoDescription").value });
+  msg(seoDescError ? seoDescError.message : "About saved.", !seoDescError);
 };
 
 async function loadQuotes(){

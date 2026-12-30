@@ -1777,6 +1777,10 @@
         "work": "work", "index": "index", "about": "about", "contact": "contact", "top": "top"
       };
       var DEFAULT_TITLE = document.title;
+      /* The Supabase adapter calls this when the database carries a
+         seo_title, so closing a production restores the search title
+         rather than the baked-in one it replaced. */
+      window.__setDefaultTitle = function (t) { DEFAULT_TITLE = t; };
       var currentProdSlug = null;
       var openedFromInitialHash = false;
       /* Which section the open production counts as "current" for the nav
@@ -2855,6 +2859,29 @@
                   lineEl.textContent = lineTxt;
                 }
               }
+            }
+            var seoTitle = null, seoDesc = null;
+            (content || []).forEach(function (c) {
+              if (c.key === "seo_title") seoTitle = c.value;
+              if (c.key === "seo_description") seoDesc = c.value;
+            });
+            if (seoTitle && String(seoTitle).trim()) {
+              var seoT = String(seoTitle).trim();
+              document.title = seoT;
+              if (window.__setDefaultTitle) window.__setDefaultTitle(seoT);
+              var ogT = document.querySelector('meta[property="og:title"]');
+              if (ogT) ogT.setAttribute("content", seoT);
+              var twT = document.querySelector('meta[name="twitter:title"]');
+              if (twT) twT.setAttribute("content", seoT);
+            }
+            if (seoDesc && String(seoDesc).trim()) {
+              var seoD = String(seoDesc).trim();
+              var mDesc = document.querySelector('meta[name="description"]');
+              if (mDesc) mDesc.setAttribute("content", seoD);
+              var ogD = document.querySelector('meta[property="og:description"]');
+              if (ogD) ogD.setAttribute("content", seoD);
+              var twD = document.querySelector('meta[name="twitter:description"]');
+              if (twD) twD.setAttribute("content", seoD);
             }
             /* The swap is in: refresh whatever the visitor is looking
                at from the live data (an open production, or a fragment
